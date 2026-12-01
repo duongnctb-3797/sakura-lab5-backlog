@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-LOT-01 ロット一覧 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+  /* Screen-specific: 9-column table with a badge in every header, device block, short frames. */
+  .content { min-width: 0; }
+  table.grid { font-size: 13px; }
+  table.grid th { white-space: nowrap; padding: 6px 5px; }
+  table.grid td { padding: 6px 5px; }
+  table.grid td.code { white-space: nowrap; }
+  table.grid th .no { min-width: 20px; height: 20px; padding: 0 4px; margin-right: 3px; font-size: 11px; }
+  table.grid .sub { display: block; font-size: 11px; color: #666; }
+  .listhead { display: flex; align-items: center; justify-content: flex-end; gap: 22px; margin: 10px 0 14px; }
+  .listhead .count { margin: 0; }
+  .filters { align-items: flex-start; }
+  .filters .f label { display: flex; align-items: center; }
+  .device table.grid td { white-space: nowrap; }
+  .device table.grid td.msg { white-space: normal; }
+  .chk { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 14px; margin-top: 6px; }
+  .pager { display: flex; justify-content: center; gap: 18px; align-items: center; margin-top: 10px; }
+  .device h2 { font-size: 15px; margin: 0 0 8px; }
+  .acts { display: flex; gap: 18px; white-space: nowrap; }
+  .acts .item { position: relative; display: inline-block; padding-top: 4px; }
+  .frame.short { min-height: 0; }
+  .dialog .field label { font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<!-- 1. 001, online, two lots still on this device -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item active">ロット一覧</div><div class="item">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット一覧</h1>
+
+      <div class="filters">
+        <div class="f"><label><span class="no">1</span>業務日</label>
+          <div class="box">2026-11-28　📅</div>
+          <span class="chk"><span class="no">2</span>☐ 全期間</span>
+        </div>
+        <div class="f"><label><span class="no">3</span>ロットコード</label><div class="box note">一部でも検索できます</div></div>
+        <div class="f"><label><span class="no">4</span>品目</label><div class="box select" style="min-width:200px">すべて</div></div>
+        <div class="f"><label><span class="no">5</span>状態 ⓘ</label><div class="box select">すべて</div></div>
+      </div>
+
+      <div class="cond device"><h2><span class="no">9</span>この端末の未同期ロット（2件）</h2>
+        <table class="grid">
+          <tr><th>No</th><th><span class="no">10</span>仮番号</th><th><span class="no">11</span>記録日時</th><th><span class="no">12</span>品目</th>
+            <th class="num"><span class="no">13</span>初期数量</th><th><span class="no">14</span>同期状態</th><th><span class="no">15</span>操作</th></tr>
+          <tr><td>1</td><td class="code">TMP-261128-K7Q2-002</td><td>2026/11/28 3:41</td><td>スルメイカ</td><td class="num">35 kg</td>
+            <td><span class="pill">未同期</span></td><td>—</td></tr>
+          <tr><td>2</td><td class="code">TMP-261128-K7Q2-003</td><td>2026/11/28 3:52</td><td>ホッケ</td><td class="num">12 ケース</td>
+            <td class="msg"><span class="pill">同期エラー</span><span class="sub">選択した品目は使用停止中か、存在しません。</span></td>
+            <td><div class="acts"><span class="item link"><span class="no">15a</span>再送信</span><span class="item link"><span class="no">15b</span>修正</span><span class="item link"><span class="no">15c</span>破棄</span></div></td></tr>
+        </table>
+      </div>
+
+      <div class="listhead">
+        <p class="count"><span class="no">6</span>全 128 件</p>
+        <div class="cond" style="margin:0; padding:14px 18px 10px">
+          <span class="btn primary"><span class="no corner">7</span>受付登録</span>
+        </div>
+      </div>
+
+      <table class="grid">
+        <tr>
+          <th><span class="no">16</span>No</th><th><span class="no">17</span>ロットコード</th><th><span class="no">18</span>業務日</th>
+          <th><span class="no">19</span>品目</th><th><span class="no">20</span>卸売業者</th><th><span class="no">21</span>荷主</th>
+          <th class="num"><span class="no">22</span>利用可能 / 初期数量</th><th><span class="no">23</span>状態</th><th><span class="no">24</span>評価</th>
+        </tr>
+        <tr><td>1</td><td class="link code">L261128-0001</td><td>2026-11-28</td><td>マアジ</td><td>桜水産卸</td><td>第三桜丸</td>
+          <td class="num">80 / 120 kg</td><td><span class="pill">公開</span></td><td>上</td></tr>
+        <tr><td>2</td><td class="code"><span class="link">L261128-0002</span><span class="sub">仮番号 TMP-261128-K7Q2-001</span></td><td>2026-11-28</td><td>マダイ</td><td>港水産</td><td>—</td>
+          <td class="num">60 / 60 kg</td><td><span class="pill">受付</span></td><td>未記録</td></tr>
+        <tr><td>3</td><td class="link code">L261128-0003</td><td>2026-11-28</td><td><b>その他：ホウボウ</b></td><td>港水産</td><td>北浜漁協</td>
+          <td class="num">8 / 8 ケース</td><td><span class="pill">下見済</span></td><td>中</td></tr>
+        <tr><td>4</td><td class="link code">L261128-0004</td><td>2026-11-28</td><td>スルメイカ</td><td>桜水産卸</td><td>第五漁栄丸</td>
+          <td class="num">0 / 45.5 kg</td><td><span class="pill">確定</span></td><td>特上</td></tr>
+        <tr><td>5</td><td class="link code">L261128-0005</td><td>2026-11-28</td><td>ブリ</td><td>湾岸水産</td><td>—</td>
+          <td class="num">0 / 30 kg</td><td><span class="pill">引渡し完了</span></td><td>並</td></tr>
+      </table>
+
+      <div class="cond pager"><span class="no">25</span><span class="btn ghost disabled">前へ</span><span>1 / 2 ページ</span><span class="btn ghost">次へ</span></div>
+
+      <p class="note"><span class="no">26</span>ロットコードを押すと詳細を開きます。</p>
+    </main>
+  </div>
+</div>
+
+<!-- 2. Offline -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item active">ロット一覧</div><div class="item">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット一覧</h1>
+      <div class="cond"><span class="no">8</span><span class="warn-strong">通信が切れています。一覧は最新ではありません。ロットの受付は端末に保存できます。</span></div>
+    </main>
+  </div>
+</div>
+
+<!-- 3. Discard dialog (from 15c) -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span></div>
+    <nav class="sidebar"></nav>
+    <main class="content"><h1 class="screen">ロット一覧</h1></main>
+    <div class="overlay">
+      <div class="dialog touch"><span class="no corner">27</span>
+        <h2>仮番号のロットを破棄しますか</h2>
+<pre>仮番号：TMP-261128-K7Q2-003（2026/11/28 3:52）
+卸売業者：W01 桜水産卸
+品目：ホッケ　初期数量：12 ケース
+受入証憑：1件
+破棄すると端末から削除され、ロットは登録されません。</pre>
+        <div class="field">
+          <label><span class="no">27c</span>破棄理由 <span class="req">*</span></label>
+          <div class="box">同じロットを二重に記録したため</div>
+        </div>
+        <div class="actions">
+          <span class="btn"><span class="no corner">27b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">27a</span>破棄する</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-TRD-01 取引一覧 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+  /* Screen-specific: 11-column table with a badge in every header. */
+  .content { min-width: 0; }
+  table.grid { font-size: 12px; }
+  table.grid th { white-space: nowrap; padding: 6px 5px; }
+  table.grid td { padding: 6px 5px; }
+  table.grid td.code { white-space: nowrap; }
+  table.grid th .no { min-width: 20px; height: 20px; padding: 0 4px; margin-right: 3px; font-size: 11px; }
+  .listhead { display: flex; align-items: center; justify-content: flex-end; gap: 22px; margin: 10px 0 14px; }
+  .listhead .count { margin: 0; }
+  .filters .f label { display: flex; align-items: center; }
+  .chk { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 12px; margin-top: 4px; }
+  .pager { display: flex; justify-content: center; gap: 18px; align-items: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div>
+      <div class="group">取引</div><div class="item active">取引一覧</div><div class="item">相対取引登録</div><div class="item">せり結果登録</div>
+      <div class="group">訂正</div><div class="item">訂正申請一覧</div>
+    </nav>
+    <main class="content">
+      <h1 class="screen">取引一覧</h1>
+
+      <div class="filters">
+        <div class="f"><label><span class="no">1</span>業務日</label>
+          <div class="box">2026-11-28　📅</div>
+          <span class="chk"><span class="no">2</span>☐ 全期間</span>
+        </div>
+        <div class="f"><label><span class="no">3</span>取引コード</label><div class="box note">一部でも可</div></div>
+        <div class="f"><label><span class="no">4</span>ロットコード</label><div class="box note">一部でも可</div></div>
+        <div class="f"><label><span class="no">5</span>種別</label><div class="box select">すべて</div></div>
+        <div class="f"><label><span class="no">6</span>状態 ⓘ</label><div class="box select">すべて</div></div>
+        <div class="f"><label><span class="no">7</span>買い手</label><div class="box select" style="min-width:190px">すべて</div></div>
+      </div>
+
+      <div class="listhead">
+        <p class="count"><span class="no">8</span>全 132 件</p>
+        <div class="cond" style="margin:0; padding:14px 18px 10px; display:flex; gap:22px">
+          <span class="btn primary"><span class="no corner">9</span>相対取引を登録</span>
+          <span class="btn"><span class="no corner">10</span>せり結果を登録</span>
+        </div>
+      </div>
+
+      <table class="grid">
+        <tr>
+          <th><span class="no">11</span>No</th><th><span class="no">12</span>取引コード</th><th><span class="no">13</span>種別</th>
+          <th><span class="no">14</span>ロット</th><th><span class="no">15</span>品目</th><th><span class="no">16</span>買い手</th>
+          <th class="num"><span class="no">17</span>数量</th><th class="num"><span class="no">18</span>単価</th>
+          <th class="num"><span class="no">19</span>金額</th><th><span class="no">20</span>状態</th><th><span class="no">21</span>確定日時</th>
+        </tr>
+        <tr><td>1</td><td class="link code">T261128-0001</td><td>相対</td><td class="link code">L261128-0003</td><td>マアジ</td><td>桜商事</td>
+          <td class="num">40 kg</td><td class="num">¥1,800</td><td class="num">¥72,000</td><td><span class="pill">確定</span></td><td>2026/11/28 5:12</td></tr>
+        <tr><td>2</td><td class="link code">T261128-0002</td><td>せり</td><td class="link code">L261128-0005</td><td>マダイ</td><td>港仲卸</td>
+          <td class="num">60 kg</td><td class="num">¥2,400</td><td class="num">¥144,000</td><td><span class="pill">確定</span></td><td>2026/11/28 5:47</td></tr>
+        <tr><td>3</td><td class="link code">T261128-0003</td><td>相対</td><td class="link code">L261128-0003</td><td>マアジ</td><td>北浜鮮魚店</td>
+          <td class="num">12.5 kg</td><td class="num">¥1,750</td><td class="num">¥21,875</td><td><span class="pill">更正</span></td><td>2026/11/28 6:03</td></tr>
+        <tr><td>4</td><td class="link code">T261128-0004</td><td>相対</td><td class="link code">L261128-0008</td><td>その他：ホウボウ</td><td>桜商事</td>
+          <td class="num">8 ケース</td><td class="num">¥3,200</td><td class="num">¥25,600</td><td><span class="pill">取消</span></td><td>2026/11/28 6:20</td></tr>
+        <tr><td>5</td><td class="link code">T261128-0005</td><td>相対</td><td class="link code">L261128-0009</td><td>スルメイカ</td><td>港仲卸</td>
+          <td class="num">30 kg</td><td class="num">¥900</td><td class="num">¥27,000</td><td><span class="pill">下書き</span></td><td>—</td></tr>
+      </table>
+
+      <div class="cond pager"><span class="no">22</span><span class="btn ghost disabled">前へ</span><span>1 / 2 ページ</span><span class="btn ghost">次へ</span></div>
+
+      <p class="note"><span class="no">23</span>取引コードを押すと詳細を開きます。金額は数量×単価（円未満切り捨て）。</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

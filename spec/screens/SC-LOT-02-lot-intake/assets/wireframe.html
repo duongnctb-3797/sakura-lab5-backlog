@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-LOT-02 ロット受付登録 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+  /* Screen-specific: file list rows, red frame for a sync error, short frame for a partial view. */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .files { margin-top: 8px; }
+  .files .file { display: flex; align-items: center; gap: 14px; padding: 4px 0; }
+  .files .file .link { margin-left: auto; }
+  .err { border: 2px solid #333; border-radius: 4px; padding: 8px 12px; margin: 10px 0; background: #f0f0f0; font-weight: 600; }
+  .frame.short { min-height: 0; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<!-- 1. Online: normal item, two files chosen -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div><div class="item active">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット受付登録</h1>
+      <p class="note">* は必須項目です。</p>
+
+      <div class="field">
+        <label><span class="no">1</span>卸売業者 <span class="req">*</span></label>
+        <div class="box select" style="width:420px">W01 桜水産卸</div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label><span class="no">2</span>荷目 <span class="req">*</span></label>
+          <div class="box select">鮮魚</div>
+        </div>
+        <div class="field">
+          <label><span class="no">3</span>品目 <span class="req">*</span></label>
+          <div class="box select">マアジ（kg）</div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label><span class="no">6</span>荷主 ⓘ</label>
+          <div class="box">第三桜丸</div>
+        </div>
+        <div class="field">
+          <label><span class="no">7</span>初期数量（kg）<span class="req">*</span></label>
+          <div class="box">120</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="no">8</span>受入証憑（納品書など）<span class="req">*</span> ⓘ</label>
+        <span class="btn" style="display:inline-block">ファイルを選択</span>
+        <div class="cond files"><span class="no">9</span>選択中：2件
+          <div class="file">納品書_第三桜丸.jpg（2.4MB）<span class="link">削除</span></div>
+          <div class="file">送り状_1128.pdf（0.3MB）<span class="link">削除</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="btn"><span class="no corner">11</span>一覧へ戻る</span>
+        <span class="btn primary"><span class="no corner">12</span>受付登録</span>
+      </div>
+      <p class="note"><span class="no">10</span>登録すると本日の業務日でロットコードを発行します。</p>
+    </main>
+  </div>
+</div>
+
+<!-- 2. Confirmation dialog (online) -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span></div>
+    <nav class="sidebar"></nav>
+    <main class="content"><h1 class="screen">ロット受付登録</h1></main>
+    <div class="overlay">
+      <div class="dialog touch"><span class="no corner">13</span>
+        <h2>ロットを受け付けますか</h2>
+<pre>卸売業者：W01 桜水産卸
+品目：マアジ
+荷主：第三桜丸
+初期数量：120 kg
+受入証憑：2件
+登録するとロットコードを発行し、状態は「受付」になります。</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">13b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">13a</span>受け付ける</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Offline: その他 chosen, temporary number -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div><div class="item active">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット受付登録</h1>
+      <div class="cond"><span class="no">14</span><span class="warn-strong">通信が切れています。受け付けたロットは仮番号で端末に保存し、接続が戻ると自動で送信します。</span></div>
+      <p class="note">* は必須項目です。</p>
+
+      <div class="field">
+        <label><span class="no">1</span>卸売業者 <span class="req">*</span></label>
+        <div class="box select" style="width:420px">W02 港水産</div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label><span class="no">2</span>荷目 <span class="req">*</span></label>
+          <div class="box select">その他（一覧にない品目）</div>
+        </div>
+        <div></div>
+      </div>
+      <div class="cond">
+        <div class="row2">
+          <div class="field" style="margin:4px 0">
+            <label><span class="no">4</span>品目名（その他）<span class="req">*</span> ⓘ</label>
+            <div class="box">ホウボウ</div>
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label><span class="no">5</span>単位 <span class="req">*</span></label>
+            <div class="box select">ケース</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label><span class="no">6</span>荷主 ⓘ</label>
+          <div class="box"></div>
+        </div>
+        <div class="field">
+          <label><span class="no">7</span>初期数量（ケース）<span class="req">*</span></label>
+          <div class="box">8</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="no">8</span>受入証憑（納品書など）<span class="req">*</span> ⓘ</label>
+        <span class="btn" style="display:inline-block">ファイルを選択</span>
+        <div class="cond files"><span class="no">9</span>選択中：1件
+          <div class="file">IMG_0412.jpg（3.1MB）<span class="link">削除</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="btn"><span class="no corner">11</span>一覧へ戻る</span>
+        <span class="btn primary"><span class="no corner">12</span>受付登録</span>
+      </div>
+      <p class="note"><span class="no">10</span>登録すると仮番号を発行して端末に保存し、接続が戻ると正式なロットコードを発行します。</p>
+    </main>
+  </div>
+</div>
+
+<!-- 4. Opened from a sync error (SC-LOT-01 → 修正) -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span>☰</span><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div><div class="item active">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット受付登録</h1>
+      <div class="cond"><div class="err"><span class="no">15</span>仮番号 TMP-261128-K7Q2-003 を送信できませんでした：選択した品目は使用停止中か、存在しません。<br>内容を修正して「受付登録」を押すと、同じ仮番号で再送信します。</div></div>
+      <p class="note">* は必須項目です。</p>
+      <div class="field">
+        <label><span class="no">1</span>卸売業者 <span class="req">*</span></label>
+        <div class="box select" style="width:420px">W01 桜水産卸</div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

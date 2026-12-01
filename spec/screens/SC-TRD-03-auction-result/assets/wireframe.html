@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-TRD-03 せり結果登録 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+  /* Screen-specific: auction time box keeps a compact width like the form control. */
+  .at { width: 280px; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div>
+      <div class="group">取引</div><div class="item">取引一覧</div><div class="item">相対取引登録</div><div class="item active">せり結果登録</div>
+      <div class="group">訂正</div><div class="item">訂正申請一覧</div>
+    </nav>
+    <main class="content">
+      <h1 class="screen">せり結果登録</h1>
+      <p class="note">* は必須項目です。</p>
+
+      <div class="field">
+        <label><span class="no">1</span>ロット（公開中・残数量あり）<span class="req">*</span></label>
+        <div class="box select">L261128-0005 マダイ　残 60.00kg（2026-11-28）　🔍</div>
+      </div>
+
+      <div class="field">
+        <label><span class="no">2</span>落札者 <span class="req">*</span></label>
+        <div class="box select">A01 桜商事（売買参加者）</div>
+        <div class="cond"><span class="no">3</span><span class="warn-strong">この落札者は本日有効ではありません。確定時に拒否されます。</span>
+        </div>
+        <div class="cond"><span class="no">4</span>本日の取引額 ¥250,000 ／ 上限 ¥300,000（超えても確定でき、警告を表示） ⓘ<br>
+          <span class="warn-strong">この取引で上限額を超えます（確定は可能）。</span>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div class="field">
+          <label><span class="no">5</span>数量（kg・残 60.00kg）<span class="req">*</span></label>
+          <div class="box">60</div>
+        </div>
+        <div class="field">
+          <label><span class="no">6</span>単価（円／kg）<span class="req">*</span></label>
+          <div class="box">2,400</div>
+        </div>
+        <div class="field">
+          <label><span class="no">7</span>金額</label>
+          <div class="amount">¥144,000</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="no">8</span>せり時刻（JST）<span class="req">*</span></label>
+        <div class="box at">2026-11-28 05:40　🕒</div>
+      </div>
+
+      <div class="field">
+        <p class="note" style="margin:0"><span class="no">9</span>業務日：2026-11-28（本日）。落札者の資格・残数量・公開状態は確定時に確認します。</p>
+      </div>
+
+      <div class="actions">
+        <span class="btn ghost"><span class="no corner">10</span>一覧へ戻る</span>
+        <span class="btn"><span class="no corner">11</span>下書き保存</span>
+        <span class="btn primary"><span class="no corner">12</span>確定</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span></div>
+    <nav class="sidebar"></nav>
+    <main class="content"><h1 class="screen">せり結果登録</h1></main>
+    <div class="overlay">
+      <div class="dialog"><span class="no corner">13</span>
+        <h2>取引を確定しますか</h2>
+<pre>せり　業務日 2026-11-28
+ロット：L261128-0005 マダイ
+落札者：A01 桜商事
+数量：60 kg　単価：¥2,400　金額：¥144,000
+せり時刻：2026-11-28 05:40（JST）
+確定するとロットの利用可能数量から差し引きます。</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">13b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">13a</span>確定する</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

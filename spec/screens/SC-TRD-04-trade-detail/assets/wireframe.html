@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-TRD-04 取引詳細 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+/* SC-TRD-04 only: two-column body, header row, conditional buttons, paired dialogs. */
+.head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.head .code { font-size: 18px; font-weight: 700; }
+.head .right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+.btn.cond-btn { border-style: dashed; border-width: 1.5px; }
+.cols2 { display: grid; grid-template-columns: 5fr 7fr; gap: 22px; align-items: start; }
+.cols2 .section { margin: 0; }
+dl.kv2 { display: grid; grid-template-columns: 130px 1fr; gap: 6px 10px; margin: 0; font-size: 13px; }
+dl.kv2 dt { color: #555; font-weight: 600; }
+dl.kv2 dd { margin: 0; }
+dl.kv2 .cond { margin: 0; padding: 2px 6px; }
+.banner .close { float: right; font-weight: 400; text-decoration: underline; font-size: 12px; }
+.banner.err { border-width: 2.5px; }
+.banner.warn { background: #fafafa; border-style: double; border-width: 3px; }
+.row3 .field { margin: 8px 0; }
+.overlay.pair { gap: 26px; }
+.overlay.pair .dialog { width: 470px; }
+.frame.short { min-height: 430px; }
+.dialog textarea { width: 100%; min-height: 64px; border: 1px solid #777; border-radius: 4px; padding: 6px; font: inherit; }
+.small { font-size: 12px; }
+.nw { white-space: nowrap; }
+table.grid.tight th, table.grid.tight td { padding: 5px 6px; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<!-- Sheet 1: 確定 trade, opened by 003 -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div>
+      <div class="group">取引</div><div class="item active">取引一覧</div><div class="item">相対取引登録</div><div class="item">せり結果登録</div>
+      <div class="group">訂正</div><div class="item">訂正申請一覧</div>
+    </nav>
+    <main class="content">
+      <h1 class="screen">取引詳細</h1>
+      <div class="head">
+        <span class="code"><span class="no">1</span>T261128-0007</span>
+        <span><span class="no">2</span><span class="pill">確定</span></span>
+        <span><span class="no">3</span>ⓘ</span>
+        <span class="right">
+          <span class="btn cond-btn"><span class="no corner">5</span>取り消す</span>
+          <span class="btn"><span class="no corner">6</span>一覧へ戻る</span>
+        </span>
+      </div>
+
+      <div class="cond"><div class="banner warn" style="margin:0"><span class="no">8</span>買い手の1日の参加限度額（300,000円）を超えます。<span class="close">閉じる</span></div></div>
+      <div class="cond"><span class="no">10</span>この業務日は締め済みです。変更は訂正申請で行います。</div>
+
+      <div class="cols2" style="margin-top:14px">
+        <div class="section">
+          <h2>取引内容</h2>
+          <dl class="kv2">
+            <dt><span class="no">11</span>種別</dt><dd>相対</dd>
+            <dt><span class="no">12</span>ロット</dt><dd><span class="link">L261128-0012</span> マアジ</dd>
+            <dt><span class="no">13</span>買い手</dt><dd>A01 桜商事（売買参加者（承認））</dd>
+            <dt><span class="no">14</span>数量</dt><dd>40 kg</dd>
+            <dt><span class="no">15</span>単価</dt><dd>¥1,800</dd>
+            <dt><span class="no">16</span>金額</dt><dd>¥72,000</dd>
+            <dt><span class="no">17</span>業務日</dt><dd>2026-11-28</dd>
+            <dt class="cond"><span class="no">18</span>せり時刻</dt><dd class="cond">2026/11/28 5:40</dd>
+            <dt><span class="no">19</span>引渡し済数量</dt><dd>0 kg</dd>
+            <dt class="cond"><span class="no">20</span>訂正反映後</dt><dd class="cond">38 kg × ¥1,800 = ¥68,400</dd>
+          </dl>
+        </div>
+        <div class="section">
+          <h2><span class="no">28</span>履歴</h2>
+          <table class="grid tight">
+            <tr><th>No</th><th>操作</th><th>担当</th><th>日時</th><th>変更内容</th><th>理由</th></tr>
+            <tr><td>1</td><td class="nw">登録（下書き）</td><td class="nw">山田</td><td class="nw">2026/11/28 9:02</td><td></td><td></td></tr>
+            <tr><td>2</td><td class="nw">下書き修正</td><td class="nw">山田</td><td class="nw">2026/11/28 9:05</td><td class="nw">数量 35 kg → 40 kg</td><td></td></tr>
+            <tr><td>3</td><td>確定</td><td class="nw">山田</td><td class="nw">2026/11/28 9:06</td><td></td><td></td></tr>
+            <tr><td>4</td><td><span class="link">訂正申請</span></td><td class="nw">佐藤</td><td class="nw">2026/11/28 11:20</td><td class="nw">数量 40 kg → 38 kg</td><td>計量の誤り</td></tr>
+            <tr><td>5</td><td><span class="link">訂正承認</span></td><td class="nw">鈴木</td><td class="nw">2026/11/28 13:02</td><td></td><td></td></tr>
+          </table>
+          <div class="cond">
+            <p class="small" style="margin:0 0 4px;font-weight:700"><span class="no">29</span>訂正による変更（承認済み）</p>
+            <table class="grid tight">
+              <tr><th>No</th><th class="num nw">数量の差</th><th class="num nw">金額の差</th><th class="num">新単価</th><th>日時</th><th>申請</th></tr>
+              <tr><td>1</td><td class="num">-2 kg</td><td class="num">¥-3,600</td><td class="num">¥1,800</td><td class="nw">2026/11/28 13:02</td><td class="nw"><span class="link">開く</span></td></tr>
+            </table>
+          </div>
+          <p class="note"><span class="no">30</span>確定後の内容変更は訂正申請で行います。</p>
+        </div>
+      </div>
+
+      <div class="cond" style="margin-top:14px">
+        <h2 style="font-size:15px;margin:2px 0 8px">訂正申請</h2>
+        <p class="note" style="margin:0"><span class="no">31</span>訂正できるのは数量と単価です。 ⓘ</p>
+        <p style="margin:6px 0"><span class="no">32</span>現在：38 kg × ¥1,800 = ¥68,400</p>
+        <p class="note" style="margin:0">* は必須項目です。</p>
+        <div class="row3">
+          <div class="field"><label><span class="no">33</span>訂正後の数量（kg）<span class="req">*</span></label><div class="box">38</div></div>
+          <div class="field"><label><span class="no">34</span>訂正後の単価（円／kg）<span class="req">*</span></label><div class="box">1,750</div></div>
+          <div class="field"><label><span class="no">35</span>訂正後の金額</label><div class="amount">¥66,500</div></div>
+        </div>
+        <div class="field"><label><span class="no">36</span>訂正理由 <span class="req">*</span> ⓘ</label><div class="box">仕切書の単価が1,750円の誤記でした。</div></div>
+        <div class="field"><label><span class="no">37</span>証憑（ファイル名）<span class="req">*</span> ⓘ</label>
+          <div class="box" style="width:420px">ファイルを選択</div><p class="small" style="margin:4px 0 0">選択中：仕切書_T261128-0007.pdf（0.4MB） <span class="link">削除</span></p></div>
+        <div class="actions" style="margin-top:8px"><span class="btn primary"><span class="no corner">38</span>訂正を申請</span></div>
+      </div>
+      <div class="cond"><span class="no">39</span>この取引には処理中の訂正申請があります。 <span class="pill">承認待ち</span> <span class="link">訂正申請を開く</span></div>
+    </main>
+  </div>
+</div>
+
+<!-- Sheet 2: 下書き trade after a rejected confirm, opened by 003 -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item">ロット一覧</div>
+      <div class="group">取引</div><div class="item active">取引一覧</div><div class="item">相対取引登録</div><div class="item">せり結果登録</div>
+      <div class="group">訂正</div><div class="item">訂正申請一覧</div>
+    </nav>
+    <main class="content">
+      <h1 class="screen">取引詳細</h1>
+      <div class="head">
+        <span class="code">T261128-0012</span><span class="pill">下書き</span><span>ⓘ</span>
+        <span class="right">
+          <span class="btn primary cond-btn"><span class="no corner">4</span>確定する</span>
+          <span class="btn cond-btn">取り消す</span>
+          <span class="btn">一覧へ戻る</span>
+        </span>
+      </div>
+      <div class="cond"><div class="banner err" style="margin:0"><span class="no">7</span>確定できませんでした：買い手の許可・承認が有効ではありません（失効または一時停止）。
+        <span class="close"><span class="no">9</span>閉じる</span><br>下書き T261128-0012 として保存しています。修正して確定するか、取り消してください。</div></div>
+
+      <div class="cols2" style="margin-top:14px">
+        <div class="section">
+          <h2>取引内容</h2>
+          <dl class="kv2">
+            <dt>種別</dt><dd>相対</dd>
+            <dt>ロット</dt><dd><span class="link">L261128-0012</span> マアジ</dd>
+            <dt>買い手</dt><dd>B07 浜田水産（仲卸（許可））</dd>
+            <dt>数量</dt><dd>40 kg</dd><dt>単価</dt><dd>¥1,800</dd><dt>金額</dt><dd>¥72,000</dd>
+            <dt>業務日</dt><dd>2026-11-28</dd><dt>引渡し済数量</dt><dd>0 kg</dd>
+          </dl>
+        </div>
+        <div class="cond" style="margin-top:0">
+          <h2 style="font-size:15px;margin:2px 0 6px">下書きを修正</h2>
+          <p class="note" style="margin:0">* は必須項目です。</p>
+          <div class="field"><label><span class="no">21</span>買い手 <span class="req">*</span></label>
+            <div class="box select">B07 浜田水産（仲卸（許可））　※失効</div>
+            <p class="small warn-strong" style="margin:4px 0 0">この買い手は本日有効ではありません。確定時に拒否されます。</p></div>
+          <div class="row3">
+            <div class="field"><label><span class="no">22</span>数量（kg・残 120 kg）<span class="req">*</span></label><div class="box">40</div></div>
+            <div class="field"><label><span class="no">23</span>単価（円／kg）<span class="req">*</span></label><div class="box">1,800</div></div>
+            <div class="field"><label><span class="no">24</span>金額</label><div class="amount">¥72,000</div></div>
+          </div>
+          <div class="cond"><label class="small" style="font-weight:600"><span class="no">25</span>せり時刻（JST）<span class="req">*</span></label><div class="box" style="width:220px">2026/11/28 05:40</div></div>
+          <p class="note"><span class="no">26</span>業務日：2026-11-28。買い手の資格・残数量・公開状態は確定時に確認します。</p>
+          <div class="actions" style="margin-top:10px"><span class="btn primary"><span class="no corner">27</span>下書きを保存</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>履歴</h2>
+        <table class="grid">
+          <tr><th>No</th><th>操作</th><th>担当</th><th>日時</th><th>変更内容</th><th>理由</th></tr>
+          <tr><td>1</td><td class="nw">登録（下書き）</td><td class="nw">山田</td><td>2026/11/28 9:40</td><td></td><td></td></tr>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Sheet 3: dialogs opened from a 下書き trade (item 4, item 27) -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span></div>
+    <nav class="sidebar"></nav>
+    <main class="content"><h1 class="screen">取引詳細</h1></main>
+    <div class="overlay pair">
+      <div class="dialog"><span class="no corner">40</span>
+        <h2>取引を確定しますか</h2>
+<pre>T261128-0012　浜田水産　40 kg × ¥1,800 = ¥72,000
+買い手の資格・残数量・ロットの公開状態をいま確認し、問題なければロットの利用可能数量から差し引きます。</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">40b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">40a</span>確定する</span>
+        </div>
+      </div>
+      <div class="dialog"><span class="no corner">42</span>
+        <h2>下書きとして保存しますか</h2>
+<pre>相対　業務日 2026-11-28
+ロット：L261128-0012 マアジ
+買い手：A05 港北鮮魚
+数量：40 kg　単価：¥1,800　金額：¥72,000</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">42b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">42a</span>保存する</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet 4: dialogs opened from a 確定 trade (item 5, item 38) -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span></div>
+    <nav class="sidebar"></nav>
+    <main class="content"><h1 class="screen">取引詳細</h1></main>
+    <div class="overlay pair">
+      <div class="dialog"><span class="no corner">41</span>
+        <h2>取引を取り消しますか</h2>
+<pre>T261128-0007 を取り消します。
+確定済みの数量 38 kg をロットに戻します。
+理由は履歴に残ります。</pre>
+        <label class="small" style="display:block;font-weight:600;margin:10px 0 4px"><span class="no">41a</span>理由（履歴に残ります）<span class="req">*</span></label>
+        <textarea>買い手の都合により取引中止</textarea>
+        <div class="actions">
+          <span class="btn"><span class="no corner">41c</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">41b</span>取り消す</span>
+        </div>
+      </div>
+      <div class="dialog"><span class="no corner">43</span>
+        <h2>訂正を申請しますか</h2>
+<pre>取引 T261128-0007
+数量：38 kg → 38 kg
+単価：¥1,800 → ¥1,750
+金額：¥68,400 → ¥66,500（差 ¥-1,900）
+承認されるまで取引の内容は変わりません。申請すると取引は「更正」になります。</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">43b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">43a</span>訂正を申請</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

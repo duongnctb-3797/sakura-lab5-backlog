@@ -1,0 +1,67 @@
+/* Shared grayscale wireframe style for 03_spec/screens/SC-*/wireframe.html.
+   Numbered badges (.no) match the "No" column of each screen-spec.md item table. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #e9e9e9; color: #222;
+  font-family: "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 14px; }
+.sheet { width: 1180px; margin: 0 auto 28px; }
+.sheet-title { font-size: 13px; color: #555; margin: 0 0 6px; }
+.frame { position: relative; background: #fff; border: 2px solid #555; display: grid;
+  grid-template-columns: 210px 1fr; grid-template-rows: 52px auto; min-height: 560px; }
+.topbar { grid-column: 1 / 3; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  border-bottom: 1px solid #999; background: #f4f4f4; }
+.topbar .brand { font-weight: 700; }
+.topbar .spacer { flex: 1; }
+.sidebar { border-right: 1px solid #999; background: #f8f8f8; padding: 12px 10px; font-size: 13px; }
+.sidebar .group { color: #777; font-size: 12px; margin: 10px 0 4px; }
+.sidebar .item { padding: 6px 8px; border-radius: 4px; }
+.sidebar .item.active { background: #d6d6d6; font-weight: 700; }
+.content { padding: 20px 28px; }
+h1.screen { font-size: 20px; margin: 0 0 14px; }
+.note { font-size: 12px; color: #666; }
+.req { color: #222; font-weight: 700; }
+.field { position: relative; margin: 14px 0; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.box { border: 1px solid #777; border-radius: 4px; background: #fff; padding: 8px 10px; min-height: 36px; }
+.select::after { content: "▼"; float: right; color: #777; font-size: 11px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.amount { font-size: 18px; font-weight: 700; padding: 6px 0; }
+.cond { border: 1.5px dashed #888; border-radius: 4px; padding: 6px 8px; margin-top: 8px; background: #fafafa; }
+.cond .why { display: block; font-size: 11px; color: #777; margin-bottom: 2px; }
+.warn-strong { font-weight: 700; }
+.actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 22px; }
+.btn { position: relative; border: 1px solid #555; border-radius: 4px; padding: 10px 26px 8px 18px; background: #fff; }
+.btn.primary { background: #333; color: #fff; border-color: #333; font-weight: 700; }
+.btn.ghost { border-color: transparent; text-decoration: underline; }
+/* Numbered badge, inline before a label / text (no overlap). */
+.no { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px;
+  padding: 0 6px; margin-right: 8px; border-radius: 12px; background: #000; color: #fff;
+  font-size: 12px; font-weight: 700; vertical-align: middle; line-height: 1; }
+/* Corner badge for buttons / dialogs (parent must be position:relative). */
+.no.corner { position: absolute; top: -15px; right: -15px; margin: 0; border: 2px solid #fff; z-index: 2; }
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: flex;
+  align-items: center; justify-content: center; }
+.dialog { position: relative; width: 520px; background: #fff; border: 2px solid #333; border-radius: 6px; padding: 18px 20px; }
+.dialog h2 { font-size: 16px; margin: 0 0 10px; }
+.dialog pre { font-family: inherit; white-space: pre-wrap; margin: 0; background: #f4f4f4; padding: 10px; border-radius: 4px; }
+.legend { font-size: 12px; color: #555; margin-top: 6px; }
+/* ---- List screens ---- */
+.filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 8px 0 12px; }
+.filters .f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+.filters .f .box { min-width: 140px; font-weight: 400; }
+.count { font-weight: 700; margin: 6px 0; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+table.grid th, table.grid td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+table.grid th { background: #e4e4e4; font-weight: 700; position: relative; }
+table.grid td.num, table.grid th.num { text-align: right; }
+.link { text-decoration: underline; }
+.pill { display: inline-block; border: 1px solid #555; border-radius: 10px; padding: 0 8px; font-size: 12px; background: #f2f2f2; }
+/* ---- Detail screens ---- */
+.section { position: relative; border: 1px solid #999; border-radius: 6px; padding: 12px 16px; margin: 14px 0; background: #fff; }
+.section h2 { font-size: 15px; margin: 0 0 10px; }
+dl.kv { display: grid; grid-template-columns: 160px 1fr 160px 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+dl.kv dt { color: #555; font-weight: 600; }
+dl.kv dd { margin: 0; }
+.banner { border: 1.5px solid #333; border-radius: 4px; padding: 8px 12px; margin: 10px 0; background: #f0f0f0; font-weight: 600; }
+.disabled { opacity: .45; }
+/* Touch-size (shop-floor) screens: R9 — controls >= 44px, input text 16px. */
+.touch .box, .touch .btn { min-height: 44px; font-size: 16px; }

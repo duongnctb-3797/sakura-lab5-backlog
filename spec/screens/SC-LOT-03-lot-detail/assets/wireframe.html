@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SC-LOT-03 ロット詳細 — wireframe</title>
+<link rel="stylesheet" href="../../_wireframe.css">
+<style>
+  /* Screen-specific layout only (composite detail screen). Shared classes: ../../_wireframe.css */
+  .frame.short { min-height: 0; }
+  .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .head .code { font-size: 18px; font-weight: 700; }
+  .head .spacer { flex: 1; }
+  .head .btn { padding-top: 10px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  dl.kv2 { display: grid; grid-template-columns: 130px 1fr; gap: 8px 10px; margin: 0; font-size: 14px; }
+  dl.kv2 dt { color: #555; font-weight: 600; white-space: nowrap; }
+  dl.kv2 dd { margin: 0; }
+  .fold { border: 1px solid #999; border-radius: 6px; padding: 10px 12px; margin-top: 14px; }
+  .fold .sum { font-weight: 600; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .grades { display: flex; gap: 10px; }
+  .grades .box { min-width: 70px; text-align: center; font-weight: 700; }
+  .grades .box.on { border-width: 3px; background: #e2e2e2; }
+  .area { min-height: 64px; }
+  .big { font-size: 24px; font-weight: 700; }
+  .cols3 { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; align-items: start; }
+  .dialogs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 26px; padding: 30px 26px;
+    background: rgba(0,0,0,.35); grid-column: 1 / 3; }
+  .dialogs .dialog { width: auto; }
+  .lbl { display: block; font-weight: 600; margin: 10px 0 6px; }
+</style>
+</head>
+<body>
+<!-- Numbers (.no) = "No" column of screen-spec.md §3. Dashed boxes = shown only under a condition. Sample data is fictional. -->
+
+<!-- Sheet 1: 受付担当 (001) — lot 公開, 1 trade, edit block open -->
+<div class="sheet">
+  <div class="frame">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>受付担当 佐藤</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item active">ロット一覧</div><div class="item">ロット受付登録</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット詳細</h1>
+      <div class="head">
+        <span class="code"><span class="no">1</span>L261128-0012</span>
+        <span><span class="no">2</span><span class="pill">公開</span> ⓘ</span>
+        <span class="spacer"></span>
+        <span class="btn"><span class="no corner">3</span>一覧へ戻る</span>
+      </div>
+
+      <div class="cond"><span class="no">35</span>このロットの業務日は締め済みです。修正・評価の記録・公開はできません。</div>
+
+      <div class="cols">
+        <div class="section">
+          <h2>ロット情報</h2>
+          <dl class="kv2">
+            <dt><span class="no">4</span>業務日</dt><dd>2026-11-28</dd>
+            <dt><span class="no">5</span>品目</dt><dd>マアジ</dd>
+            <dt><span class="no">6</span>卸売業者</dt><dd>W01 桜水産卸</dd>
+            <dt><span class="no">7</span>荷主</dt><dd>第一桜丸</dd>
+            <dt><span class="no">8</span>初期数量</dt><dd>150 kg</dd>
+            <dt><span class="no">9</span>受付</dt><dd>2026/11/28 3:12　佐藤 花子</dd>
+          </dl>
+          <div class="fold">
+            <div class="sum"><span class="no">10</span>▼ ロット情報を修正する（理由必須）</div>
+            <p class="note">* は必須項目です。</p>
+            <div class="row2">
+              <div class="field"><label><span class="no">11</span>荷目 <span class="req">*</span></label><div class="box select">アジ類</div></div>
+              <div class="field"><label><span class="no">12</span>品目 <span class="req">*</span></label><div class="box select">マアジ（kg）</div></div>
+            </div>
+            <div class="cond row2">
+              <div class="field" style="margin:4px 0"><label><span class="no">13</span>品目名（その他） <span class="req">*</span> ⓘ</label><div class="box">　</div></div>
+              <div class="field" style="margin:4px 0"><label><span class="no">14</span>単位 <span class="req">*</span></label><div class="box select">kg</div></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label><span class="no">15</span>荷主</label><div class="box">第一桜丸</div></div>
+              <div class="field"><label><span class="no">16</span>初期数量（kg） <span class="req">*</span></label><div class="box disabled">150</div>
+                <div class="cond note">確定済みの取引があるロットは初期数量を変更できません（訂正申請で対応）。</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px"><span class="btn"><span class="no corner">17</span>修正を保存</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>目視評価結果 ⓘ</h2>
+          <p style="margin:0 0 10px"><span class="no">19</span><span class="pill">上</span>　身締まり良好　<span class="note">確認者 評価 二郎・2026/11/28 3:52</span></p>
+          <div class="cond">
+            <p style="margin:0 0 6px"><span class="no">24</span></p>
+            <table class="grid">
+              <tr><th>No</th><th>等級</th><th>備考</th><th>確認者</th><th>日時</th></tr>
+              <tr><td>1</td><td>中</td><td></td><td>評価 二郎</td><td>2026/11/28 3:40</td></tr>
+              <tr><td>2</td><td>上</td><td>身締まり良好</td><td>評価 二郎</td><td>2026/11/28 3:52</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>利用可能数量と履歴 ⓘ</h2>
+        <p style="margin:0 0 8px"><span class="no">30</span><span class="big">110 kg</span>　<span class="note">/ 初期 150 kg</span></p>
+        <p style="margin:0 0 6px"><span class="no">31</span></p>
+        <table class="grid">
+          <tr><th>No</th><th>日時</th><th>区分</th><th class="num">増減</th><th>取引</th><th>担当</th></tr>
+          <tr><td>1</td><td>2026/11/28 3:12</td><td>受付</td><td class="num">+150 kg</td><td>—</td><td>佐藤 花子</td></tr>
+          <tr><td>2</td><td>2026/11/28 5:02</td><td>取引確定</td><td class="num">-40 kg</td><td>T261128-0003</td><td>山田 太郎</td></tr>
+        </table>
+      </div>
+
+      <div class="cols3">
+        <div class="section">
+          <h2>受入証憑 ⓘ</h2>
+          <p style="margin:0"><span class="no">32</span>📄 <span class="link">納品書_第一桜丸_1128.pdf</span><br><span class="note">佐藤 花子・2026/11/28 3:12</span></p>
+        </div>
+        <div class="section">
+          <h2>このロットの取引</h2>
+          <p style="margin:0"><span class="no">34</span>1件（取引の内容は取引担当・照合担当が閲覧できます）</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Sheet 2: 評価担当 (002) — appraisal block with form -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>評価担当 二郎</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item active">ロット一覧</div>
+    </nav>
+    <main class="content touch">
+      <h1 class="screen">ロット詳細</h1>
+      <div class="head"><span class="code">L261128-0012</span><span class="pill">公開</span> ⓘ<span class="spacer"></span><span class="btn">一覧へ戻る</span></div>
+      <div class="section">
+        <h2>目視評価結果 ⓘ</h2>
+        <p style="margin:0 0 10px"><span class="pill">上</span>　身締まり良好　<span class="note">確認者 評価 二郎・2026/11/28 3:52</span></p>
+        <div class="field">
+          <label><span class="no">20</span>等級 <span class="req">*</span></label>
+          <div class="grades"><span class="box on">特上</span><span class="box">上</span><span class="box">中</span><span class="box">並</span></div>
+        </div>
+        <div class="field">
+          <label><span class="no">21</span>備考（任意）</label>
+          <div class="box area">身締まり良好、脂のり良</div>
+        </div>
+        <div class="cond note"><span class="no">22</span>確定済みの取引があるロットのため、修正には理由が必要です。</div>
+        <div class="actions"><span class="btn primary"><span class="no corner">23</span>評価を修正</span></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Sheet 3: 取引担当 (003) — header buttons + trades of the lot -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span><span>取引担当 山田</span><span class="note">ログアウト</span></div>
+    <nav class="sidebar">
+      <div class="group">ロット</div><div class="item active">ロット一覧</div>
+      <div class="group">取引</div><div class="item">取引一覧</div><div class="item">相対取引登録</div><div class="item">せり結果登録</div>
+      <div class="group">訂正</div><div class="item">訂正申請一覧</div>
+    </nav>
+    <main class="content">
+      <h1 class="screen">ロット詳細</h1>
+      <div class="head">
+        <span class="code">L261128-0012</span><span class="pill">公開</span> ⓘ
+        <span class="spacer"></span>
+        <span class="cond" style="margin:0"><span class="btn primary"><span class="no corner">26</span>公開する</span></span>
+        <span class="cond" style="margin:0; display:inline-flex; gap:14px">
+          <span class="btn primary"><span class="no corner">28</span>相対取引を登録</span>
+          <span class="btn"><span class="no corner">29</span>せり結果を登録</span>
+        </span>
+        <span class="btn">一覧へ戻る</span>
+      </div>
+      <div class="section">
+        <h2>このロットの取引（1件）</h2>
+        <p style="margin:0 0 6px"><span class="no">33</span></p>
+        <table class="grid">
+          <tr><th>No</th><th>取引コード</th><th>種別</th><th>買い手</th><th class="num">数量</th><th class="num">金額</th><th>状態</th></tr>
+          <tr><td>1</td><td class="link">T261128-0003</td><td>相対</td><td>桜商事</td><td class="num">40 kg</td><td class="num">¥72,000</td><td><span class="pill">確定</span></td></tr>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Sheet 4: confirmation dialogs (edit 001/005 · appraisal 002 · publish 003) -->
+<div class="sheet">
+  <div class="frame short">
+    <div class="topbar"><span class="brand">桜水産市場 業務支援</span><span class="spacer"></span><span>🔔</span></div>
+    <div class="dialogs">
+      <div class="dialog"><span class="no corner">18</span>
+        <h2>ロット情報を修正しますか</h2>
+<pre>L261128-0012
+荷主：第一桜丸 → 第二桜丸
+修正前後と理由を監査ログに記録します。</pre>
+        <span class="lbl"><span class="no">18a</span>理由（履歴に残ります） <span class="req">*</span></span>
+        <div class="box area">受付票の荷主名を誤記</div>
+        <div class="actions">
+          <span class="btn"><span class="no corner">18c</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">18b</span>修正する</span>
+        </div>
+      </div>
+      <div class="dialog"><span class="no corner">25</span>
+        <h2>目視評価結果を修正しますか</h2>
+<pre>L261128-0012
+等級：上 → 特上
+備考：身締まり良好、脂のり良
+確認者と日時を記録します（計算には使いません）。</pre>
+        <div class="cond">
+          <span class="lbl" style="margin-top:0"><span class="no">25a</span>理由（履歴に残ります） <span class="req">*</span></span>
+          <div class="box area">再確認で脂のりを確認</div>
+        </div>
+        <div class="actions">
+          <span class="btn"><span class="no corner">25c</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">25b</span>修正する</span>
+        </div>
+      </div>
+      <div class="dialog"><span class="no corner">27</span>
+        <h2>ロットを公開しますか</h2>
+<pre>L261128-0012
+状態を「下見済」から「公開」に変更します。公開したロットは取引を登録・確定できます。</pre>
+        <div class="actions">
+          <span class="btn"><span class="no corner">27b</span>キャンセル</span>
+          <span class="btn primary"><span class="no corner">27a</span>公開する</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
