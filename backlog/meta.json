@@ -1,5 +1,6 @@
 {
   "epic_files": ["e-base.json", "e-lot.json", "e-trd.json"],
+  "github": {"repo": "duongnctb-3797/sakura-lab5-backlog", "project_owner": "duongnctb-3797", "project_number": 1},
   "check_universe": {
     "features": [
       "FT-LOT-01-01", "FT-LOT-01-02", "FT-LOT-01-03", "FT-LOT-01-04", "FT-LOT-01-05", "FT-LOT-01-06",

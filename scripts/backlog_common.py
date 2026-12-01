@@ -19,6 +19,12 @@ def load_backlog():
     return meta, epics
 
 
+def save_backlog(meta, epics):
+    """Write epics back (used to persist issue numbers after each GitHub call)."""
+    for name, epic in zip(meta["epic_files"], epics):
+        (BACKLOG_DIR / name).write_text(json.dumps(epic, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def iter_stories(epics):
     for epic in epics:
         for story in epic["stories"]:

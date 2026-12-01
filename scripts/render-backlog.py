@@ -67,14 +67,15 @@ def _existing_task_rows(path):
     return rows
 
 
-def render_task_list(epics, previous):
+def render_task_list(epics, previous, repo):
     """Columns from JSON are regenerated; Issue, Phụ trách, Trạng thái, dates, Ghi chú are kept from `previous`."""
     rows = []
     for _, story, role, task in bc.iter_tasks(epics):
         star = f"{STAR} " if task.get("star") else ""
         old = previous.get(task["id"]) or [task["id"], "", "", "", "", "", "Chưa bắt đầu", "", "", str(date.today()), ""]
-        issue = task.get("issue") or old[1]
-        assignee = task.get("assignee") or old[5]
+        issue = f"[#{task['issue']}](https://github.com/{repo}/issues/{task['issue']})" if task.get("issue") else old[1]
+        group = next(g for g in story["groups"] if g["role"] == role)
+        assignee = group.get("assignee") or old[5]
         rows.append(f"| {task['id']} | {issue} | {star}{task['title']} | {story['id']} | {role} | "
                     f"{assignee} | {old[6]} | {old[7]} | {old[8]} | {old[9]} | {old[10]} |")
     head = ["# Task list", "",
@@ -182,7 +183,7 @@ def main():
     for epic, story in bc.iter_stories(epics):
         (MGMT / "stories" / story_file(story)).write_text(render_story(epic, story), encoding="utf-8")
     task_list = MGMT / "task-list.md"
-    task_list.write_text(render_task_list(epics, _existing_task_rows(task_list)), encoding="utf-8")
+    task_list.write_text(render_task_list(epics, _existing_task_rows(task_list), meta["github"]["repo"]), encoding="utf-8")
     fill_markers(MGMT / "schedule.md", wbs)
     fill_markers(bc.ROOT / "task-breakdown.md", blocks)
     print(f"OK: {sum(1 for _ in bc.iter_stories(epics))} story, task-list.md, task-breakdown.md")
