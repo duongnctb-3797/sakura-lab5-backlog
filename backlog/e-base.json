@@ -1,0 +1,697 @@
+{
+  "id": "E-BASE",
+  "title": "Nền tảng",
+  "goal": "Những phần 7 màn Lô + Giao dịch cùng gọi: đăng nhập và quyền, kiểm hiệu lực bên tham gia, audit, đính kèm file, UI và hàm DB dùng chung, môi trường và CI.",
+  "stories": [
+    {
+      "id": "E-USR-01",
+      "title": "Đăng nhập theo role",
+      "function": "F-USR-01",
+      "features": [
+        "FT-USR-01-01"
+      ],
+      "lab1": [
+        "E-USR-01.1"
+      ],
+      "screens": [
+        "SC-USR-01"
+      ],
+      "roles": "Mọi role nội bộ dùng 7 màn: 001, 002, 003, 004, 005",
+      "user_story": "Là người dùng nội bộ, tôi muốn đăng nhập và chỉ thấy đúng phần việc của role mình, để nghiệp vụ nhạy cảm được bảo vệ và mọi thao tác gắn với đúng người làm.",
+      "scope": "Đăng nhập / đăng xuất, menu theo role, kiểm quyền 3 lớp (_common §1), lớp API chung, trang lỗi 401 / 403 / 404.",
+      "out_of_scope": "MFA, timeout theo role, khóa tạm, log bất thường (E-USR-01.2 — chưa thành issue); quản lý tài khoản (E-USR-02).",
+      "ac": [
+        "AC-1 Tài khoản hợp lệ → vào mục đầu của menu role; menu chỉ có chức năng role được dùng",
+        "AC-2 Sai thông tin / tài khoản tạm dừng → từ chối, ghi log",
+        "AC-6 Chưa đăng nhập mở thẳng URL màn trong → về màn đăng nhập, không lộ dữ liệu; hết phiên → đăng nhập lại rồi quay về màn cũ",
+        "AC-7 Role không được mở màn / gọi API → 403 với câu tiếng Nhật; production không có role super_admin"
+      ],
+      "ac_out": "AC-3 (MFA), AC-4 (khóa tạm), AC-5 (timeout) thuộc E-USR-01.2 — chưa thành issue.",
+      "constraints": "Kiểm quyền 3 lớp: đăng nhập · role ở trang / API · hàm DB + RLS (ADR-0002).",
+      "pending": "Q08, Q12",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-USR-01-01",
+              "title": "Auth, profiles + role, app_has_role, app_is_internal, RLS nền",
+              "screens": [
+                "SC-USR-01"
+              ],
+              "spec": [
+                "permissions-matrix",
+                "_common §1",
+                "data-model D-PARTY (profiles)",
+                "data-model G7"
+              ],
+              "ac": [
+                "Supabase Auth email + mật khẩu; profiles gắn role (15 role theo role-list)",
+                "app_has_role, app_is_internal, staff_names dùng cho RLS và hàm DB",
+                "Migration production không tạo role super_admin (G7); seed tài khoản test theo role chỉ ở môi trường dev / staging",
+                "Đăng nhập bị từ chối ghi log"
+              ],
+              "lab5": [],
+              "dg": [
+                "G7"
+              ],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            },
+            {
+              "id": "T-USR-01-02",
+              "title": "Lớp API chung: requireApiUser, chặn khác origin, rpcResponse, lỗi 500 có câu",
+              "screens": [
+                "SC-LOT-01",
+                "SC-TRD-01"
+              ],
+              "spec": [
+                "_common §6.5",
+                "SC-LOT-01 detail-design §4 L7"
+              ],
+              "ac": [
+                "requireApiUser(roles): 401 UNAUTHENTICATED, 403 FORBIDDEN có MSG-C-303",
+                "API ghi chỉ nhận JSON cùng origin: 403 FORBIDDEN_ORIGIN, 415",
+                "rpcResponse đổi { ok, code, message } của hàm DB sang HTTP 404 / 409 / 422",
+                "queryFailed trả 500 SERVER_ERROR kèm MSG-C-306 (dùng chung mọi API đọc)"
+              ],
+              "lab5": [
+                "SC-LOT-01 L7",
+                "SC-LOT-03 P6",
+                "SC-TRD-04 P11"
+              ],
+              "dep": [
+                "T-USR-01-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-USR-01-03",
+              "title": "Màn đăng nhập, menu theo role, xử lý 401 / 403 / 404",
+              "screens": [
+                "SC-USR-01"
+              ],
+              "spec": [
+                "_common §1, §6.3, §6.6 E1, E3",
+                "screen-list side menu"
+              ],
+              "ac": [
+                "Màn đăng nhập; sau đăng nhập vào mục đầu menu của role",
+                "401 ở bất kỳ màn nào → chuyển /login, đăng nhập lại thì quay về màn cũ",
+                "403 → câu 「この画面を表示する権限がありません。」 thay cả màn",
+                "Trang 404 riêng tiếng Nhật + link về màn đầu menu"
+              ],
+              "lab5": [
+                "_common E1",
+                "_common E3"
+              ],
+              "dep": [
+                "T-USR-01-01",
+                "T-P3.1-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-USR-01-04",
+              "title": "Kiểm thử E-USR-01 + ma trận quyền 7 màn",
+              "screens": [
+                "SC-USR-01"
+              ],
+              "spec": [
+                "story E-USR-01",
+                "permissions-matrix"
+              ],
+              "ac": [
+                "Test case + chạy AC-1, 2, 6, 7",
+                "Mỗi role 001–005 × 7 màn × API ghi: đúng mở / chặn theo permissions-matrix",
+                "Gọi thẳng API / RPC bằng role sai bị chặn ở lớp 2 và lớp 3"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-USR-01-03",
+                "T-LOT-01-06",
+                "T-LOT-01-07",
+                "T-LOT-03-03",
+                "T-TRD-01-09",
+                "T-TRD-01-11",
+                "T-TRD-03-02",
+                "T-TRD-04-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-PTY-02",
+      "title": "Kiểm tra hiệu lực bên tham gia",
+      "function": "F-PTY-02",
+      "features": [
+        "FT-PTY-02-01",
+        "FT-PTY-02-03"
+      ],
+      "lab1": [
+        "E-PTY-02.1"
+      ],
+      "screens": [
+        "SC-TRD-02",
+        "SC-TRD-03",
+        "SC-LOT-02"
+      ],
+      "roles": "003 Giao dịch, 001 Tiếp nhận (người bị ảnh hưởng; hệ thống tự kiểm)",
+      "user_story": "Là nhân viên giao dịch, tôi muốn hệ thống tự kiểm tra tư cách của bên tham gia lúc xác nhận, để không giao dịch với bên đã hết quyền.",
+      "scope": "Bảng parties một bảng theo loại ACT (ADR-0003), hàm app_party_is_valid, dữ liệu mẫu bên tham gia.",
+      "out_of_scope": "Màn hồ sơ bên tham gia E-PTY-01 (chưa thành issue, dùng dữ liệu mẫu); kiểm lúc bàn giao FT-PTY-02-02 (ngoài 7 màn). Cảnh báo hạn mức ACT-03 làm ở T-TRD-01-04.",
+      "ac": [
+        "AC-1 Bên tham gia hết hiệu lực / tạm đình chỉ lúc xác nhận → từ chối, hiện lý do, không có nút vượt chặn",
+        "AC-2 Kiểm theo trạng thái và kỳ hiệu lực tại thời điểm xác nhận (không phải lúc tạo nháp)",
+        "AC-3 ACT-02 theo quy tắc giấy phép, ACT-03 theo quy tắc chấp thuận, ACT-04 theo đăng ký — ba loại không gộp"
+      ],
+      "ac_out": "AC-4 (bàn giao) ngoài 7 màn; AC-5 (hạn mức ACT-03) ở E-TRD-01.",
+      "constraints": "ACT-02 仲卸 (許可), ACT-03 売買参加者 (承認), ACT-04 買出人 (登録) là ba nhóm khác nhau (RFP p.18, p.62).",
+      "pending": "Q09, Q10",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-PTY-02-01",
+              "title": "Bảng parties theo loại ACT, app_party_is_valid, dữ liệu mẫu",
+              "star": true,
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "ADR-0003",
+                "data-model D-PARTY",
+                "data-model G6"
+              ],
+              "ac": [
+                "parties: party_type (wholesaler · intermediary · approved_trader · market_buyer = ACT-01→04, DISC-001), status (active · suspended · expired · under_review), valid_from, valid_to, daily_limit_jpy (chỉ approved_trader), party_status_history",
+                "app_party_is_valid(party, ngày) = status active và ngày trong kỳ; ACT-02 / 03 / 04 giữ nhãn căn cứ riêng 許可 / 承認 / 登録, không gộp một loại",
+                "Giữ valid_from / valid_to cho ACT-01, ACT-04 (G6)",
+                "Dữ liệu mẫu đủ ca: hiệu lực, hết hạn, tạm dừng, ngoài kỳ cho mỗi loại"
+              ],
+              "lab5": [],
+              "dg": [
+                "G6"
+              ],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-PTY-02-02",
+              "title": "Kiểm thử hiệu lực ba loại người mua",
+              "star": true,
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03"
+              ],
+              "spec": [
+                "story E-PTY-02"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→3 cho ACT-02, ACT-03, ACT-04 × hiệu lực / hết hạn / tạm dừng / ngoài kỳ",
+                "Nhãn loại hiện đúng 仲卸（許可） / 売買参加者（承認） / 買出人（登録）",
+                "Nháp tạo lúc còn hiệu lực, xác nhận lúc hết → từ chối"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-01-03",
+                "T-TRD-01-09"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-AUD-01",
+      "title": "Ghi audit log",
+      "function": "F-AUD-01",
+      "features": [
+        "FT-AUD-01-01"
+      ],
+      "lab1": [
+        "E-AUD-01.1"
+      ],
+      "screens": [],
+      "roles": "Hệ thống; 011, 009 đọc",
+      "user_story": "Là người kiểm toán, tôi muốn mọi thao tác ghi và mọi lần bị từ chối được ghi lại không sửa / xóa được, để truy được ai làm gì, lúc nào, trước / sau ra sao.",
+      "scope": "Bảng audit_logs chỉ ghi thêm, app_reject, quyền đọc, phân vùng theo tháng.",
+      "out_of_scope": "Màn tra cứu audit E-AUD-02 (chưa thành issue).",
+      "ac": [
+        "AC-1 Mọi hàm ghi của 7 màn ghi audit ok kèm trước / sau",
+        "AC-2 Mọi lần hàm DB từ chối ghi audit blocked + lý do",
+        "AC-3 Không ai (kể cả hàm) UPDATE / DELETE được audit_logs; chỉ 011, 009 đọc"
+      ],
+      "constraints": "Chỉ ghi thêm (ADR-0008); lưu và tra 7 năm (P-27).",
+      "pending": "—",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-AUD-01-01",
+              "title": "audit_logs chỉ ghi thêm, app_reject, phân vùng theo tháng",
+              "star": true,
+              "screens": [],
+              "spec": [
+                "ADR-0008",
+                "ADR-0002",
+                "data-model D7"
+              ],
+              "ac": [
+                "Bảng audit_logs theo data-model D-AUDIT (at, actor_id, actor_roles, action, entity, entity_id, business_date, party_id, result ok · blocked, reason, before_values, after_values); trigger chặn UPDATE / DELETE",
+                "app_reject(code, message): ghi blocked rồi trả { ok: false, code, message }",
+                "RLS read_audit: chỉ 011, 009",
+                "Phân vùng theo tháng (D7)"
+              ],
+              "lab5": [],
+              "dg": [
+                "D7",
+                "G10"
+              ],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-AUD-01-02",
+              "title": "Kiểm thử E-AUD-01",
+              "screens": [],
+              "spec": [
+                "story E-AUD-01"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→3",
+                "Thử UPDATE / DELETE bằng mọi role và bằng hàm → bị chặn",
+                "Mỗi lỗi B ở 7 màn có đúng một dòng blocked"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-AUD-01-01",
+                "T-LOT-01-02",
+                "T-TRD-01-03",
+                "T-TRD-02-01",
+                "T-LOT-04-01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-OPS-01",
+      "title": "Đính kèm file dùng chung",
+      "function": "F-OPS-01",
+      "features": [
+        "FT-OPS-01-01",
+        "FT-OPS-01-02"
+      ],
+      "lab1": [
+        "E-OPS-01.1"
+      ],
+      "screens": [
+        "SC-LOT-02",
+        "SC-LOT-03",
+        "SC-TRD-04"
+      ],
+      "roles": "001 (chứng từ lô), 003 / 005 (bằng chứng đính chính); người mở được bản ghi gốc thì xem được file",
+      "user_story": "Là nhân viên tiếp nhận / giao dịch, tôi muốn đính kèm file thật (ảnh, PDF) và mở lại được, để chứng từ đi cùng bản ghi suốt thời gian phải lưu.",
+      "scope": "Bảng attachments (D1), kho file riêng tư, API xin link tải lên, API xem file, component chọn / tải file, job dọn file tạm. Story thêm theo quyết định #13.",
+      "out_of_scope": "Chuyển lưu trữ lạnh FT-OPS-01-03 (ảnh bàn giao / tranh chấp, ngoài 7 màn).",
+      "ac": [
+        "AC-1 Chọn file cộng dồn, mỗi file có 削除; ≤ 10MB, JPEG / PNG / HEIC / PDF, tên ≤ 200; số file tối đa theo màn",
+        "AC-2 File tải thẳng lên kho qua link ngắn hạn, không qua API route",
+        "AC-3 Người mở được bản ghi gốc thì mở được file; người khác bị chặn",
+        "AC-4 File tạm không gắn vào bản ghi nào sau 24 giờ bị dọn"
+      ],
+      "constraints": "Lưu 7 năm cho chứng từ lô, bằng chứng đính chính (Giả định Q23); không xóa cứng.",
+      "pending": "Q21, Q23",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-OPS-01-01",
+              "title": "Bảng attachments, kho file, API POST /api/attachments/upload-url, job dọn file tạm",
+              "screens": [
+                "SC-LOT-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "data-model D1",
+                "_common §7",
+                "SC-LOT-02 detail-design §1 API-3"
+              ],
+              "ac": [
+                "attachments (owner_type, owner_id, storage_path, file_name, mime, size, sha256, uploaded_by, uploaded_at, retention_class, archived_at); không DELETE",
+                "upload-url theo purpose (lot_document 1–10 file, correction_evidence 1 file): kiểm cỡ / loại / tên → MSG-LOT02-09 / -10; link hiệu lực 15 phút, path pending/{uid}/{uuid}",
+                "Job xóa file pending/ quá 24 giờ không gắn bản ghi"
+              ],
+              "lab5": [
+                "SC-LOT-02 P1",
+                "SC-LOT-02 P3"
+              ],
+              "dg": [
+                "D1",
+                "G1"
+              ],
+              "dep": [
+                "T-P6.4-01",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-OPS-01-02",
+              "title": "API GET /api/attachments/{id} kiểm role theo loại file",
+              "screens": [
+                "SC-LOT-03",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-LOT-03 detail-design §1 API-6"
+              ],
+              "ac": [
+                "lot_document → role mở được SC-LOT-03; correction_evidence → 003, 005, 006",
+                "302 tới link tải ngắn hạn; không ghi audit",
+                "Không có / không quyền → 404 MSG-LOT03-30 / 403"
+              ],
+              "lab5": [
+                "SC-LOT-03 P2"
+              ],
+              "dep": [
+                "T-OPS-01-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-OPS-01-03",
+              "title": "Component chọn và tải file",
+              "screens": [
+                "SC-LOT-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "_common §7"
+              ],
+              "ac": [
+                "Chọn cộng dồn, 削除 từng file, số file tối đa truyền vào (10 / 1)",
+                "Kiểm cỡ / loại / tên ở màn, câu MSG-LOT02-09 / -10",
+                "Xin upload-url rồi PUT từng file, báo lỗi file nào; trả danh sách { path, name, size, mime }",
+                "Dùng được bằng bàn phím, aria"
+              ],
+              "lab5": [
+                "SC-LOT-02 P2",
+                "SC-LOT-02 P3",
+                "SC-TRD-04 P10"
+              ],
+              "dep": [
+                "T-OPS-01-01",
+                "T-P3.1-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-OPS-01-04",
+              "title": "Kiểm thử E-OPS-01",
+              "screens": [
+                "SC-LOT-02",
+                "SC-LOT-03",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "story E-OPS-01"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "File 10MB + 1 byte, sai loại, tên 201 ký tự, 11 file",
+                "Mở file bằng role không được phép → bị chặn"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-OPS-01-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3.1",
+      "title": "UI và hàm DB dùng chung",
+      "function": "—",
+      "features": [],
+      "lab1": [
+        "P3.1"
+      ],
+      "screens": [
+        "SC-LOT-01",
+        "SC-LOT-02",
+        "SC-LOT-03",
+        "SC-TRD-01",
+        "SC-TRD-02",
+        "SC-TRD-03",
+        "SC-TRD-04"
+      ],
+      "roles": "Mọi role dùng 7 màn",
+      "user_story": "Là người dùng hiện trường và văn phòng, tôi muốn mọi màn có cùng cách bố trí, cùng cách báo lỗi và thao tác được bằng bàn phím, để học một lần là dùng được mọi màn.",
+      "scope": "Layout, header, bảng + bộ lọc + phân trang, form + kiểm lỗi, hộp thoại xác nhận, thông báo 5 loại, banner mất mạng; hàm DB dùng chung (ngày nghiệp vụ, khóa ngày, sinh mã, kiểm số).",
+      "out_of_scope": "Màn khóa / mở khóa ngày (E-STL-02, ngoài 7 màn) — chỉ làm bảng day_locks và hàm kiểm.",
+      "ac": [
+        "AC-1 Mọi thao tác ghi qua hộp thoại xác nhận; Enter xác nhận, Esc đóng; lỗi server hiện trong hộp thoại",
+        "AC-2 Lỗi và cảnh báo không dùng toast; lỗi tải có nút 再読み込み; bấm gửi còn lỗi → focus ô lỗi đầu",
+        "AC-3 Mất mạng → banner + khóa nút ghi ở màn không làm offline",
+        "AC-4 Ngày nghiệp vụ = ngày JST hiện tại; ngày đã khóa thì mọi hàm ghi của ngày đó bị chặn"
+      ],
+      "constraints": "WCAG 2.1 AA (P-17); tablet hiện trường chữ lỗi 16px.",
+      "pending": "Q12, Q15",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-P3.1-01",
+              "title": "Hàm DB dùng chung: ngày nghiệp vụ, day_locks + app_day_guard, sinh mã, kiểm số",
+              "screens": [],
+              "spec": [
+                "data-model D-SETTLE (day_locks)",
+                "_common §7",
+                "SC-LOT-02 detail-design §2.1"
+              ],
+              "ac": [
+                "app_business_date = ngày JST (P-30)",
+                "Bảng day_locks + app_day_guard (khóa advisory theo ngày rồi đọc day_locks)",
+                "app_counters + app_next_code(prefix, ngày) → {prefix}{yymmdd}-{nnnn}",
+                "app_clean_qty (2 số lẻ, > 0, < 10^10), app_amount_too_large (≥ 10^15), app_text_too_long"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-P3.1-02",
+              "title": "Layout, header, bảng + bộ lọc trên URL + phân trang",
+              "screens": [
+                "SC-LOT-01",
+                "SC-TRD-01"
+              ],
+              "spec": [
+                "_common §2, §3"
+              ],
+              "ac": [
+                "Layout PC và tablet, header, vùng nội dung",
+                "Component bảng 100 dòng / trang, 「全 N 件」, nút trang",
+                "Hook đồng bộ bộ lọc với query string, debounce 300 ms cho ô chữ"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            },
+            {
+              "id": "T-P3.1-03",
+              "title": "Form, hộp thoại xác nhận, 5 loại thông báo",
+              "screens": [
+                "SC-LOT-02",
+                "SC-TRD-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "_common §4, §5, §6.1–§6.4, §6.6"
+              ],
+              "ac": [
+                "Kiểm khi rời ô, aria-invalid / describedby / role=alert; bấm gửi còn lỗi → focus ô lỗi đầu (E5)",
+                "Hộp thoại xác nhận có tóm tắt, nút chính focus sẵn, khóa khi đang gửi, lỗi B trong hộp thoại",
+                "Khung đỏ / vàng thay toast cho lỗi và cảnh báo (E2); flash theo tab",
+                "Lỗi tải: khung đỏ + 再読み込み (E4)"
+              ],
+              "lab5": [
+                "_common E2",
+                "_common E4",
+                "_common E5"
+              ],
+              "dep": [
+                "T-P3.1-02"
+              ]
+            },
+            {
+              "id": "T-P3.1-04",
+              "title": "Banner mất mạng và khóa nút ghi",
+              "screens": [
+                "SC-LOT-03",
+                "SC-TRD-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "_common §7",
+                "ADR-0006"
+              ],
+              "ac": [
+                "Hook online / offline theo trình duyệt + lỗi mạng khi gọi API",
+                "Banner 「通信が切れています。この操作には接続が必要です。」 và khóa nút ghi ở màn không làm offline",
+                "Có mạng lại thì mở khóa, không cần tải lại trang"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-P3.1-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-P3.1-05",
+              "title": "Kiểm thử UI chung: bàn phím, a11y, tablet",
+              "screens": [
+                "SC-LOT-02",
+                "SC-TRD-02"
+              ],
+              "spec": [
+                "story P3.1",
+                "P-17"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "Quét a11y tự động (axe) 7 màn, không lỗi mức A / AA",
+                "Tablet hiện trường: cỡ chữ, vùng bấm, bàn phím số"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-P3.1-03",
+                "T-P3.1-04",
+                "T-LOT-01-06",
+                "T-LOT-01-07",
+                "T-LOT-03-03",
+                "T-TRD-01-09",
+                "T-TRD-01-11",
+                "T-TRD-03-02",
+                "T-TRD-04-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P6.4",
+      "title": "Môi trường và CI",
+      "function": "—",
+      "features": [],
+      "lab1": [
+        "P6.3",
+        "P6.4"
+      ],
+      "screens": [],
+      "roles": "Team phát triển",
+      "user_story": "Là thành viên team, tôi muốn môi trường dev / staging và CI dựng sẵn từ đầu, để mỗi thay đổi được kiểm tự động trước khi merge.",
+      "scope": "Phần môi trường cần cho 7 màn: Next.js + Supabase + Vercel, đường chạy migration, CI. Mã LAB-1 P6.3 (database, lưu trữ file) và P6.4 (CI / CD), chỉ phần dev / staging.",
+      "out_of_scope": "Production hardening (DNS / WAF, giám sát, backup, runbook — P6.1, P6.2, P6.5→P6.7) — chưa thành issue.",
+      "ac": [
+        "AC-1 Môi trường dev và staging chạy được app + DB + kho file; migration chạy tự động theo thứ tự",
+        "AC-2 Mỗi pull request chạy lint, typecheck, unit test, test hàm DB, kiểm migration; đỏ thì không merge"
+      ],
+      "constraints": "Nền tảng theo ADR-0001.",
+      "pending": "—",
+      "groups": [
+        {
+          "role": "Infra",
+          "tasks": [
+            {
+              "id": "T-P6.4-01",
+              "title": "Dựng Next.js + Supabase (dev, staging) + Vercel, đường chạy migration",
+              "screens": [],
+              "spec": [
+                "ADR-0001",
+                "architecture"
+              ],
+              "ac": [
+                "Repo app Next.js (App Router); Vercel vùng hnd1, Supabase vùng Tokyo (ADR-0001); hai môi trường dev + staging (Giả định)",
+                "Migration theo thứ tự, chạy lại được trên DB trống; seed dữ liệu mẫu tách riêng",
+                "Biến môi trường và secret không nằm trong repo"
+              ],
+              "lab5": [],
+              "dep": []
+            },
+            {
+              "id": "T-P6.4-02",
+              "title": "CI: lint, typecheck, unit test, test hàm DB, kiểm migration",
+              "screens": [],
+              "spec": [
+                "ADR-0002"
+              ],
+              "ac": [
+                "Workflow chạy trên mỗi pull request (danh sách bước là Giả định của team)",
+                "Test hàm DB trên Postgres tạm (chạy migration rồi test)",
+                "Bắt buộc xanh mới merge"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

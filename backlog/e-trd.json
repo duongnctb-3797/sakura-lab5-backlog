@@ -1,0 +1,1020 @@
+{
+  "id": "E-TRD",
+  "title": "Giao dịch",
+  "goal": "003 ghi và xác nhận giao dịch thỏa thuận (~90%) và kết quả đấu giá (~10%) ngay tại bàn điều hành; hủy, xem lịch sử, gửi đính chính trên một trang chi tiết.",
+  "stories": [
+    {
+      "id": "E-TRD-01",
+      "title": "Giao dịch thỏa thuận",
+      "function": "F-TRD-01",
+      "features": [
+        "FT-TRD-01-01",
+        "FT-TRD-01-02",
+        "FT-TRD-01-03",
+        "FT-TRD-01-04",
+        "FT-PTY-02-04"
+      ],
+      "lab1": [
+        "E-TRD-01.1",
+        "E-TRD-01.2",
+        "E-TRD-01.3"
+      ],
+      "screens": [
+        "SC-TRD-01",
+        "SC-TRD-02",
+        "SC-TRD-04"
+      ],
+      "roles": "003 Giao dịch (tạo, xác nhận); 005 Đối soát (xem danh sách)",
+      "user_story": "Là nhân viên giao dịch, tôi muốn tạo và xác nhận giao dịch thỏa thuận ngay tại bàn điều hành, để kết quả được ghi một lần, có người chịu trách nhiệm, không phải chép lại từ phiếu giấy và fax.",
+      "scope": "Danh sách giao dịch (SC-TRD-01); tạo nháp → xác nhận (SC-TRD-02); sửa nháp và xác nhận nháp ở SC-TRD-04 (vùng D, hộp thoại 40, 42); kiểm lúc xác nhận; cảnh báo hạn mức ACT-03.",
+      "out_of_scope": "Hủy (E-TRD-02), đấu giá (E-TRD-03), xem chi tiết / lịch sử (E-TRD-04), đính chính (E-COR-01), thanh toán / chuyển tiền (SCOPE-OUT-05).",
+      "ac": [
+        "AC-1 Lô 公開 còn số khả dụng → 003 nhập lô, người mua, số lượng, đơn giá rồi lưu → giao dịch 下書き, ngày nghiệp vụ = hôm nay JST (không sửa được, P-30)",
+        "AC-2 Nháp hợp lệ → 003 xác nhận → 確定, mã giao dịch duy nhất, ghi người + giờ xác nhận, lô trừ đúng số đã bán, có audit",
+        "AC-3 Người mua hết hiệu lực / tạm đình chỉ lúc xác nhận → từ chối, hiện lý do, nháp giữ lại, lô không đổi; không có nút vượt chặn (P-18)",
+        "AC-4 Số lượng > số khả dụng → từ chối, hiện lý do, nháp giữ lại",
+        "AC-5 Lô chưa 公開 → không cho tạo / xác nhận, hiện lý do (P-11, Q13)",
+        "AC-6 Người mua ACT-03 vượt hạn mức ngày → chỉ cảnh báo, vẫn xác nhận được (Q10)",
+        "AC-7 Thiếu trường / sai giới hạn → báo dưới đúng ô, không gửi",
+        "AC-8 Cả luồng tạo → xác nhận làm được chỉ bằng bàn phím (NFR-USE-01)",
+        "AC-9 Danh sách mặc định ngày nghiệp vụ hôm nay; lọc trạng thái, loại, người mua, mã giao dịch, mã lô; phân trang 100 dòng"
+      ],
+      "constraints": "Ngày cao điểm ~1,200 giao dịch, 600 lô (FIG-LOAD-01); thao tác giao dịch không chậm giờ cao điểm (NFR-PERF-02); hai người xác nhận cùng lô không làm số âm (ADR-0004).",
+      "pending": "Q07, Q10, Q11 (1), Q13",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-TRD-01-01",
+              "title": "Migration trades, trade_adjustments, corrections, correction_events, view trade_effective, RLS, index",
+              "screens": [
+                "SC-TRD-01"
+              ],
+              "spec": [
+                "data-model D-TRADE",
+                "SC-TRD-01 detail-design §2",
+                "ADR-0005",
+                "data-model D-SETTLE"
+              ],
+              "ac": [
+                "Bảng trades chung cho thỏa thuận và đấu giá (kind), CHECK trades_auction_at_kind; enum trạng thái giữ 確認待ち (G5)",
+                "trade_adjustments + view trade_effective (security_invoker) = gốc + chênh lệch đã duyệt",
+                "RLS read_trades: nội bộ đọc mọi giao dịch",
+                "Index business_date, status, buyer_party_id, lot_id, UNIQUE trade_code; trigram cho trade_code (lot_code ở T-LOT-01-01; đo ở T-TRD-01-14)",
+                "Cột trades.delivered_qty (≥ 0, lũy kế đã bàn giao) theo data-model D-TRADE",
+                "Bảng corrections, correction_events (action: request · return · resubmit · approve · reject) theo data-model D-SETTLE — màn đính chính ngoài backlog (NI-06) nhưng bảng cần cho E-COR-01 và khóa ngoại"
+              ],
+              "lab5": [
+                "SC-TRD-01 P6"
+              ],
+              "dg": [
+                "G5"
+              ],
+              "dep": [
+                "T-P6.4-01",
+                "T-LOT-01-01",
+                "T-PTY-02-01"
+              ]
+            },
+            {
+              "id": "T-TRD-01-02",
+              "title": "Hàm create_trade_draft, chống tạo trùng bằng p_id",
+              "star": true,
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §2",
+                "_common §5",
+                "data-model D9"
+              ],
+              "ac": [
+                "Kiểm 9 bước theo thứ tự, dừng ở lỗi đầu tiên; mỗi bước từ chối có audit blocked (app_reject)",
+                "Nhận p_id: cùng id cùng người tạo → trả giao dịch cũ (already: true), khác người → DUPLICATE MSG-C-501",
+                "Mã T{yymmdd}-{nnnn} từ app_next_code; trạng thái 下書き; chưa trừ số lượng lô",
+                "Người mua không được là ACT-01; lô phải 公開; hôm nay chưa khóa",
+                "Test: gửi lại cùng id không tạo dòng thứ hai",
+                "Ghi trade_events create (helper của T-TRD-04-01)"
+              ],
+              "lab5": [
+                "SC-TRD-02 P10"
+              ],
+              "dg": [
+                "D9",
+                "G13"
+              ],
+              "dep": [
+                "T-TRD-01-01",
+                "T-P3.1-01",
+                "T-AUD-01-01",
+                "T-TRD-04-01"
+              ]
+            },
+            {
+              "id": "T-TRD-01-03",
+              "title": "Hàm confirm_trade: transaction, khóa dòng, kiểm, trừ sổ lô",
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §2",
+                "ADR-0002",
+                "ADR-0004"
+              ],
+              "ac": [
+                "Một transaction; khóa trades rồi lots (FOR UPDATE)",
+                "Kiểm: role 003, trạng thái 下書き, ngày giao dịch và hôm nay chưa khóa, lô 公開, người mua hiệu lực (app_party_is_valid), số lượng ≤ khả dụng",
+                "Ghi: trừ available_qty qua sổ lot_qty_ledger, trades → 確定 + người/giờ xác nhận, app_recompute_lot_status, audit trước/sau",
+                "Câu từ chối đúng mã MSG-TRD02-25…29",
+                "Ghi trade_events confirm"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-01-02",
+                "T-LOT-03-01",
+                "T-PTY-02-01",
+                "T-TRD-04-01"
+              ]
+            },
+            {
+              "id": "T-TRD-01-04",
+              "title": "Cảnh báo hạn mức ACT-03 (chỉ cảnh báo, không chặn)",
+              "star": true,
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §1 API-1, §2 bước 7",
+                "PREMISE (LAB-4) §3 #10"
+              ],
+              "ac": [
+                "confirm_trade: tổng effective_amount_jpy 確定/更正 cùng ngày + giao dịch này > daily_limit_jpy → warnings[LIMIT_EXCEEDED] MSG-TRD02-30, vẫn 確定",
+                "API options trả today_amount_jpy cho bên có hạn mức, cùng công thức với confirm_trade",
+                "Chỉ áp ACT-03; ACT-02 / ACT-04 không có hạn mức"
+              ],
+              "lab5": [
+                "SC-TRD-02 P1"
+              ],
+              "dep": [
+                "T-TRD-01-03",
+                "T-TRD-01-05"
+              ]
+            },
+            {
+              "id": "T-TRD-01-05",
+              "title": "API GET /api/trades/options (tìm lô ở server)",
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03",
+                "SC-TRD-01"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §1 API-1"
+              ],
+              "ac": [
+                "q tìm một phần mã lô hoặc tên hàng (cắt 30 ký tự, ký tự an toàn); limit mặc định và tối đa 50; lot = id lô luôn có trong kết quả",
+                "Chỉ lô 公開 còn số > 0, mới trước; trả lotsTotal",
+                "buyers: mọi bên khác ACT-01, kèm trạng thái và kỳ hiệu lực",
+                "Role 003, 005"
+              ],
+              "lab5": [
+                "SC-TRD-02 P2"
+              ],
+              "dep": [
+                "T-TRD-01-01",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-TRD-01-06",
+              "title": "API POST /api/trades (lưu nháp, lưu + xác nhận)",
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §1 API-2",
+                "_common §6.5"
+              ],
+              "ac": [
+                "Kiểm dạng: uuid, qty hữu hạn, unitPrice nguyên 0…2,147,483,647, kind, id → sai 400 MSG-C-305",
+                "Nhận id (UUID của form), truyền p_id",
+                "confirm: true → tạo nháp rồi confirm_trade; nháp đã có và đã 確定 thì không gọi lại",
+                "Luôn 200 khi nháp đã tạo; kết quả xác nhận nằm trong confirm { ok, code, message, warnings }",
+                "Response có already: boolean"
+              ],
+              "lab5": [
+                "SC-TRD-02 P10"
+              ],
+              "dep": [
+                "T-TRD-01-02",
+                "T-TRD-01-03",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-TRD-01-07",
+              "title": "Hàm update_trade_draft + API PATCH /api/trades/{id}, POST /api/trades/{id}/confirm",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-04 detail-design §1 API-3, API-4, §2"
+              ],
+              "ac": [
+                "update_trade_draft 10 bước: không đổi lô, ngày nghiệp vụ; không kiểm hiệu lực / số khả dụng (để lúc xác nhận)",
+                "Lỗi đúng bảng API-3 (INVALID_STATUS khi tab khác vừa xác nhận)",
+                "API-4 bị từ chối trả HTTP 4xx (rpcResponse), thành công trả warnings",
+                "Ghi chỉ JSON cùng origin",
+                "Ghi trade_events edit_draft (trước / sau 4 trường)"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-01-03",
+                "T-TRD-04-01",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-TRD-01-08",
+              "title": "API GET /api/trades (lọc, phân trang, giá trị hiệu lực)",
+              "screens": [
+                "SC-TRD-01"
+              ],
+              "spec": [
+                "SC-TRD-01 detail-design §1 API-1, §2"
+              ],
+              "ac": [
+                "Query date / all, status, kind, party, q, lot, page; sai dạng → 400",
+                "100 dòng / trang, total = count cùng điều kiện, xếp trade_code",
+                "qty, unit_price_jpy, amount_jpy đọc từ trade_effective",
+                "canCreate theo role 003",
+                "q, lot: bỏ khoảng trắng hai đầu, cắt 30 ký tự, bỏ ký tự khác chữ / số / -; page số nguyên ≥ 1; join lots inner để lọc theo mã lô"
+              ],
+              "lab5": [
+                "SC-TRD-01 P1",
+                "SC-TRD-01 P3"
+              ],
+              "dep": [
+                "T-TRD-01-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-TRD-01-09",
+              "title": "Form dùng chung trade-entry-form (SC-TRD-02)",
+              "screens": [
+                "SC-TRD-02"
+              ],
+              "items": {
+                "SC-TRD-02": "1-12"
+              },
+              "spec": [
+                "SC-TRD-02 screen-spec §3–§5",
+                "_common §4, §5"
+              ],
+              "ac": [
+                "Item 1–12 và event 0–12b đúng spec; item 3 cảnh báo hiệu lực, item 4 số đã mua / hạn mức (ACT-03)",
+                "Kiểm khi rời ô: số lượng 2 số lẻ, < 10^10, ≤ số còn lại; đơn giá ≤ 2,147,483,647; thành tiền < 10^15",
+                "Sinh UUID khi mở form, gửi làm id; đổi khi mở lại hoặc sau khi tạo xong",
+                "Không có lô → chữ MSG-TRD02-10; lỗi tải có nút 再読み込み; mất mạng: banner + khóa item 10, 11",
+                "aria-describedby, aria-required; cả luồng làm được bằng bàn phím",
+                "Xác nhận bị từ chối → SC-TRD-04 của nháp, khung đỏ (flash)",
+                "Item 4 (ACT-03): hiện số đã mua hôm nay / hạn mức; A + item 7 > B → dòng vàng MSG-TRD02-08, tính lại mỗi lần gõ item 5, 6 (báo trước khi vượt)"
+              ],
+              "lab5": [
+                "SC-TRD-02 P3",
+                "SC-TRD-02 P4",
+                "SC-TRD-02 P5",
+                "SC-TRD-02 P6",
+                "SC-TRD-02 P8",
+                "SC-TRD-02 P10",
+                "SC-TRD-02 P1"
+              ],
+              "dep": [
+                "T-TRD-01-06",
+                "T-P3.1-03",
+                "T-P3.1-04",
+                "T-TRD-01-05"
+              ]
+            },
+            {
+              "id": "T-TRD-01-10",
+              "title": "Ô chọn lô tìm ở server, giữ thao tác bàn phím",
+              "screens": [
+                "SC-TRD-02",
+                "SC-TRD-03"
+              ],
+              "items": {
+                "SC-TRD-02": "1"
+              },
+              "spec": [
+                "SC-TRD-02 screen-spec item 1",
+                "SC-TRD-02 detail-design §4 P2"
+              ],
+              "ac": [
+                "Gõ mã lô / tên hàng → gọi API options sau 300 ms ngừng gõ",
+                "Hiện tối đa 50 lô; nhiều hơn → MSG-TRD02-31 dưới ô",
+                "Mở từ SC-LOT-03 (?lot=) chọn sẵn lô nếu còn bán được",
+                "Chọn được bằng phím mũi tên / Enter"
+              ],
+              "lab5": [
+                "SC-TRD-02 P2"
+              ],
+              "dep": [
+                "T-TRD-01-05"
+              ]
+            },
+            {
+              "id": "T-TRD-01-11",
+              "title": "Màn SC-TRD-01 danh sách giao dịch",
+              "screens": [
+                "SC-TRD-01"
+              ],
+              "items": {
+                "SC-TRD-01": "1-23"
+              },
+              "spec": [
+                "SC-TRD-01 screen-spec",
+                "_common §3"
+              ],
+              "ac": [
+                "Item 1–23 đúng spec; 「全 N 件」 = total của server; item 22 phân trang",
+                "Bộ lọc và trang nằm trên URL, quay lại từ SC-TRD-04 / SC-LOT-03 giữ nguyên",
+                "Ô mã: tối đa 30 ký tự, ký tự ngoài chữ / số / - báo lỗi A; gửi sau 300 ms",
+                "Nút 9, 10 chỉ hiện khi canCreate"
+              ],
+              "lab5": [
+                "SC-TRD-01 P1",
+                "SC-TRD-01 P2",
+                "SC-TRD-01 P4",
+                "SC-TRD-01 P5",
+                "SC-TRD-04 P14"
+              ],
+              "dep": [
+                "T-TRD-01-08",
+                "T-P3.1-02",
+                "T-TRD-01-05"
+              ]
+            },
+            {
+              "id": "T-TRD-01-12",
+              "title": "Nhãn trạng thái giao dịch theo FIG-012 (確認待ち, 更正)",
+              "star": true,
+              "screens": [
+                "SC-TRD-01",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-04 detail-design §4 P18",
+                "data-model G12"
+              ],
+              "ac": [
+                "pending → 確認待ち, correcting → 更正 ở mọi chỗ hiện trạng thái (badge, bộ lọc, ⓘ); enum không đổi",
+                "Câu MSG-TRD04-18 dùng 「更正」",
+                "Test snapshot nhãn 5 trạng thái"
+              ],
+              "lab5": [
+                "SC-TRD-01 P8",
+                "SC-TRD-04 P18"
+              ],
+              "dg": [
+                "G12"
+              ],
+              "dep": [
+                "T-P3.1-02"
+              ]
+            },
+            {
+              "id": "T-TRD-01-13",
+              "title": "SC-TRD-04 vùng D sửa nháp + hộp thoại xác nhận (40), lưu nháp (42)",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "items": {
+                "SC-TRD-04": "4,21-27,40,42"
+              },
+              "spec": [
+                "SC-TRD-04 screen-spec vùng D, G",
+                "SC-TRD-04 detail-design §4 P7, P9"
+              ],
+              "ac": [
+                "Vùng D chỉ hiện với 003, nháp, ngày chưa khóa; lô không đổi được",
+                "Dùng form chung, kiểm đủ giới hạn item 22–25 khi rời ô",
+                "Item 26 và hộp thoại 42 hiện ngày nghiệp vụ của nháp",
+                "Xác nhận OK: toast, tải lại; cảnh báo → khung vàng item 8; từ chối: câu trong hộp thoại",
+                "Item 25 (đấu giá): không trước 00:00 JST của ngày nghiệp vụ của nháp → MSG-TRD03-03",
+                "Lưu nháp thành công → xóa khung đỏ item 7 (clearFlash)",
+                "Mất mạng: khóa item 4, 27"
+              ],
+              "lab5": [
+                "SC-TRD-04 P7",
+                "SC-TRD-04 P9",
+                "SC-TRD-04 P17",
+                "SC-TRD-04 P6",
+                "SC-TRD-04 P13"
+              ],
+              "dep": [
+                "T-TRD-01-07",
+                "T-TRD-01-09",
+                "T-TRD-04-03",
+                "T-TRD-01-05"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-TRD-01-14",
+              "title": "Test hai người xác nhận cùng lô + load test giờ cao điểm",
+              "star": true,
+              "screens": [
+                "SC-TRD-01",
+                "SC-TRD-02"
+              ],
+              "spec": [
+                "SC-TRD-02 detail-design §2 Đồng thời",
+                "SC-TRD-01 detail-design §2 Hiệu năng",
+                "ADR-0004"
+              ],
+              "ac": [
+                "Script nhiều phiên xác nhận cùng lô: không bao giờ âm, người sau nhận QTY_EXCEEDS",
+                "Dữ liệu 1,200 giao dịch / ngày + 7 năm: danh sách mặc định và 全期間 p95 ≤ 2 giây (NFR-PERF-01); nếu count chậm → báo để chọn số ước lượng",
+                "Báo cáo kết quả đo"
+              ],
+              "lab5": [
+                "SC-TRD-01 P6"
+              ],
+              "dep": [
+                "T-TRD-01-03",
+                "T-TRD-01-08"
+              ]
+            },
+            {
+              "id": "T-TRD-01-15",
+              "title": "Kiểm thử E-TRD-01",
+              "screens": [
+                "SC-TRD-01",
+                "SC-TRD-02",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "story E-TRD-01"
+              ],
+              "ac": [
+                "Test case + chạy cho AC-1→9",
+                "Người mua ACT-02, ACT-03, ACT-04 hiệu lực / hết hiệu lực; cảnh báo hạn mức ACT-03",
+                "Gửi lại / bấm đúp không tạo nháp thứ hai",
+                "Ghi lỗi thành issue, test lại"
+              ],
+              "lab5": [
+                "SC-TRD-02 P9"
+              ],
+              "dep": [
+                "T-TRD-01-11",
+                "T-TRD-01-13"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-TRD-02",
+      "title": "Hủy giao dịch",
+      "function": "F-TRD-02",
+      "features": [
+        "FT-TRD-02-01"
+      ],
+      "lab1": [
+        "E-TRD-02.1"
+      ],
+      "screens": [
+        "SC-TRD-04"
+      ],
+      "roles": "003 Giao dịch",
+      "user_story": "Là nhân viên giao dịch, tôi muốn hủy giao dịch nhập sai khi ngày chưa khóa, kèm lý do, để số lượng lô được trả lại đúng và lịch sử vẫn còn.",
+      "scope": "Nút 取り消す (item 5), hộp thoại 41, hàm cancel_trade.",
+      "out_of_scope": "Sửa sau khi khóa ngày (đi đường đính chính, E-COR-01).",
+      "ac": [
+        "AC-1 Nháp hoặc 確定, ngày chưa khóa, chưa giao → 003 hủy có lý do → 取消, lưu người / giờ / lý do",
+        "AC-2 Hủy giao dịch 確定 → trả về lô đúng số lượng hiệu lực (gốc + đính chính đã duyệt), sổ có dòng 取引取消; lô đang 確定 vì bán hết → về 公開",
+        "AC-3 Ngày đã khóa / đã giao / đang 更正 → không hủy được, hiện lý do",
+        "AC-4 Lý do bắt buộc, ≤ 500 ký tự"
+      ],
+      "constraints": "Hủy cả 確定: Giả định Q11 (2).",
+      "pending": "Q11 (2)",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-TRD-02-01",
+              "title": "Hàm cancel_trade + API POST /api/trades/{id}/cancel",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-04 detail-design §1 API-5, §2, §3"
+              ],
+              "ac": [
+                "9 bước theo thứ tự; lý do > 500 bị API chặn 400",
+                "Đã 確定: hoàn effective_qty (không phải qty gốc) qua sổ, reason cancel, app_recompute_lot_status",
+                "Ghi trade_events cancel + audit",
+                "Lỗi đúng bảng API-5"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-01-03",
+                "T-TRD-04-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-TRD-02-02",
+              "title": "Nút hủy + hộp thoại 41",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "items": {
+                "SC-TRD-04": "5,41"
+              },
+              "spec": [
+                "SC-TRD-04 screen-spec item 5, 41"
+              ],
+              "ac": [
+                "Nút chỉ hiện theo điều kiện item 5",
+                "Hộp thoại: dòng số hiệu lực sẽ trả về lô (MSG-TRD04-15, trade.effective.qty) chỉ khi giao dịch 確定",
+                "41b mờ khi lý do trống; lỗi trong hộp thoại; OK → toast, tải lại",
+                "Mất mạng: khóa item 5"
+              ],
+              "lab5": [
+                "SC-TRD-04 P4",
+                "SC-TRD-04 P13"
+              ],
+              "dep": [
+                "T-TRD-02-01",
+                "T-TRD-04-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-TRD-02-03",
+              "title": "Kiểm thử E-TRD-02",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "story E-TRD-02"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "Hủy giao dịch đã có đính chính duyệt: số hoàn = số hiệu lực"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-02-02"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-TRD-03",
+      "title": "Kết quả đấu giá",
+      "function": "F-TRD-03",
+      "features": [
+        "FT-TRD-03-01",
+        "FT-TRD-03-02"
+      ],
+      "lab1": [
+        "E-TRD-03.1"
+      ],
+      "screens": [
+        "SC-TRD-03"
+      ],
+      "roles": "003 Giao dịch",
+      "user_story": "Là nhân viên giao dịch, tôi muốn nhập kết quả cuối của phiên đấu giá ngay sau phiên, để kết quả có người chịu trách nhiệm và vào đối soát ngày mà không qua phiếu, fax.",
+      "scope": "Ghi và xác nhận kết quả cuối (người thắng, số lượng, đơn giá, giờ chốt). Dùng chung API, hàm DB và form với E-TRD-01.",
+      "out_of_scope": "Điều hành phiên, chọn lô đi đấu giá, OCR / nhận dạng ký hiệu (P-10, FR-SERI-01).",
+      "ac": [
+        "AC-1 003 nhập người thắng, số lượng, đơn giá, giờ chốt → lưu, kind = đấu giá",
+        "AC-2 Kết quả hợp lệ → xác nhận, ghi người xác nhận, trừ số lượng lô",
+        "AC-3 Người thắng hết hiệu lực, vượt số khả dụng, lô chưa 公開 → từ chối như E-TRD-01",
+        "AC-4 Không có OCR, không suy kết quả từ ảnh",
+        "AC-5 Cả luồng làm được bằng bàn phím",
+        "AC-6 Giờ chốt không ở tương lai quá 5 phút và không trước 00:00 JST của ngày nghiệp vụ (#15)"
+      ],
+      "constraints": "Khung giờ đấu giá trong RFP chưa thống nhất; mốc 00:00 JST là giả định (#15).",
+      "pending": "Q11 (1)",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-TRD-03-01",
+              "title": "Giờ đấu giá trong ngày nghiệp vụ: app_auction_time_ok",
+              "star": true,
+              "screens": [
+                "SC-TRD-03",
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-03 detail-design §2",
+                "ADR-0005"
+              ],
+              "ac": [
+                "app_auction_time_ok nhận thêm ngày nghiệp vụ: at ≥ 00:00 JST của ngày đó → sai MSG-TRD03-03; at ≤ now + 5 phút → sai MSG-TRD03-02",
+                "create_trade_draft truyền hôm nay; update_trade_draft truyền ngày của nháp",
+                "API kiểm auctionAt null hoặc đọc được bằng Date.parse",
+                "Test biên: 23:59 hôm trước, 00:00, now + 5 phút"
+              ],
+              "lab5": [
+                "SC-TRD-03 A2",
+                "SC-TRD-04 P17"
+              ],
+              "dep": [
+                "T-TRD-01-02",
+                "T-TRD-01-07"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-TRD-03-02",
+              "title": "Màn SC-TRD-03 trên form dùng chung",
+              "screens": [
+                "SC-TRD-03"
+              ],
+              "items": {
+                "SC-TRD-03": "1-13"
+              },
+              "spec": [
+                "SC-TRD-03 screen-spec",
+                "SC-TRD-03 detail-design §4"
+              ],
+              "ac": [
+                "Item 1–13 đúng spec; form chung đổi nhãn theo kind: 落札者 ở item 2 và hộp thoại",
+                "Item 8 giờ JST đổi sang ISO UTC; kiểm khi rời ô: không tương lai, không trước 00:00 JST hôm nay",
+                "Các phần chung (tìm lô, hạn mức, kiểm số, offline) dùng lại từ T-TRD-01-09, T-TRD-01-10"
+              ],
+              "lab5": [
+                "SC-TRD-03 A1",
+                "SC-TRD-03 A2",
+                "SC-TRD-03 A3"
+              ],
+              "dep": [
+                "T-TRD-01-09",
+                "T-TRD-03-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-TRD-03-03",
+              "title": "Kiểm thử E-TRD-03",
+              "screens": [
+                "SC-TRD-03"
+              ],
+              "spec": [
+                "story E-TRD-03"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→6",
+                "Lọc loại = đấu giá ở SC-TRD-01 ra đúng"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-03-02",
+                "T-TRD-01-11"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-TRD-04",
+      "title": "Tra cứu, lịch sử giao dịch",
+      "function": "F-TRD-04",
+      "features": [
+        "FT-TRD-04-01",
+        "FT-TRD-04-02"
+      ],
+      "lab1": [
+        "E-TRD-04.1"
+      ],
+      "screens": [
+        "SC-TRD-04"
+      ],
+      "roles": "003 Giao dịch, 005 Đối soát (xem)",
+      "user_story": "Là nhân viên đối soát, tôi muốn mở một giao dịch và thấy nội dung, trạng thái, ai làm gì lúc nào kèm giá trị trước / sau và lý do, để truy được mọi thay đổi khi đối soát.",
+      "scope": "Trang SC-TRD-04: vùng A (đầu trang), B (thông báo), C (nội dung), E (lịch sử); bảng trade_events và API đọc chi tiết.",
+      "out_of_scope": "Sửa nháp / xác nhận (E-TRD-01), hủy (E-TRD-02), gửi đính chính (E-COR-01).",
+      "ac": [
+        "AC-1 003 / 005 mở giao dịch → thấy nội dung gốc và giá trị hiệu lực khi có đính chính đã duyệt",
+        "AC-2 Lịch sử hiện mọi thao tác (tạo, sửa nháp, xác nhận, hủy, 5 bước đính chính) với người, giờ, trước → sau, lý do; dòng đính chính link tới yêu cầu",
+        "AC-3 Ngày đã khóa → dòng thông báo theo trạng thái, ẩn nút sửa / xác nhận / hủy",
+        "AC-4 Mã không có hoặc sai dạng → 「取引が見つかりません」"
+      ],
+      "constraints": "Lịch sử chỉ ghi thêm (ADR-0008); 003 / 005 không đọc audit_logs nên dùng bảng riêng trade_events (D8).",
+      "pending": "—",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-TRD-04-01",
+              "title": "Bảng trade_events và ghi ở 7 hàm",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "data-model D8",
+                "SC-TRD-04 detail-design §2 Ghi lịch sử",
+                "ADR-0008"
+              ],
+              "ac": [
+                "Bảng trade_events chỉ ghi thêm (không UPDATE / DELETE), RLS read_internal",
+                "Hàm dùng chung ghi trade_events (cùng transaction với hàm gọi); 5 hàm của 7 màn tự gọi ở task của mình: T-TRD-01-02, T-TRD-01-03, T-TRD-01-07, T-TRD-02-01, T-COR-01-01",
+                "resubmit_correction, decide_correction (hàm của SC-COR-02) thêm dòng ghi trade_events, 5 giá trị khớp correction_events.action",
+                "Bị từ chối thì không ghi"
+              ],
+              "lab5": [
+                "SC-TRD-04 P1",
+                "SC-TRD-04 P2"
+              ],
+              "dg": [
+                "D8"
+              ],
+              "dep": [
+                "T-TRD-01-01"
+              ]
+            },
+            {
+              "id": "T-TRD-04-02",
+              "title": "API GET /api/trades/{id}",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-04 detail-design §1 API-1"
+              ],
+              "ac": [
+                "Trả trade, adjustments (+ correction_id), openCorrection, dayLocked, can, history[] từ trade_events",
+                "Mã sai dạng → 404 MSG-TRD04-19 như mã không có",
+                "Lỗi truy vấn → 500 có câu báo chuẩn"
+              ],
+              "lab5": [
+                "SC-TRD-04 P11",
+                "SC-TRD-04 P12"
+              ],
+              "dep": [
+                "T-TRD-04-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-TRD-04-03",
+              "title": "SC-TRD-04 khung trang, vùng A, B, C",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "items": {
+                "SC-TRD-04": "1-3,6-20"
+              },
+              "spec": [
+                "SC-TRD-04 screen-spec vùng A, B, C, §5"
+              ],
+              "ac": [
+                "Item 1–3, 6–20 đúng spec; item 20 hiện giá trị hiệu lực khi có đính chính duyệt",
+                "Khung đỏ / vàng mang từ SC-TRD-02/03 (flash theo tab), không dùng toast; mất sau khi thao tác thành công",
+                "Item 10 chọn câu theo trạng thái (nháp MSG-TRD04-36)",
+                "Trạng thái màn: đang tải, lỗi tải, không tìm thấy, không quyền, mất mạng (banner; khóa nút do task làm nút đó: 4, 27 → T-TRD-01-13; 5 → T-TRD-02-02; 38 → T-COR-01-02)"
+              ],
+              "lab5": [
+                "SC-TRD-04 P3",
+                "SC-TRD-04 P5",
+                "SC-TRD-04 P6",
+                "SC-TRD-04 P13",
+                "SC-TRD-04 P16"
+              ],
+              "dep": [
+                "T-TRD-04-02",
+                "T-P3.1-03",
+                "T-P3.1-04"
+              ]
+            },
+            {
+              "id": "T-TRD-04-04",
+              "title": "SC-TRD-04 vùng E lịch sử (item 28–30)",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "items": {
+                "SC-TRD-04": "28-30"
+              },
+              "spec": [
+                "SC-TRD-04 screen-spec vùng E"
+              ],
+              "ac": [
+                "Bảng 履歴: một dòng một thao tác, nhãn theo action, trước → sau, lý do; dòng đính chính link SC-COR-02",
+                "Bảng 訂正による変更 có cột 申請 link yêu cầu",
+                "Xếp cũ → mới"
+              ],
+              "lab5": [
+                "SC-TRD-04 P1",
+                "SC-TRD-04 P2"
+              ],
+              "dep": [
+                "T-TRD-04-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-TRD-04-05",
+              "title": "Kiểm thử E-TRD-04",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "story E-TRD-04",
+                "SC-TRD-04 screen-spec §5 bảng biến thể"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "Đủ 10 biến thể trạng thái × role ở §5",
+                "Lịch sử có dòng cho mọi thao tác đã làm ở E-TRD-01/02, E-COR-01"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-TRD-04-04",
+                "T-TRD-01-13",
+                "T-TRD-02-02",
+                "T-COR-01-02"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-COR-01",
+      "title": "Gửi đính chính (phần trên SC-TRD-04)",
+      "function": "F-COR-01",
+      "features": [
+        "FT-COR-01-01"
+      ],
+      "lab1": [
+        "E-COR-01.1"
+      ],
+      "screens": [
+        "SC-TRD-04"
+      ],
+      "roles": "003 Giao dịch, 005 Đối soát",
+      "user_story": "Là nhân viên giao dịch hoặc đối soát, tôi muốn gửi yêu cầu sửa giao dịch đã xác nhận kèm lý do và bằng chứng, để sai sót được sửa công khai, có người duyệt, không sửa âm thầm.",
+      "scope": "Khối F (item 31–39) và hộp thoại 43 trên SC-TRD-04; hàm request_correction. Đặt dưới epic Giao dịch theo quyết định #11.",
+      "out_of_scope": "Danh sách, gửi lại, duyệt yêu cầu (SC-COR-01, SC-COR-02, E-COR-02) — chưa thành issue.",
+      "ac": [
+        "AC-1 Giao dịch 確定 → 003 / 005 gửi số lượng, đơn giá mới, lý do, bằng chứng → tạo yêu cầu riêng, giao dịch → 更正, số liệu gốc không đổi",
+        "AC-2 Thiếu bằng chứng → không gửi được",
+        "AC-3 Ngày đã khóa → vẫn gửi được (đường duy nhất sau khóa)",
+        "AC-4 Giá trị mới giống hiện tại, nhỏ hơn số đã giao, hoặc đang có yêu cầu mở → từ chối, hiện lý do"
+      ],
+      "constraints": "Bằng chứng: 1 file, ≤ 10MB, JPEG / PNG / HEIC / PDF, lưu 7 năm (Giả định Q23).",
+      "pending": "— (dựa trên P-01)",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-COR-01-01",
+              "title": "Hàm request_correction + API POST /api/corrections nhận file thật",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "SC-TRD-04 detail-design §1 API-6, §2, §3",
+                "data-model D1"
+              ],
+              "ac": [
+                "8 bước theo thứ tự; không kiểm ngày khóa, không kiểm số khả dụng (để lúc duyệt)",
+                "Nhận evidence { path, name, size, mime }; ghi attachments owner_type correction_evidence, retention 7y",
+                "Ghi corrections, correction_events request, trade_events correction_request, audit",
+                "Lỗi đúng bảng API-6"
+              ],
+              "lab5": [
+                "SC-TRD-04 P10"
+              ],
+              "dg": [
+                "D1",
+                "G1"
+              ],
+              "dep": [
+                "T-TRD-04-01",
+                "T-OPS-01-01",
+                "T-P3.1-01",
+                "T-AUD-01-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-COR-01-02",
+              "title": "Khối đính chính (item 31–39) + hộp thoại 43",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "items": {
+                "SC-TRD-04": "31-39,43"
+              },
+              "spec": [
+                "SC-TRD-04 screen-spec vùng F, G"
+              ],
+              "ac": [
+                "Hiện theo điều kiện vùng F; có yêu cầu mở → item 39 thay khối",
+                "Kiểm ở màn: 2 số lẻ, < 10^10, ≥ đã giao, thành tiền < 10^15, không đổi → MSG-TRD04-07",
+                "Item 37 dùng component file chung, đúng 1 file",
+                "Hộp thoại 43 hiện trước → sau, chênh lệch; OK → SC-COR-02 của yêu cầu mới",
+                "Mất mạng: khóa item 38"
+              ],
+              "lab5": [
+                "SC-TRD-04 P8",
+                "SC-TRD-04 P10",
+                "SC-TRD-04 P13"
+              ],
+              "dep": [
+                "T-COR-01-01",
+                "T-OPS-01-03",
+                "T-TRD-04-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-COR-01-03",
+              "title": "Kiểm thử E-COR-01 (phần SC-TRD-04)",
+              "screens": [
+                "SC-TRD-04"
+              ],
+              "spec": [
+                "story E-COR-01"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "005 gửi được, 005 không thấy nút khác",
+                "File sai cỡ / loại bị chặn"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-COR-01-02"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

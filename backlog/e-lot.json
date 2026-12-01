@@ -1,0 +1,898 @@
+{
+  "id": "E-LOT",
+  "title": "Lô hàng",
+  "goal": "001 nhập lô ngay tại khu tiếp nhận (kể cả khi mất mạng ngắn), 002 ghi thẩm định, 003 công khai lô; hệ thống giữ đúng số lượng khả dụng và lịch sử.",
+  "stories": [
+    {
+      "id": "E-LOT-01",
+      "title": "Tiếp nhận lô",
+      "function": "F-LOT-01",
+      "features": [
+        "FT-LOT-01-01",
+        "FT-LOT-01-02",
+        "FT-LOT-01-03",
+        "FT-LOT-01-04",
+        "FT-LOT-01-05",
+        "FT-OPS-02-01",
+        "FT-OPS-02-02",
+        "FT-OPS-02-03"
+      ],
+      "lab1": [
+        "E-LOT-01.1",
+        "E-LOT-01.2",
+        "E-OPS-02.1",
+        "E-OPS-02.2"
+      ],
+      "screens": [
+        "SC-LOT-01",
+        "SC-LOT-02"
+      ],
+      "roles": "001 Tiếp nhận (tablet hiện trường); 002, 003, 005 xem danh sách",
+      "user_story": "Là nhân viên tiếp nhận, tôi muốn nhập lô ngay tại khu tiếp nhận và nhận mã lô duy nhất, để lô được truy vết từ điểm đầu và không phải chép lại từ phiếu giấy.",
+      "scope": "Nhập lô có mạng (SC-LOT-02), danh sách lô (SC-LOT-01), nhập khi mất mạng: số tạm, lưu trên máy, đồng bộ, xử lý lỗi đồng bộ (ADR-0006).",
+      "out_of_scope": "Danh mục mặt hàng SC-LOT-04→07 (chưa thành issue, dùng dữ liệu mẫu); sửa lô (E-LOT-04); thẩm định (E-LOT-02).",
+      "ac": [
+        "AC-1 Có mạng: 001 nhập đơn vị bán buôn, mặt hàng, chủ hàng, số lượng, chứng từ rồi lưu → cấp ngay mã lô L{yymmdd}-{nnnn}, lô 受付",
+        "AC-2 Không có chứng từ → không lưu, báo thiếu",
+        "AC-3 Thiếu trường / sai giới hạn / ACT-01 hết hiệu lực → báo lỗi chỉ rõ ô",
+        "AC-4 Mặt hàng chưa có → chọn その他, bắt buộc tên + đơn vị; lọc được lô その他",
+        "AC-5 Mất mạng ngắn: máy cấp số tạm TMP-…, lưu trên máy, không mất khi đổi ca; có mạng tự đồng bộ, cấp mã chính thức; bản ghi > 24 giờ bị từ chối và xử lý bằng nhập lại + 破棄",
+        "AC-6 Cả luồng nhập lô làm được bằng bàn phím",
+        "AC-7 Chủ hàng là thông tin tự do, không kiểm hiệu lực (P-19)",
+        "AC-8 Mất phản hồi / bấm đúp / đồng bộ lại không tạo lô thứ hai"
+      ],
+      "constraints": "Ngày cao điểm 600 lô (FIG-LOAD-01); tablet dùng chung theo ca; offline chỉ cho nhập lô và bàn giao (ADR-0006).",
+      "pending": "Q07, Q12, Q16, Q21, Q22",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-LOT-01-01",
+              "title": "Migration lots, items, item_categories (+ dữ liệu mẫu), temp_code, client_recorded_at, index",
+              "screens": [
+                "SC-LOT-01",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "data-model D-LOT, D2",
+                "SC-LOT-01 detail-design §2"
+              ],
+              "ac": [
+                "Bảng lots (initial_qty, available_qty, unit, status FIG-011), items, item_categories; nạp dữ liệu mẫu danh mục (màn danh mục ngoài backlog)",
+                "Cột temp_code, client_recorded_at; không có cột client_id (lots.id = clientId)",
+                "RLS read_lots; index business_date, status, UNIQUE lot_code, trigram lot_code",
+                "Bảng appraisals theo data-model D-LOT, mỗi lần ghi một dòng, chỉ ghi thêm (ADR-0008)"
+              ],
+              "lab5": [],
+              "dg": [
+                "D2",
+                "G2"
+              ],
+              "dep": [
+                "T-P6.4-01"
+              ]
+            },
+            {
+              "id": "T-LOT-01-02",
+              "title": "Hàm lot_create: chống tạo trùng, kiểm ACT-01, câu lỗi riêng, file theo path",
+              "star": true,
+              "screens": [
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "SC-LOT-02 detail-design §2.1",
+                "_common §5",
+                "data-model D9"
+              ],
+              "ac": [
+                "Nhận p_id: cùng id cùng người → trả lô cũ (already), khác người → MSG-C-501",
+                "Kiểm ACT-01 còn hiệu lực ở ngày nghiệp vụ → WHOLESALER_INVALID MSG-LOT02-25",
+                "Tách câu: số lượng MSG-LOT02-26, chủ hàng MSG-C-103",
+                "Chứng từ nhận path đã tải (pending/{uid}/), ghi attachments lot_document 7y, chuyển file sang lots/{lot_id}/",
+                "Ghi sổ +initial_qty (intake), audit lot.create; test gửi lại cùng id",
+                "Path không có trong kho dưới pending/{uid}/ → DOCUMENT_NOT_UPLOADED 422 MSG-LOT02-27"
+              ],
+              "lab5": [
+                "SC-LOT-02 P1",
+                "SC-LOT-02 P5",
+                "SC-LOT-02 P6",
+                "SC-LOT-02 P10"
+              ],
+              "dg": [
+                "D9",
+                "G13",
+                "D1",
+                "G1"
+              ],
+              "dep": [
+                "T-LOT-01-01",
+                "T-LOT-03-01",
+                "T-OPS-01-01",
+                "T-PTY-02-01",
+                "T-P3.1-01",
+                "T-AUD-01-01"
+              ]
+            },
+            {
+              "id": "T-LOT-01-03",
+              "title": "API GET /api/lots/options + POST /api/lots",
+              "screens": [
+                "SC-LOT-02",
+                "SC-LOT-01",
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "SC-LOT-02 detail-design §1 API-1, API-2"
+              ],
+              "ac": [
+                "options: mọi mặt hàng (kể cả ngừng dùng) + nhóm; wholesalers chỉ ACT-01 hiệu lực hôm nay",
+                "POST: kiểm dạng (id uuid, documents ≤ 10 phần tử { path, name, size, mime }) → 400",
+                "Trả already; lỗi đúng bảng API-2"
+              ],
+              "lab5": [
+                "SC-LOT-02 P10"
+              ],
+              "dep": [
+                "T-LOT-01-02",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-LOT-01-04",
+              "title": "API GET /api/lots (phân trang, hạng mới nhất)",
+              "screens": [
+                "SC-LOT-01"
+              ],
+              "spec": [
+                "SC-LOT-01 detail-design §1 API-1, §2"
+              ],
+              "ac": [
+                "Query date / all, status, item / other, q, page; sai dạng → 400",
+                "100 dòng / trang, total đếm ở server",
+                "Trả latest_grade tính ở server thay cho mọi lần thẩm định; trả temp_code"
+              ],
+              "lab5": [
+                "SC-LOT-01 L1",
+                "SC-LOT-01 L8"
+              ],
+              "dep": [
+                "T-LOT-01-01",
+                "T-USR-01-02"
+              ]
+            },
+            {
+              "id": "T-LOT-01-05",
+              "title": "Hàm lot_create_offline + API POST /api/lots/sync, /api/lots/sync/discard",
+              "star": true,
+              "screens": [
+                "SC-LOT-01",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "SC-LOT-02 detail-design §1 API-4, API-5, §2.2",
+                "ADR-0006"
+              ],
+              "ac": [
+                "Idempotent: lots.id = clientId; cùng người → already (kể cả lô API-2 đã tạo), khác người → MSG-LOT02-30",
+                "recordedAt ≤ now + 5 phút (MSG-LOT02-28), ≥ now − 24 giờ (RECORD_TOO_OLD MSG-LOT02-31); ngày nghiệp vụ = ngày JST của recordedAt",
+                "Ghi temp_code, client_recorded_at; mã lô theo ngày nghiệp vụ của lô",
+                "discard: lý do 1–500, chỉ bản ghi chưa thành lô, audit lot.offline_discard kèm payload",
+                "Kiểm path chứng từ như lot_create (MSG-LOT02-27); ngày nghiệp vụ của lô đã khóa → DAY_LOCKED MSG-LOT02-29"
+              ],
+              "lab5": [
+                "SC-LOT-02 P7",
+                "SC-LOT-01 L4"
+              ],
+              "dg": [
+                "D2",
+                "G2"
+              ],
+              "dep": [
+                "T-LOT-01-02",
+                "T-P3.1-01",
+                "T-AUD-01-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-LOT-01-06",
+              "title": "Form nhập lô SC-LOT-02",
+              "screens": [
+                "SC-LOT-02"
+              ],
+              "items": {
+                "SC-LOT-02": "1-13"
+              },
+              "spec": [
+                "SC-LOT-02 screen-spec",
+                "_common §4, §5, §7"
+              ],
+              "ac": [
+                "Item 1–13 đúng spec; その他 bắt buộc tên + đơn vị",
+                "Chọn file cộng dồn + 削除 từng file (component chung), tối đa 10 file, kiểm tên / cỡ / loại ở màn",
+                "Số lượng: 2 số lẻ, < 10^10",
+                "Sinh UUID khi mở form; aria-describedby; luồng bàn phím",
+                "Tải file (upload-url + PUT) rồi gọi POST /api/lots"
+              ],
+              "lab5": [
+                "SC-LOT-02 P2",
+                "SC-LOT-02 P3",
+                "SC-LOT-02 P4",
+                "SC-LOT-02 P9",
+                "SC-LOT-02 P10"
+              ],
+              "dep": [
+                "T-LOT-01-03",
+                "T-OPS-01-03",
+                "T-P3.1-03"
+              ]
+            },
+            {
+              "id": "T-LOT-01-07",
+              "title": "Màn SC-LOT-01 danh sách lô",
+              "screens": [
+                "SC-LOT-01"
+              ],
+              "items": {
+                "SC-LOT-01": "1-7,16-26"
+              },
+              "spec": [
+                "SC-LOT-01 screen-spec",
+                "_common §3"
+              ],
+              "ac": [
+                "Item 1–7, 16–26 đúng spec; 「全 N 件」 = total, item 25 phân trang",
+                "Bộ lọc trên URL",
+                "Ô mã lô tối đa 30 ký tự, kiểm ký tự, debounce 300 ms",
+                "Lô その他 chữ đậm (không chỉ dựa vào màu); cột mã lô có dòng 仮番号 TMP-…"
+              ],
+              "lab5": [
+                "SC-LOT-01 L1",
+                "SC-LOT-01 L2",
+                "SC-LOT-01 L3",
+                "SC-LOT-01 L5",
+                "SC-LOT-01 L6"
+              ],
+              "dep": [
+                "T-LOT-01-04",
+                "T-P3.1-02",
+                "T-LOT-01-03"
+              ]
+            },
+            {
+              "id": "T-LOT-01-08",
+              "title": "Lưu lô trên máy khi mất mạng (IndexedDB, số tạm, cache lựa chọn)",
+              "star": true,
+              "screens": [
+                "SC-LOT-02"
+              ],
+              "items": {
+                "SC-LOT-02": "14-15"
+              },
+              "spec": [
+                "SC-LOT-02 detail-design §3.2",
+                "ADR-0006"
+              ],
+              "ac": [
+                "Mất mạng khi lưu → bản ghi vào IndexedDB theo người ghi: clientId, tempCode, recordedAt, các ô, file (Blob), state 未同期",
+                "Số tạm TMP-{yymmdd}-{mã máy 4 ký tự}-{nnn}",
+                "Lựa chọn (options) lưu trên máy kèm giờ tải để dùng khi mất mạng",
+                "Item 14 banner, item 15 khung lỗi đồng bộ; mở ?temp= để sửa, giữ recordedAt gốc"
+              ],
+              "lab5": [
+                "SC-LOT-02 P7",
+                "SC-LOT-02 P8"
+              ],
+              "dep": [
+                "T-LOT-01-06",
+                "T-P3.1-04"
+              ]
+            },
+            {
+              "id": "T-LOT-01-09",
+              "title": "Bộ đồng bộ ở khung app (gửi lần lượt, thử lại, cảnh báo đăng xuất)",
+              "star": true,
+              "screens": [
+                "SC-LOT-01",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "SC-LOT-02 detail-design §3.2",
+                "architecture §3.3"
+              ],
+              "ac": [
+                "Chạy ở khung app, không phụ thuộc màn đang mở; gửi theo recordedAt, bản lỗi không chặn bản sau",
+                "送信中: upload file rồi API sync; 200 → xóa trên máy; 4xx có code → 同期エラー + câu báo; 401 / 500 / mất mạng → 未同期, thử lại 30 giây, 1, 2, 5 phút",
+                "Đăng xuất khi còn bản chưa đồng bộ → cảnh báo, bản ghi giữ trên máy"
+              ],
+              "lab5": [
+                "SC-LOT-02 P7"
+              ],
+              "dep": [
+                "T-LOT-01-05",
+                "T-LOT-01-08"
+              ]
+            },
+            {
+              "id": "T-LOT-01-10",
+              "title": "Khối lô trên máy ở SC-LOT-01 (再送信, 修正, 破棄)",
+              "screens": [
+                "SC-LOT-01"
+              ],
+              "items": {
+                "SC-LOT-01": "8-15,27"
+              },
+              "spec": [
+                "SC-LOT-01 screen-spec item 8–15, 27",
+                "SC-LOT-02 detail-design §3.2"
+              ],
+              "ac": [
+                "Item 8–15c, 27–27c đúng spec",
+                "再送信 → 未同期; 修正 → SC-LOT-02 ?temp=; 破棄 có lý do ≤ 500 → API discard rồi xóa trên máy",
+                "Bản ghi quá 24 giờ hiện câu MSG-LOT02-31 và cách xử lý"
+              ],
+              "lab5": [
+                "SC-LOT-01 L4"
+              ],
+              "dep": [
+                "T-LOT-01-09",
+                "T-LOT-01-07"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-LOT-01-11",
+              "title": "Thử mất mạng trên tablet thật (PoC)",
+              "star": true,
+              "screens": [
+                "SC-LOT-01",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "ADR-0006",
+                "SC-LOT-02 detail-design §3.2"
+              ],
+              "ac": [
+                "Trên tablet thật: mất mạng khi nhập, khi tải file, khi đang gửi",
+                "Đổi ca (đăng xuất / đăng nhập người khác): bản ghi không mất, không gửi nhầm người",
+                "Gửi lại sau mất phản hồi không tạo lô thứ hai; bản ghi > 24 giờ đi đúng luồng xử lý",
+                "Báo cáo kết quả PoC (rủi ro R-006)"
+              ],
+              "lab5": [
+                "SC-LOT-02 P7"
+              ],
+              "dep": [
+                "T-LOT-01-10"
+              ]
+            },
+            {
+              "id": "T-LOT-01-12",
+              "title": "Kiểm thử E-LOT-01",
+              "screens": [
+                "SC-LOT-01",
+                "SC-LOT-02"
+              ],
+              "spec": [
+                "story E-LOT-01"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→8 (khi có mạng)",
+                "Lọc danh sách, phân trang ngày 600 lô",
+                "Ghi lỗi thành issue, test lại"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-01-07"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-LOT-02",
+      "title": "Ghi kết quả thẩm định",
+      "function": "F-LOT-02",
+      "features": [
+        "FT-LOT-02-01",
+        "FT-LOT-02-02",
+        "FT-LOT-05-02"
+      ],
+      "lab1": [
+        "E-LOT-02.1"
+      ],
+      "screens": [
+        "SC-LOT-03"
+      ],
+      "roles": "002 Thẩm định (tablet)",
+      "user_story": "Là người thẩm định, tôi muốn ghi kết quả đánh giá bằng mắt ngay cạnh lô hàng, để phán đoán của con người được lưu lại, truy được ai đánh giá và lúc nào.",
+      "scope": "Vùng B của SC-LOT-03 (item 19–25); bảng hạng do chợ cấu hình; lô 受付 → 下見済 khi ghi lần đầu.",
+      "out_of_scope": "Màn cấu hình hạng (chưa thành issue, dùng dữ liệu mẫu); chấm điểm / gợi ý tự động (không làm).",
+      "ac": [
+        "AC-1 002 ghi hạng (chọn từ danh sách) + ghi chú → lưu người, giờ; lô 受付 chuyển 下見済",
+        "AC-2 Kết quả chỉ để truy vết, không vào tính toán",
+        "AC-3 Lô đã có giao dịch 確定 / 更正 → sửa bắt buộc lý do, audit trước / sau; mỗi lần ghi là một dòng mới",
+        "AC-4 Mất mạng → không ghi được, hiện báo mất kết nối"
+      ],
+      "constraints": "Danh sách hạng do chợ cấu hình (Giả định Q19, D4).",
+      "pending": "Q13, Q19",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-LOT-02-01",
+              "title": "Bảng appraisal_grades + hàm lot_record_appraisal + API POST /api/lots/{id}/appraisal",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "SC-LOT-03 detail-design §1 API-4, §2",
+                "data-model D4"
+              ],
+              "ac": [
+                "Bảng appraisal_grades (code, name, sort_order, is_active) + dữ liệu mẫu 特上 / 上 / 中 / 並; bỏ hàm hạng cố định",
+                "Hàm kiểm hạng theo bảng, thêm dòng appraisals (không sửa / xóa dòng cũ), 受付 → 下見済",
+                "Lý do bắt buộc khi lô có giao dịch 確定 / 更正 (không tính nháp)",
+                "Lỗi đúng bảng API-4"
+              ],
+              "lab5": [
+                "SC-LOT-03 P1"
+              ],
+              "dg": [
+                "D4",
+                "G3"
+              ],
+              "dep": [
+                "T-LOT-01-01",
+                "T-LOT-04-01",
+                "T-P3.1-01",
+                "T-AUD-01-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-LOT-02-02",
+              "title": "Vùng thẩm định SC-LOT-03 (item 19–25)",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "items": {
+                "SC-LOT-03": "19-25"
+              },
+              "spec": [
+                "SC-LOT-03 screen-spec vùng B"
+              ],
+              "ac": [
+                "Item 19–25c đúng spec; danh sách hạng lấy từ API (bỏ hằng số FE)",
+                "inTrading → item 22 nhắc lý do, 25a bắt buộc",
+                "Mất mạng: khóa item 23"
+              ],
+              "lab5": [
+                "SC-LOT-03 P1",
+                "SC-LOT-03 P3"
+              ],
+              "dep": [
+                "T-LOT-02-01",
+                "T-LOT-03-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-LOT-02-03",
+              "title": "Kiểm thử E-LOT-02",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "story E-LOT-02"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "Lô chỉ có nháp: sửa thẩm định không cần lý do"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-02-02"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-LOT-03",
+      "title": "Số lượng khả dụng và trang chi tiết lô",
+      "function": "F-LOT-03",
+      "features": [
+        "FT-LOT-03-01",
+        "FT-LOT-03-02",
+        "FT-LOT-03-03",
+        "FT-LOT-03-04"
+      ],
+      "lab1": [
+        "E-LOT-03.1",
+        "E-LOT-03.2"
+      ],
+      "screens": [
+        "SC-LOT-03"
+      ],
+      "roles": "003 Giao dịch, 004 Bàn giao; 001, 002, 005 xem",
+      "user_story": "Là nhân viên giao dịch, tôi muốn hệ thống giữ đúng số lượng còn bán được của từng lô, để không bán vượt số hàng thực có.",
+      "scope": "Sổ số lượng (trừ, hoàn, điều chỉnh, chặn âm); API đọc chi tiết lô; khung trang SC-LOT-03, vùng A (phần xem), C (nút mở form bán), D, E, F.",
+      "out_of_scope": "Hủy giao dịch (E-TRD-02), duyệt đính chính (E-COR-02) — story này chỉ lo phần số lượng.",
+      "ac": [
+        "AC-1 Giao dịch / đấu giá được xác nhận → trừ đúng số đã bán",
+        "AC-2 Thao tác làm số khả dụng âm → chặn, hiện lý do",
+        "AC-3 Hủy giao dịch → hoàn đúng số lượng hiệu lực",
+        "AC-5 Mở chi tiết lô → thấy số khả dụng và sổ; mỗi dòng truy về giao dịch hoặc yêu cầu đính chính",
+        "AC-6 Ngày của lô đã khóa → hiện dòng thông báo, ẩn sửa / thẩm định / công khai"
+      ],
+      "ac_out": "AC-4 (điều chỉnh khi đính chính được duyệt) thuộc E-COR-02, ngoài backlog; sổ vẫn có reason cho đính chính để E-COR-02 dùng.",
+      "constraints": "Sổ chỉ ghi thêm, không ghi đè (ADR-0004); số khả dụng không bao giờ âm.",
+      "pending": "Q07",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-LOT-03-01",
+              "title": "Sổ lot_qty_ledger, chặn âm, app_recompute_lot_status",
+              "star": true,
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "ADR-0004",
+                "data-model D-LOT"
+              ],
+              "ac": [
+                "Bảng lot_qty_ledger chỉ ghi thêm: delta, reason (intake, trade, cancel, lot_edit, correction), trade_id / correction_id, người, giờ",
+                "Mọi thay đổi available_qty đi qua sổ trong cùng transaction; CHECK available_qty ≥ 0",
+                "app_recompute_lot_status: 公開 hết số → 確定; được hoàn → về 公開 (FIG-011)",
+                "Test: tổng sổ = available_qty"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-01-01",
+                "T-TRD-01-01"
+              ]
+            },
+            {
+              "id": "T-LOT-03-02",
+              "title": "API GET /api/lots/{id} (dayLocked, unitLocked, 404)",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "SC-LOT-03 detail-design §1 API-1"
+              ],
+              "ac": [
+                "Trả lot, appraisals, ledger (+ correction_id), documents từ attachments, trades (role khác 003 / 005 chỉ id, status), inTrading (không tính nháp), unitLocked (tính nháp), dayLocked, can, grades",
+                "can.edit / appraise / publish thêm điều kiện ngày chưa khóa",
+                "Mã sai dạng → 404 như mã không có; lỗi truy vấn → 500 có câu báo"
+              ],
+              "lab5": [
+                "SC-LOT-03 P6",
+                "SC-LOT-03 P10",
+                "SC-LOT-03 P11"
+              ],
+              "dep": [
+                "T-LOT-03-01",
+                "T-USR-01-02",
+                "T-OPS-01-01"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-LOT-03-03",
+              "title": "SC-LOT-03 khung trang: thông tin, số lượng, sổ, chứng từ, giao dịch của lô",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "items": {
+                "SC-LOT-03": "1-9,35,28-34"
+              },
+              "spec": [
+                "SC-LOT-03 screen-spec vùng A (xem), C (28, 29), D, E, F, §5"
+              ],
+              "ac": [
+                "Item 1–9, 35, 28–34 đúng spec",
+                "Item 32 mở file thật qua API xem file chung",
+                "Dòng sổ 訂正承認 link tới yêu cầu đính chính (003, 005)",
+                "dayLocked → item 35, ẩn nút ghi; mất mạng → banner, khóa item 17, 23, 26"
+              ],
+              "lab5": [
+                "SC-LOT-03 P2",
+                "SC-LOT-03 P3",
+                "SC-LOT-03 P8",
+                "SC-LOT-03 P11"
+              ],
+              "dep": [
+                "T-LOT-03-02",
+                "T-OPS-01-02",
+                "T-P3.1-03",
+                "T-P3.1-04"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-LOT-03-04",
+              "title": "Kiểm thử E-LOT-03",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "story E-LOT-03"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→3, AC-5, AC-6",
+                "Mở trang bằng 5 role: 001, 002, 004 không thấy giá / người mua của giao dịch"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-03-03",
+                "T-TRD-01-03",
+                "T-TRD-02-01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-LOT-04",
+      "title": "Sửa lô có lý do",
+      "function": "F-LOT-04",
+      "features": [
+        "FT-LOT-04-01"
+      ],
+      "lab1": [
+        "E-LOT-04.1"
+      ],
+      "screens": [
+        "SC-LOT-03"
+      ],
+      "roles": "001 Tiếp nhận, 005 Đối soát",
+      "user_story": "Là nhân viên tiếp nhận hoặc đối soát, tôi muốn sửa thông tin lô nhập sai kèm lý do, để dữ liệu đúng mà vẫn truy được ai sửa gì.",
+      "scope": "Khối sửa vùng A (item 10–18) và hàm lot_update.",
+      "out_of_scope": "Màn lịch sử sửa lô trên SC-LOT-03 (#11, chưa thành issue; lịch sử nằm trong audit).",
+      "ac": [
+        "AC-1 001 / 005 sửa mặt hàng, chủ hàng, đơn vị (その他), số lượng ban đầu kèm lý do → lưu, audit trước / sau",
+        "AC-2 Lô có giao dịch 確定 / 更正 → không đổi số lượng (dùng đính chính); lô chỉ có nháp → đổi được số lượng",
+        "AC-3 Lô có giao dịch chưa hủy kể cả nháp → không đổi đơn vị",
+        "AC-4 Ngày của lô đã khóa → không sửa được"
+      ],
+      "constraints": "Hai vị từ khác nhau cho số lượng và đơn vị (người dùng duyệt 2026-11-28 #9).",
+      "pending": "Q07, Q16, Q22",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-LOT-04-01",
+              "title": "Hàm lot_update hai vị từ + API PATCH /api/lots/{id}",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "SC-LOT-03 detail-design §1 API-3, §2 lot_update",
+                "SC-LOT-03 detail-design §4 P10"
+              ],
+              "ac": [
+                "Thêm app_lot_has_live_or_draft_trade (≠ cancelled, gồm nháp) cho đơn vị TRƯỚC khi đổi app_lot_has_trade sang bỏ nháp (số lượng, thẩm định)",
+                "12 bước theo thứ tự; đổi số lượng ghi sổ lot_edit",
+                "Tách câu số lượng / chủ hàng; câu theo hai vị từ: MSG-LOT03-01, -02 「取引（下書きを含む）がある」 · MSG-LOT03-03, -08, -10, -13, -24 「確定済みの取引がある」",
+                "Test lô chỉ có nháp: số lượng sửa được, đơn vị bị chặn"
+              ],
+              "lab5": [
+                "SC-LOT-03 P4",
+                "SC-LOT-03 P10"
+              ],
+              "dep": [
+                "T-LOT-03-01",
+                "T-TRD-01-01",
+                "T-P3.1-01",
+                "T-AUD-01-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-LOT-04-02",
+              "title": "Khối sửa lô SC-LOT-03 (item 10–18)",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "items": {
+                "SC-LOT-03": "10-18"
+              },
+              "spec": [
+                "SC-LOT-03 screen-spec vùng A (sửa)"
+              ],
+              "ac": [
+                "Item 10–18c đúng spec; khóa số lượng theo inTrading, đơn vị theo unitLocked",
+                "Kiểm số ở màn: 2 số lẻ, < 10^10, ≥ đã bán",
+                "Đổi chỉ đơn vị là một thay đổi (bật item 17, hộp thoại có dòng 単位)",
+                "Lỗi tải lựa chọn → khung đỏ + 再読み込み; đóng hộp thoại sau lỗi 409 → tải lại lô"
+              ],
+              "lab5": [
+                "SC-LOT-03 P4",
+                "SC-LOT-03 P5",
+                "SC-LOT-03 P7",
+                "SC-LOT-03 P9"
+              ],
+              "dep": [
+                "T-LOT-04-01",
+                "T-LOT-03-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-LOT-04-03",
+              "title": "Kiểm thử E-LOT-04",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "story E-LOT-04"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→4",
+                "Ca lô chỉ có nháp, lô có 確定, lô có giao dịch đã hủy"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-04-02",
+                "T-TRD-01-02",
+                "T-TRD-01-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E-LOT-05",
+      "title": "Công khai lô",
+      "function": "F-LOT-05",
+      "features": [
+        "FT-LOT-05-01",
+        "FT-LOT-05-03",
+        "FT-LOT-05-04"
+      ],
+      "lab1": [
+        "E-LOT-05.1"
+      ],
+      "screens": [
+        "SC-LOT-03"
+      ],
+      "roles": "003 Giao dịch; hệ thống tự chuyển các bước còn lại",
+      "user_story": "Là nhân viên giao dịch, tôi muốn đánh dấu lô nào đã sẵn sàng bán và thấy trạng thái lô đi đến đâu, để chỉ bán những lô đã qua tiếp nhận và xem hàng trước.",
+      "scope": "Nút 公開する (item 26, 27), hàm lot_publish; tự chuyển 公開 ↔ 確定 theo số khả dụng (ở T-LOT-03-01).",
+      "out_of_scope": "Bước 確定 → 引渡完了 (thuộc bàn giao E-DLV, ngoài 7 màn).",
+      "ac": [
+        "AC-1 Lô 下見済 → 003 bấm 公開 → lô 公開",
+        "AC-2 Lô chưa 公開 → không bán được (chặn ở create_trade_draft / confirm_trade)",
+        "AC-3 Lô 公開 hết số khả dụng → 確定; còn hàng ở lại 公開"
+      ],
+      "ac_out": "AC-4 (引渡完了) thuộc bàn giao; AC-5 (đính chính duyệt cộng lại số) thuộc E-COR-02.",
+      "constraints": "Ai công khai, lúc nào: Giả định Q13.",
+      "pending": "Q07, Q13",
+      "groups": [
+        {
+          "role": "BE",
+          "tasks": [
+            {
+              "id": "T-LOT-05-01",
+              "title": "Hàm lot_publish + API POST /api/lots/{id}/publish",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "SC-LOT-03 detail-design §1 API-5, §2 lot_publish"
+              ],
+              "ac": [
+                "6 bước: role 003, khóa lô, phải 下見済, ngày chưa khóa, → 公開, audit",
+                "Lỗi đúng bảng API-5"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-03-01",
+                "T-P3.1-01",
+                "T-AUD-01-01",
+                "T-USR-01-02"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "FE",
+          "tasks": [
+            {
+              "id": "T-LOT-05-02",
+              "title": "Nút công khai + hộp thoại (item 26, 27)",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "items": {
+                "SC-LOT-03": "26-27"
+              },
+              "spec": [
+                "SC-LOT-03 screen-spec vùng C"
+              ],
+              "ac": [
+                "Nút chỉ hiện khi can.publish",
+                "Hộp thoại 27, lỗi trong hộp thoại; OK → toast, tải lại, nút 28 / 29 hiện"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-05-01",
+                "T-LOT-03-03"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "QA",
+          "tasks": [
+            {
+              "id": "T-LOT-05-03",
+              "title": "Kiểm thử E-LOT-05",
+              "screens": [
+                "SC-LOT-03"
+              ],
+              "spec": [
+                "story E-LOT-05"
+              ],
+              "ac": [
+                "Test case + chạy AC-1→3",
+                "Vòng đời đủ: 受付 → 下見済 → 公開 → 確定 → (hủy) → 公開"
+              ],
+              "lab5": [],
+              "dep": [
+                "T-LOT-05-02",
+                "T-TRD-01-03",
+                "T-TRD-02-01"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

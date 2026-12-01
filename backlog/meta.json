@@ -1,0 +1,51 @@
+{
+  "epic_files": ["e-base.json", "e-lot.json", "e-trd.json"],
+  "check_universe": {
+    "features": [
+      "FT-LOT-01-01", "FT-LOT-01-02", "FT-LOT-01-03", "FT-LOT-01-04", "FT-LOT-01-05", "FT-LOT-01-06",
+      "FT-LOT-02-01", "FT-LOT-02-02", "FT-LOT-03-01", "FT-LOT-03-02", "FT-LOT-03-03", "FT-LOT-03-04",
+      "FT-LOT-04-01", "FT-LOT-05-01", "FT-LOT-05-02", "FT-LOT-05-03", "FT-LOT-05-04",
+      "FT-TRD-01-01", "FT-TRD-01-02", "FT-TRD-01-03", "FT-TRD-01-04", "FT-TRD-02-01",
+      "FT-TRD-03-01", "FT-TRD-03-02", "FT-TRD-04-01", "FT-TRD-04-02",
+      "FT-COR-01-01", "FT-COR-01-02",
+      "FT-PTY-02-01", "FT-PTY-02-02", "FT-PTY-02-03", "FT-PTY-02-04",
+      "FT-USR-01-01", "FT-USR-01-02", "FT-USR-01-03", "FT-USR-01-04", "FT-USR-01-05",
+      "FT-AUD-01-01", "FT-OPS-01-01", "FT-OPS-01-02", "FT-OPS-01-03",
+      "FT-OPS-02-01", "FT-OPS-02-02", "FT-OPS-02-03"
+    ],
+    "lab1": [
+      "E-LOT-01.1", "E-LOT-01.2", "E-LOT-01.3", "E-LOT-02.1", "E-LOT-03.1", "E-LOT-03.2", "E-LOT-04.1", "E-LOT-05.1",
+      "E-TRD-01.1", "E-TRD-01.2", "E-TRD-01.3", "E-TRD-02.1", "E-TRD-03.1", "E-TRD-04.1",
+      "E-COR-01.1", "E-USR-01.1", "E-USR-01.2", "E-PTY-02.1", "E-AUD-01.1",
+      "E-OPS-01.1", "E-OPS-02.1", "E-OPS-02.2", "E-OPS-02.3",
+      "P3.1", "P3.2", "P3.3", "P6.3", "P6.4"
+    ],
+    "data_model": [
+      "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9",
+      "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13"
+    ],
+    "common_gaps": ["_common E1", "_common E2", "_common E3", "_common E4", "_common E5"]
+  },
+  "not_issue": [
+    {"id": "NI-01", "what": "Danh mục mặt hàng / nhóm hàng SC-LOT-04→07", "why": "Ngoài 7 màn của LAB-4 (phương án B). Lô dùng dữ liệu mẫu nạp ở T-LOT-01-01.",
+     "features": ["FT-LOT-01-06"], "lab1": ["E-LOT-01.3"]},
+    {"id": "NI-02", "what": "Màn cấu hình hạng thẩm định", "why": "Ngoài 7 màn. Bảng appraisal_grades và dữ liệu mẫu đã có ở T-LOT-02-01 (phần trong 7 màn của SC-LOT-03 P1)."},
+    {"id": "NI-03", "what": "Lịch sử sửa lô hiện trên SC-LOT-03", "why": "LAB-4 để sau (AI-report §Còn mở, #11); thiết kế màn chưa có. Lịch sử sửa vẫn nằm trong audit_logs (T-LOT-04-01)."},
+    {"id": "NI-04", "what": "Hồ sơ bên tham gia E-PTY-01; kiểm hiệu lực lúc bàn giao", "why": "Màn quản lý hồ sơ và bàn giao ngoài 7 màn. Bên tham gia dùng dữ liệu mẫu (T-PTY-02-01).",
+     "features": ["FT-PTY-02-02"]},
+    {"id": "NI-05", "what": "MFA, timeout theo role, khóa tạm, log bất thường", "why": "E-USR-01.2; không role nào của 7 màn (001–005) cần MFA (NFR-SEC-01 chỉ 006, 008, 009).",
+     "features": ["FT-USR-01-02", "FT-USR-01-03", "FT-USR-01-04", "FT-USR-01-05"], "lab1": ["E-USR-01.2"]},
+    {"id": "NI-06", "what": "Danh sách, gửi lại, duyệt đính chính (SC-COR-01, SC-COR-02, E-COR-02); khôi phục CHECK tách người duyệt", "why": "Ngoài 7 màn (#11). T-TRD-04-01 chỉ thêm dòng ghi trade_events vào hai hàm của SC-COR-02.",
+     "features": ["FT-COR-01-02"], "dg": ["G11"]},
+    {"id": "NI-07", "what": "Lưu trữ lạnh ảnh / chứng từ; offline bàn giao; đổi deliveries.id sang uuid", "why": "Thuộc bàn giao và vận hành, ngoài 7 màn.",
+     "features": ["FT-OPS-01-03"], "lab1": ["E-OPS-02.3"]},
+    {"id": "NI-08", "what": "Sửa câu trong tài liệu yêu cầu (user-stories, screen-list); dòng không còn việc", "why": "Việc tài liệu ở repo phân tích nội bộ, không phải việc dev. SC-TRD-01 P7: tài liệu cũ đã xóa, không còn việc.",
+     "lab5": ["SC-TRD-02 P7", "SC-TRD-04 P15", "SC-TRD-01 P7"]},
+    {"id": "NI-09", "what": "完納奨励金 và các nhóm ngoài 7 màn (bàn giao, đối soát, khóa ngày, tiền khuyến khích, báo cáo, thông báo, tra cứu audit, vận hành, tra cứu bên ngoài)", "why": "Phạm vi LAB-5 = 7 màn LAB-4 (phương án B). Rủi ro đã báo: đề có đoạn yêu cầu tách riêng 完納奨励金.",
+     "dg": ["D3", "D5", "D6", "G4", "G8", "G9"]},
+    {"id": "NI-10", "what": "Quyền 011 xem SC-STL-01 / SC-INC-01", "why": "Màn ngoài 7 màn; việc LAB-4 chuyển sang nhưng không thuộc backlog này."},
+    {"id": "NI-11", "what": "Soát câu tiếng Nhật mới của thiết kế", "why": "Việc của người đọc tiếng Nhật, không phải task dev; theo dõi ở rủi ro."},
+    {"id": "NI-12", "what": "Hạ tầng production: DNS / WAF, giám sát, backup, runbook, staging UAT", "why": "Không cần để làm 7 màn; nằm ở phase hạ tầng của LAB-1.", "lab1": []},
+    {"id": "NI-13", "what": "Review chéo / tech lead, planning, demo cuối sprint", "why": "Không tính vào giờ task (bước 4); ghi ở sức chứa sprint.", "lab1": ["P3.2", "P3.3"]}
+  ]
+}
