@@ -7,13 +7,13 @@ Usage: python -I scripts/push-backlog-to-github.py [--dry-run]
 """
 import hashlib
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backlog_common as bc  # noqa: E402
+import gh_client  # noqa: E402
 import issue_bodies as ib  # noqa: E402
 
 PEOPLE = {"BE": ["BE-1", "BE-2"], "FE": ["FE-1", "FE-2"], "QA": ["QA-1", "QA-2"], "Infra": ["BE-1"]}
@@ -23,18 +23,11 @@ DRY = "--dry-run" in sys.argv
 
 
 def gh(*args, payload=None):
-    """Run gh; return parsed JSON stdout (or None). Raises on non-zero exit."""
+    """Run gh via gh_client; in --dry-run only reads (project, GET, label) really run."""
     if DRY and args[0] != "project" and "GET" not in args and args[0] != "label":
         print("  [dry]", " ".join(args[:4]))
         return {"number": 0, "id": 0, "html_url": "", "body": ""}
-    for attempt in range(4):  # retry transient failures (secondary rate limit, 5xx) with backoff
-        res = subprocess.run(["gh", *args], input=json.dumps(payload) if payload else None,
-                             capture_output=True, text=True, encoding="utf-8")
-        if res.returncode == 0:
-            return json.loads(res.stdout) if res.stdout.strip() else None
-        print(f"  ! lần {attempt + 1}: {' '.join(args[:3])}: {res.stderr.strip()[:200]}", flush=True)
-        time.sleep(5 * 3 ** attempt)
-    raise RuntimeError(f"gh thất bại sau 4 lần: {' '.join(args)}")
+    return gh_client.run(*args, payload=payload)
 
 
 def sha(text):

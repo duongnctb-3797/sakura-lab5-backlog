@@ -4,8 +4,10 @@
 
 | Sprint | Từ | Đến | Ghi chú |
 |---|---|---|---|
-| Sprint 1 | 2027-02-01 | 2027-02-12 | 10 ngày làm việc; giả lập ở bước 5 |
-| Sprint 2 | 2027-02-15 | 2027-02-26 | 10 ngày làm việc |
+| — | 2027-02-01 | 2027-02-12 | Tuần khởi động + nghỉ Tết Nguyên đán (mùng 1 = 2027-02-06); không xếp sprint |
+| Sprint 1 | 2027-02-15 | 2027-02-26 | 10 ngày làm việc; **sprint duy nhất được giả lập** (bước 5) |
+
+Lịch LAB-1 cho phase phát triển bắt đầu 2027-02-01, nhưng chưa trừ Tết Nguyên đán (rủi ro R-014 của LAB-1 chỉ kể Tết dương lịch, Golden Week, 30/4 – 1/5). Người dùng chọn dời Sprint 1 ra sau Tết (2026-12-02), nên phát triển bắt đầu muộn 2 tuần so với lịch LAB-1. Ảnh hưởng tới mốc: xem `progress-report.md`. Ngày nghỉ Tết chính thức là thông tin ngoài RFP, cần kiểm lại khi có lịch nhà nước.
 
 Sức chứa mỗi người / sprint = 10 ngày × 6 giờ × tỷ lệ tham gia (bước 5). Lịch cả dự án theo WBS của estimate LAB-1; backlog này chỉ gồm 7 màn Lô + Giao dịch và phần nền tảng chúng gọi.
 

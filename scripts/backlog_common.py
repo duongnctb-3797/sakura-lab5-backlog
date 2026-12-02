@@ -114,3 +114,19 @@ def compress_numbers(nums):
         out.append(str(nums[i]) if i == j else f"{nums[i]}–{nums[j]}")
         i = j + 1
     return ", ".join(out)
+
+
+def fill_gen_blocks(path, blocks):
+    """Replace each <!-- gen:NAME --> … <!-- /gen:NAME --> block of a markdown file; hand-written text is kept.
+
+    Raises SystemExit when a marker is missing so a file never silently drifts from its source.
+    """
+    import re  # local: only this helper needs it
+
+    text = path.read_text(encoding="utf-8")
+    for name, body in blocks.items():
+        pattern = re.compile(rf"(<!-- gen:{name} -->\n).*?(<!-- /gen:{name} -->)", re.S)
+        if not pattern.search(text):
+            raise SystemExit(f"{path.name}: thiếu marker gen:{name}")
+        text = pattern.sub(lambda m: m.group(1) + body + "\n" + m.group(2), text)
+    path.write_text(text, encoding="utf-8")

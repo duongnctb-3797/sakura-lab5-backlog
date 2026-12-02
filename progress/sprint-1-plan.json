@@ -1,0 +1,47 @@
+{
+  "sprint": "Sprint 1",
+  "start": "2027-02-15",
+  "end": "2027-02-26",
+  "hours_per_day": 6,
+  "participation": {
+    "BE-1": 1.0,
+    "BE-2": 1.0,
+    "FE-1": 1.0,
+    "FE-2": 1.0,
+    "QA-1": 1.0,
+    "QA-2": 1.0
+  },
+  "story_priority": [
+    "P6.4",
+    "E-USR-01",
+    "P3.1",
+    "E-AUD-01",
+    "E-PTY-02",
+    "E-OPS-01",
+    "E-LOT-01",
+    "E-LOT-03",
+    "E-TRD-01",
+    "E-TRD-04",
+    "E-LOT-02",
+    "E-LOT-04",
+    "E-LOT-05",
+    "E-TRD-02",
+    "E-TRD-03",
+    "E-COR-01"
+  ],
+  "notes": [
+    "Giả định: 6 người (BE-1, BE-2, FE-1, FE-2, QA-1, QA-2) tham gia 100 %; 6 giờ làm task / ngày (đã trừ họp, review chéo).",
+    "Planning: chạy thử theo giờ ước lượng; task nào xong trong sprint thì cam kết. Thứ tự: story_priority rồi thứ tự task trong story.",
+    "FE làm theo hợp đồng API (fe_api_contract_first): màn FE dựng theo mô tả API trong detail design LAB-4 với dữ liệu giả, không chờ task BE xong; ghép thật kiểm ở task QA của story (task QA giữ mọi phụ thuộc). Người dùng chọn 2026-12-02.",
+    "Task kiểm thử của story chờ mọi task dev (BE + FE) của story xong. QA viết ca kiểm từ spec LAB-4 trước (qa_test_design_share = 50 % giờ task), phần chạy kiểm làm khi story xong; giờ viết ca kiểm của task chưa xong không tính vào burndown cam kết.",
+    "Task chỉ bắt đầu khi mọi task phụ thuộc đã xong; tính theo khung 1 giờ (task trước xong giờ này thì giờ sau bắt đầu task sau)."
+  ],
+  "deviations": {
+    "T-LOT-01-13": {
+      "actual_hours": 10,
+      "reason": "Bản ghi lỗi gửi lên kèm toàn bộ nội dung và đường dẫn chứng từ còn trên máy; phải thêm bước kiểm nội dung (trường bắt buộc, cỡ) trước khi ghi vào nhật ký audit, mất thêm 6 giờ. BE-2 trễ theo, nên bảng giao dịch (T-TRD-01-01) xong muộn 1 ngày và sổ số lượng (T-LOT-03-01) của BE-1 bắt đầu muộn"
+    }
+  },
+  "fe_api_contract_first": true,
+  "qa_test_design_share": 0.5
+}

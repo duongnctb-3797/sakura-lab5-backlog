@@ -46,7 +46,15 @@ Kết quả chấm và k: ghi ở `estimate.md` (bước 3, 4).
 
 ## 5. Sprint giả lập
 
-Sprint 1 = 2027-02-01 → 02-12, Sprint 2 = 2027-02-15 → 02-26. Sức chứa = 10 ngày × 6 giờ × tỷ lệ tham gia. Kịch bản lệch và kết quả: `progress-report.md` (bước 5).
+Chỉ giả lập **Sprint 1 = 2027-02-15 → 02-26** (đề yêu cầu ≥ 1 sprint; Quyết định). Sprint dời ra sau Tết Nguyên đán 2027 (mùng 1 = 02-06), nên phát triển bắt đầu muộn 2 tuần so với lịch LAB-1 (Quyết định; ngày nghỉ chính thức là thông tin ngoài RFP). Task chưa xong ghi "chuyển sang sprint sau". Sức chứa = 10 ngày × 6 giờ × tỷ lệ tham gia. Kịch bản lệch và kết quả: `progress-report.md` (bước 5).
+
+| # | Nội dung | Loại |
+|---|---|---|
+| S1 | Đội 6 người (BE-1, BE-2, FE-1, FE-2, QA-1, QA-2) tham gia 100 %; 6 giờ làm task / ngày (đã trừ họp, review chéo) | Giả định |
+| S2 | Planning: chạy thử theo giờ ước lượng; task xong trong sprint thì cam kết; thứ tự Nền tảng → Lô → Giao dịch (`progress/sprint-1-plan.json`) | Giả định |
+| S3 | **FE làm theo hợp đồng API**: màn dựng theo mô tả API trong detail design với dữ liệu giả, không chờ task BE xong; ghép thật kiểm ở task QA của story | Quyết định |
+| S4 | Task kiểm thử của story chờ mọi task BE + FE của story; QA viết ca kiểm từ spec trước (tối đa 50 % giờ task), chạy kiểm khi story xong | Quyết định |
+| S5 | Chỉ 1 task lệch giờ (T-LOT-01-13, 4 → 10 giờ); Q09 không chặn trong sprint, ghi thành rủi ro (làm theo giả định ở `spec/PREMISE.md` dòng 8) | Quyết định |
 
 ## 6. Chỗ hở
 
