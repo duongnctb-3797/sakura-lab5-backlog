@@ -1,0 +1,22 @@
+{
+  "note": "MD (man-day) theo cột Total của estimate LAB-1, chưa gồm dự phòng. Giờ = MD × 8. Chỉ dùng để gắn cờ story lệch (bước 3.3); hệ số quy giờ k chọn riêng ở bước 4 từ task mốc.",
+  "caveats": {
+    "E-COR-01.1": "LAB-1 gồm cả danh sách và gửi lại (SC-COR-01/02); LAB-5 chỉ làm phần trên SC-TRD-04",
+    "E-USR-01.1": "LAB-5 không làm MFA (E-USR-01.2, NI-05)"
+  },
+  "story_notes": {
+    "E-PTY-02": "Vì sao lệch: cảnh báo hạn mức ACT-03 chuyển sang T-TRD-01-04; kiểm lúc bàn giao ngoài 7 màn (NI-04) — LAB-1 tính cả hai",
+    "P6.4": "Vì sao lệch: LAB-1 gồm hạ tầng production; LAB-5 chỉ dev + staging + CI",
+    "E-LOT-05": "Vì sao lệch: tự chuyển trạng thái lô (FIG-011) nằm ở T-LOT-03-01 (E-LOT-03); LAB-1 tính trong E-LOT-05",
+    "E-LOT-04": "Vì sao lệch: thiết kế LAB-4 thêm hai vị từ khóa số lượng / đơn vị (SC-LOT-03 P10); LAB-1 tính như sửa CRUD",
+    "E-TRD-04": "Vì sao lệch: LAB-5 gồm khung trang SC-TRD-04 + bảng trade_events (D8, thiết kế LAB-4); LAB-1 chỉ có tra cứu, lịch sử sửa"
+  },
+  "md": {
+    "E-LOT-01.1": 6.3, "E-LOT-01.2": 3.0, "E-LOT-01.3": 2.6, "E-LOT-02.1": 2.0, "E-LOT-03.1": 5.3, "E-LOT-03.2": 2.0,
+    "E-LOT-04.1": 1.9, "E-LOT-05.1": 4.5,
+    "E-TRD-01.1": 2.5, "E-TRD-01.2": 6.3, "E-TRD-01.3": 4.0, "E-TRD-02.1": 2.3, "E-TRD-03.1": 3.6, "E-TRD-04.1": 2.2,
+    "E-COR-01.1": 4.3, "E-USR-01.1": 4.3, "E-USR-01.2": 4.6, "E-PTY-02.1": 5.9, "E-AUD-01.1": 4.3,
+    "E-OPS-01.1": 2.8, "E-OPS-02.1": 4.5, "E-OPS-02.2": 5.8, "E-OPS-02.3": 5.8,
+    "P3.1": 5.0, "P3.2": 11.0, "P3.3": 5.5, "P6.3": 6.0, "P6.4": 4.4
+  }
+}

@@ -40,7 +40,7 @@ Chấm độ lớn công việc của từng task bằng hai trục độc lập
 3. **So chéo trong backlog:** các task cùng kiểu (vd. API danh sách của các màn) có SWP khác nhau → cờ `lech-cung-kieu`, ghi chênh vì sao hoặc sửa.
 4. **So với LAB-1:** task khớp 1:1 với task LAB-1 mà tỷ lệ giờ LAB-1 / SWP lệch xa trung vị → cờ `lech-lab1`.
 5. **Chọn mẫu cho Leader (~10–12 task):** mỗi epic ≥ 2; mọi task nhãn `rang-buoc-dac-thu`; mọi task bị cờ; task SWP cao nhất và thấp nhất.
-6. **Xuất báo cáo:** `swp-report/index.html` (tự chứa, mở offline) + `swp-report/scores.json`.
+6. **Xuất báo cáo:** `swp-report/index.html` (tự chứa, mở offline) + `swp-report/scores.json`. Chạy `python -I skills/work-point-scoring/scripts/build-swp-report.py` ở gốc repo: tính SWP, tổng story / epic, kiểm luật 9 / 6, so LAB-1 (`swp-report/lab1-reference.json`, story lệch phải có giải thích ở `story_notes`), chọn mẫu, sinh HTML.
 7. **Leader review mẫu:** sửa điểm nào thì áp cho mọi task cùng kiểu, ghi lại vào phần "Đã sửa sau review".
 
 ## Đầu ra `scores.json` (mỗi task một dòng)
