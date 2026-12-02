@@ -16,7 +16,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 64
+      "issue": 64,
+      "hours": 8
     },
     {
       "id": "T-USR-01-02",
@@ -32,7 +33,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 65
+      "issue": 65,
+      "hours": 4
     },
     {
       "id": "T-USR-01-03",
@@ -48,7 +50,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 66
+      "issue": 66,
+      "hours": 8
     },
     {
       "id": "T-USR-01-04",
@@ -68,7 +71,8 @@
       "swp": 6,
       "sample": false,
       "reviewed": null,
-      "issue": 67
+      "issue": 67,
+      "hours": 12
     },
     {
       "id": "T-PTY-02-01",
@@ -88,7 +92,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 68
+      "issue": 68,
+      "hours": 8
     },
     {
       "id": "T-PTY-02-02",
@@ -108,7 +113,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 69
+      "issue": 69,
+      "hours": 8
     },
     {
       "id": "T-AUD-01-01",
@@ -128,7 +134,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 70
+      "issue": 70,
+      "hours": 8
     },
     {
       "id": "T-AUD-01-02",
@@ -144,7 +151,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 71
+      "issue": 71,
+      "hours": 4
     },
     {
       "id": "T-OPS-01-01",
@@ -164,7 +172,8 @@
       "swp": 6,
       "sample": false,
       "reviewed": null,
-      "issue": 72
+      "issue": 72,
+      "hours": 12
     },
     {
       "id": "T-OPS-01-02",
@@ -180,7 +189,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 73
+      "issue": 73,
+      "hours": 4
     },
     {
       "id": "T-OPS-01-03",
@@ -196,7 +206,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 74
+      "issue": 74,
+      "hours": 8
     },
     {
       "id": "T-OPS-01-04",
@@ -212,7 +223,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 75
+      "issue": 75,
+      "hours": 4
     },
     {
       "id": "T-P3.1-01",
@@ -228,7 +240,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 76
+      "issue": 76,
+      "hours": 8
     },
     {
       "id": "T-P3.1-02",
@@ -244,7 +257,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 77
+      "issue": 77,
+      "hours": 4
     },
     {
       "id": "T-P3.1-03",
@@ -260,7 +274,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 78
+      "issue": 78,
+      "hours": 8
     },
     {
       "id": "T-P3.1-04",
@@ -280,7 +295,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 79
+      "issue": 79,
+      "hours": 2
     },
     {
       "id": "T-P3.1-05",
@@ -296,7 +312,8 @@
       "swp": 3,
       "sample": false,
       "reviewed": null,
-      "issue": 80
+      "issue": 80,
+      "hours": 6
     },
     {
       "id": "T-P6.4-01",
@@ -312,7 +329,8 @@
       "swp": 3,
       "sample": false,
       "reviewed": null,
-      "issue": 81
+      "issue": 81,
+      "hours": 6
     },
     {
       "id": "T-P6.4-02",
@@ -332,7 +350,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 82
+      "issue": 82,
+      "hours": 8
     },
     {
       "id": "T-LOT-01-01",
@@ -356,7 +375,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 83
+      "issue": 83,
+      "hours": 4
     },
     {
       "id": "T-LOT-01-02",
@@ -381,7 +401,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 84
+      "issue": 84,
+      "hours": 12
     },
     {
       "id": "T-LOT-01-03",
@@ -397,7 +418,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 85
+      "issue": 85,
+      "hours": 4
     },
     {
       "id": "T-LOT-01-04",
@@ -413,7 +435,8 @@
       "swp": 1,
       "sample": false,
       "reviewed": null,
-      "issue": 86
+      "issue": 86,
+      "hours": 2
     },
     {
       "id": "T-LOT-01-05",
@@ -440,7 +463,8 @@
         "after": "S2×C3=6",
         "note": "Tách: phần discard sang T-LOT-01-13"
       },
-      "issue": 87
+      "issue": 87,
+      "hours": 12
     },
     {
       "id": "T-LOT-01-13",
@@ -462,7 +486,8 @@
       "star": true,
       "swp": 2,
       "sample": true,
-      "issue": 137
+      "issue": 137,
+      "hours": 4
     },
     {
       "id": "T-LOT-01-06",
@@ -478,7 +503,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 88
+      "issue": 88,
+      "hours": 8
     },
     {
       "id": "T-LOT-01-07",
@@ -494,7 +520,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 89
+      "issue": 89,
+      "hours": 4
     },
     {
       "id": "T-LOT-01-08",
@@ -518,7 +545,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 90
+      "issue": 90,
+      "hours": 12
     },
     {
       "id": "T-LOT-01-09",
@@ -542,7 +570,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 91
+      "issue": 91,
+      "hours": 12
     },
     {
       "id": "T-LOT-01-10",
@@ -558,7 +587,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 92
+      "issue": 92,
+      "hours": 8
     },
     {
       "id": "T-LOT-01-11",
@@ -582,7 +612,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 93
+      "issue": 93,
+      "hours": 12
     },
     {
       "id": "T-LOT-01-12",
@@ -606,7 +637,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 94
+      "issue": 94,
+      "hours": 8
     },
     {
       "id": "T-LOT-02-01",
@@ -622,7 +654,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 95
+      "issue": 95,
+      "hours": 8
     },
     {
       "id": "T-LOT-02-02",
@@ -638,7 +671,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 96
+      "issue": 96,
+      "hours": 4
     },
     {
       "id": "T-LOT-02-03",
@@ -654,7 +688,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 97
+      "issue": 97,
+      "hours": 4
     },
     {
       "id": "T-LOT-03-01",
@@ -678,7 +713,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 98
+      "issue": 98,
+      "hours": 12
     },
     {
       "id": "T-LOT-03-02",
@@ -694,7 +730,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 99
+      "issue": 99,
+      "hours": 8
     },
     {
       "id": "T-LOT-03-03",
@@ -710,7 +747,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 100
+      "issue": 100,
+      "hours": 8
     },
     {
       "id": "T-LOT-03-04",
@@ -726,7 +764,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 101
+      "issue": 101,
+      "hours": 8
     },
     {
       "id": "T-LOT-04-01",
@@ -750,7 +789,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 102
+      "issue": 102,
+      "hours": 12
     },
     {
       "id": "T-LOT-04-02",
@@ -766,7 +806,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 103
+      "issue": 103,
+      "hours": 8
     },
     {
       "id": "T-LOT-04-03",
@@ -782,7 +823,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 104
+      "issue": 104,
+      "hours": 4
     },
     {
       "id": "T-LOT-05-01",
@@ -805,7 +847,8 @@
         "after": "S2×C2=4",
         "note": "Chuyển trạng thái là C2 theo thang; không task C1 nào khác cùng kiểu"
       },
-      "issue": 105
+      "issue": 105,
+      "hours": 8
     },
     {
       "id": "T-LOT-05-02",
@@ -821,7 +864,8 @@
       "swp": 1,
       "sample": false,
       "reviewed": null,
-      "issue": 106
+      "issue": 106,
+      "hours": 2
     },
     {
       "id": "T-LOT-05-03",
@@ -837,7 +881,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 107
+      "issue": 107,
+      "hours": 4
     },
     {
       "id": "T-TRD-01-01",
@@ -861,7 +906,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 108
+      "issue": 108,
+      "hours": 8
     },
     {
       "id": "T-TRD-01-02",
@@ -885,7 +931,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 109
+      "issue": 109,
+      "hours": 8
     },
     {
       "id": "T-TRD-01-03",
@@ -905,7 +952,8 @@
       "swp": 6,
       "sample": false,
       "reviewed": null,
-      "issue": 110
+      "issue": 110,
+      "hours": 12
     },
     {
       "id": "T-TRD-01-04",
@@ -925,7 +973,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 111
+      "issue": 111,
+      "hours": 8
     },
     {
       "id": "T-TRD-01-05",
@@ -941,7 +990,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 112
+      "issue": 112,
+      "hours": 4
     },
     {
       "id": "T-TRD-01-06",
@@ -957,7 +1007,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 113
+      "issue": 113,
+      "hours": 4
     },
     {
       "id": "T-TRD-01-07",
@@ -977,7 +1028,8 @@
       "swp": 6,
       "sample": false,
       "reviewed": null,
-      "issue": 114
+      "issue": 114,
+      "hours": 12
     },
     {
       "id": "T-TRD-01-08",
@@ -993,7 +1045,8 @@
       "swp": 1,
       "sample": false,
       "reviewed": null,
-      "issue": 115
+      "issue": 115,
+      "hours": 2
     },
     {
       "id": "T-TRD-01-09",
@@ -1009,7 +1062,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 116
+      "issue": 116,
+      "hours": 8
     },
     {
       "id": "T-TRD-01-10",
@@ -1025,7 +1079,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 117
+      "issue": 117,
+      "hours": 4
     },
     {
       "id": "T-TRD-01-11",
@@ -1041,7 +1096,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 118
+      "issue": 118,
+      "hours": 4
     },
     {
       "id": "T-TRD-01-12",
@@ -1061,7 +1117,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 119
+      "issue": 119,
+      "hours": 2
     },
     {
       "id": "T-TRD-01-13",
@@ -1077,7 +1134,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 120
+      "issue": 120,
+      "hours": 8
     },
     {
       "id": "T-TRD-01-14",
@@ -1101,7 +1159,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 121
+      "issue": 121,
+      "hours": 12
     },
     {
       "id": "T-TRD-01-15",
@@ -1126,7 +1185,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 122
+      "issue": 122,
+      "hours": 12
     },
     {
       "id": "T-TRD-02-01",
@@ -1151,7 +1211,8 @@
         "verdict": "đồng ý",
         "note": "Vào mẫu sau khi tách T-LOT-01-05 (SWP cao nhất đổi)"
       },
-      "issue": 123
+      "issue": 123,
+      "hours": 12
     },
     {
       "id": "T-TRD-02-02",
@@ -1167,7 +1228,8 @@
       "swp": 1,
       "sample": false,
       "reviewed": null,
-      "issue": 124
+      "issue": 124,
+      "hours": 2
     },
     {
       "id": "T-TRD-02-03",
@@ -1183,7 +1245,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 125
+      "issue": 125,
+      "hours": 4
     },
     {
       "id": "T-TRD-03-01",
@@ -1203,7 +1266,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 126
+      "issue": 126,
+      "hours": 4
     },
     {
       "id": "T-TRD-03-02",
@@ -1219,7 +1283,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 127
+      "issue": 127,
+      "hours": 4
     },
     {
       "id": "T-TRD-03-03",
@@ -1235,7 +1300,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 128
+      "issue": 128,
+      "hours": 4
     },
     {
       "id": "T-TRD-04-01",
@@ -1255,7 +1321,8 @@
         "date": "2026-12-02",
         "verdict": "đồng ý"
       },
-      "issue": 129
+      "issue": 129,
+      "hours": 8
     },
     {
       "id": "T-TRD-04-02",
@@ -1271,7 +1338,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 130
+      "issue": 130,
+      "hours": 8
     },
     {
       "id": "T-TRD-04-03",
@@ -1287,7 +1355,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 131
+      "issue": 131,
+      "hours": 8
     },
     {
       "id": "T-TRD-04-04",
@@ -1303,7 +1372,8 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 132
+      "issue": 132,
+      "hours": 4
     },
     {
       "id": "T-TRD-04-05",
@@ -1319,7 +1389,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 133
+      "issue": 133,
+      "hours": 8
     },
     {
       "id": "T-COR-01-01",
@@ -1335,7 +1406,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 134
+      "issue": 134,
+      "hours": 8
     },
     {
       "id": "T-COR-01-02",
@@ -1351,7 +1423,8 @@
       "swp": 4,
       "sample": false,
       "reviewed": null,
-      "issue": 135
+      "issue": 135,
+      "hours": 8
     },
     {
       "id": "T-COR-01-03",
@@ -1367,10 +1440,53 @@
       "swp": 2,
       "sample": false,
       "reviewed": null,
-      "issue": 136
+      "issue": 136,
+      "hours": 4
     }
   ],
   "review_rules": [
     "2026-12-02 Leader: giữ quy ước C3 chỉ cho khóa dòng / đồng thời / sổ số lượng / mất mạng; transaction ghi nhiều bảng thông thường vẫn C2. Hàm có chuyển trạng thái tối thiểu C2."
-  ]
+  ],
+  "hours": {
+    "rule": "giờ = ⌈SWP × k⌉; k = trung vị (giờ LAB-1 / SWP) của các story mốc khớp 1:1 một task LAB-1; mốc chốt trước khi xem giờ (2026-12-02). Giờ gồm code + unit test + tự review; không gồm review chéo, họp, PM, dự phòng.",
+    "milestones": [
+      {
+        "story": "E-OPS-01",
+        "lab1": "E-OPS-01.1",
+        "lab1_hours": 22.4,
+        "swp": 14,
+        "ratio": 1.6
+      },
+      {
+        "story": "E-LOT-02",
+        "lab1": "E-LOT-02.1",
+        "lab1_hours": 16.0,
+        "swp": 8,
+        "ratio": 2.0
+      },
+      {
+        "story": "E-TRD-02",
+        "lab1": "E-TRD-02.1",
+        "lab1_hours": 18.4,
+        "swp": 9,
+        "ratio": 2.04
+      }
+    ],
+    "excluded": [
+      {
+        "story": "E-AUD-01",
+        "lab1": "E-AUD-01.1",
+        "reason": "phần ghi audit nằm trong AC của 8 task chức năng khác, LAB-1 tính trọn trong E-AUD-01.1 (×1.3 tuân thủ)",
+        "ratio": 5.73
+      },
+      {
+        "story": "E-TRD-03",
+        "lab1": "E-TRD-03.1",
+        "reason": "SC-TRD-03 dùng lại form và hàm tạo / xác nhận của E-TRD-01, LAB-1 tính trọn trong E-TRD-03.1",
+        "ratio": 4.8
+      }
+    ],
+    "overrides": {},
+    "k": 2.0
+  }
 }

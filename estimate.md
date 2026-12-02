@@ -82,8 +82,56 @@ Kết quả review:
 
 ## 4. Quy giờ
 
-*Bước 4, chưa làm.* Cách làm đã chốt: giờ = SWP × k. k = trung vị (giờ LAB-1 / SWP) của 3–5 task mốc khớp 1:1 với task LAB-1; **danh sách mốc chốt trước khi xem tổng**. Giờ tính gồm code, unit test và tự review; không gồm review chéo, họp, PM và dự phòng.
+- **giờ = ⌈SWP × k⌉**. k = trung vị (giờ LAB-1 / SWP) của các story mốc. Mốc là story LAB-5 khớp 1:1 với một task LAB-1, **chốt trước khi xem giờ** (2026-12-02). Giờ LAB-1 = MD × 8, chưa gồm dự phòng.
+- Mốc ở mức story vì LAB-1 ước theo chức năng, mỗi task LAB-1 gồm cả FE / BE / QA.
+- Giờ tính gồm code, unit test và tự review; **không gồm** review chéo, họp, PM, dự phòng.
+- Task trên 16 giờ phải tách. Giờ sửa tay ghi từng dòng kèm lý do; nếu quá 10 % số task phải sửa tay thì xem lại thang.
+- Hai mốc chọn lúc đầu bị bỏ sau khi đọc lại phạm vi (xem bảng): một phần việc của chúng đã dời sang task khác nên không khớp 1:1. Còn 3 mốc, đúng mức tối thiểu của cách làm.
+
+<!-- gen:hours-k -->
+| Story LAB-5 | Task LAB-1 | Giờ LAB-1 | SWP | Giờ / SWP | Dùng |
+| --- | --- | --- | --- | --- | --- |
+| E-OPS-01 | E-OPS-01.1 | 22.4 | 14 | 1.6 | mốc |
+| E-LOT-02 | E-LOT-02.1 | 16.0 | 8 | 2.0 | mốc |
+| E-TRD-02 | E-TRD-02.1 | 18.4 | 9 | 2.04 | mốc |
+| E-AUD-01 | E-AUD-01.1 | — | — | 5.73 | bỏ: phần ghi audit nằm trong AC của 8 task chức năng khác, LAB-1 tính trọn trong E-AUD-01.1 (×1.3 tuân thủ) |
+| E-TRD-03 | E-TRD-03.1 | — | — | 4.8 | bỏ: SC-TRD-03 dùng lại form và hàm tạo / xác nhận của E-TRD-01, LAB-1 tính trọn trong E-TRD-03.1 |
+
+**k = 2.0 giờ / SWP** (trung vị 3 mốc) → tổng **516 giờ** (≈ 64.5 người-ngày). Giờ / task: 2 giờ × 6 · 4 giờ × 23 · 6 giờ × 2 · 8 giờ × 29 · 12 giờ × 14. Sửa giờ tay: 0 task.
+<!-- /gen:hours-k -->
+
+Giờ từng task ghi ở field **Giờ ước lượng** của GitHub Project; nhóm / story / epic = tổng.
 
 ## 5. So với estimate LAB-1
 
-*Bước 4, chưa làm.*
+So theo giờ (LAB-1 = MD × 8, bỏ dự phòng). Story ứng với task LAB-1 qua cột `lab1` của backlog. Chênh = (LAB-5 − LAB-1) / LAB-1.
+
+<!-- gen:hours-compare -->
+| Epic / story | SWP | Giờ LAB-5 | Task LAB-1 | Giờ LAB-1 | Chênh | Ghi chú |
+| --- | --- | --- | --- | --- | --- | --- |
+| **E-BASE** | **65** | **130** | | **261.6** | **-50 %** | |
+| E-USR-01 | 16 | 32 | E-USR-01.1 | 34.4 | -7 % | LAB-5 không làm MFA (E-USR-01.2, NI-05) |
+| E-PTY-02 | 8 | 16 | E-PTY-02.1 | 47.2 | -66 % | Vì sao lệch: cảnh báo hạn mức ACT-03 chuyển sang T-TRD-01-04; kiểm lúc bàn giao ngoài 7 màn (NI-04) — LAB-1 tính cả hai |
+| E-AUD-01 | 6 | 12 | E-AUD-01.1 | 34.4 | -65 % | Vì sao lệch: phần ghi audit nằm trong AC của 8 task chức năng (vd. T-LOT-01-02); LAB-1 tính trọn trong E-AUD-01.1, thêm ×1.3 tuân thủ |
+| E-OPS-01 | 14 | 28 | E-OPS-01.1 | 22.4 | +25 % |  |
+| P3.1 | 14 | 28 | P3.1 | 40.0 | -30 % |  |
+| P6.4 | 7 | 14 | P6.3, P6.4 | 83.2 | -83 % | Vì sao lệch: LAB-1 gồm hạ tầng production; LAB-5 chỉ dev + staging + CI |
+| **E-LOT** | **96** | **192** | | **282.4** | **-32 %** | |
+| E-LOT-01 | 51 | 102 | E-LOT-01.1, E-LOT-01.2, E-OPS-02.1, E-OPS-02.2 | 156.8 | -35 % |  |
+| E-LOT-02 | 8 | 16 | E-LOT-02.1 | 16.0 | +0 % |  |
+| E-LOT-03 | 18 | 36 | E-LOT-03.1, E-LOT-03.2 | 58.4 | -38 % |  |
+| E-LOT-04 | 12 | 24 | E-LOT-04.1 | 15.2 | +58 % | Vì sao lệch: thiết kế LAB-4 thêm hai vị từ khóa số lượng / đơn vị (SC-LOT-03 P10); LAB-1 tính như sửa CRUD |
+| E-LOT-05 | 7 | 14 | E-LOT-05.1 | 36.0 | -61 % | Vì sao lệch: tự chuyển trạng thái lô (FIG-011) nằm ở T-LOT-03-01 (E-LOT-03); LAB-1 tính trong E-LOT-05 |
+| **E-TRD** | **97** | **194** | | **201.6** | **-4 %** | |
+| E-TRD-01 | 54 | 108 | E-TRD-01.1, E-TRD-01.2, E-TRD-01.3 | 102.4 | +5 % |  |
+| E-TRD-02 | 9 | 18 | E-TRD-02.1 | 18.4 | -2 % |  |
+| E-TRD-03 | 6 | 12 | E-TRD-03.1 | 28.8 | -58 % | Vì sao lệch: SC-TRD-03 dùng lại form và hàm tạo / xác nhận của E-TRD-01; LAB-1 tính trọn ghi + xác nhận trong E-TRD-03.1 |
+| E-TRD-04 | 18 | 36 | E-TRD-04.1 | 17.6 | +105 % | Vì sao lệch: LAB-5 gồm khung trang SC-TRD-04 + bảng trade_events (D8, thiết kế LAB-4); LAB-1 chỉ có tra cứu, lịch sử sửa |
+| E-COR-01 | 10 | 20 | E-COR-01.1 | 34.4 | -42 % | LAB-1 gồm cả danh sách và gửi lại (SC-COR-01/02); LAB-5 chỉ làm phần trên SC-TRD-04 |
+| **Tổng** | **258** | **516** | | **745.6** | **-31 %** | |
+<!-- /gen:hours-compare -->
+
+**Đọc bảng.** LAB-5 thấp hơn LAB-1 khoảng 230 giờ (−31 %).
+- Khoảng 151 giờ nằm ở 9 story có **phạm vi khác** (cột Ghi chú). Lớn nhất là P6.4: LAB-5 không làm hạ tầng production (−69 giờ). Phần còn lại là việc dời sang story khác hoặc nằm ngoài 7 màn.
+- Khoảng 78 giờ còn lại (≈ −10 % LAB-1) tập trung ở E-LOT-01 (−55), E-LOT-03 (−22), P3.1 (−12). *Suy luận:* các task LAB-1 này nhân chồng hệ số bất định: ×1.2 chờ câu hỏi KH, ×1.2 tablet, ×1.5 logic phức tạp × 1.2 hiệu năng; riêng P3.1 có 0.6 MD thiết kế. SWP không mang hệ số nào. Hai trong ba mốc có ×1.2 nên k đã gồm một phần, phần nhân chồng thì không.
+- Cả hai bên đều chưa cộng dự phòng (LAB-1 tính riêng ở các dòng B1–B4).

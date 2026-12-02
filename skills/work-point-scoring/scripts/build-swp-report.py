@@ -15,6 +15,7 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts")]
 import backlog_common as bc  # noqa: E402
 import swp_estimate_md  # noqa: E402
+import swp_hours  # noqa: E402
 import swp_report_html  # noqa: E402
 
 REPORT = ROOT / "swp-report"
@@ -108,6 +109,9 @@ def main():
     median = compare_lab1(stories, lab1)
     pick_sample(scored, stories)
     scores["tasks"] = list(scored.values())
+    problems = swp_hours.apply(scores, stories, lab1["md"])
+    if problems:
+        sys.exit("Lỗi quy giờ:\n - " + "\n - ".join(problems))
     (REPORT / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     html = swp_report_html.render(scores, stories, epic_tot, median, LAB1_FLAG_FACTOR, meta["github"]["repo"])
     (REPORT / "index.html").write_text(html, encoding="utf-8")
@@ -115,7 +119,9 @@ def main():
     dist = {v: sum(1 for s in scored.values() if s["swp"] == v) for v in (1, 2, 3, 4, 6, 9)}
     print(f"OK: {len(scored)} task · tổng SWP {sum(epic_tot.values())} · {epic_tot} · phân bố {dist} · "
           f"mẫu {sum(s['sample'] for s in scored.values())} · story lệch LAB-1 "
-          f"{[s['id'] for s in stories if s['lab1_flag']]}")  # median not printed: k is chosen in step 4
+          f"{[s['id'] for s in stories if s['lab1_flag']]}")
+    if "hours" in scores:
+        print(f"Quy giờ: k = {scores['hours']['k']} · tổng {sum(t['hours'] for t in scores['tasks'])} giờ")
 
 
 if __name__ == "__main__":

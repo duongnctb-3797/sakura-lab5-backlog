@@ -1,5 +1,5 @@
 """Push backlog/*.json to GitHub: issues (epic → story → role group → task), sub-issue links,
-Project items with Status, "Phụ trách giả định" and SWP (from swp-report/scores.json).
+Project items with Status, "Phụ trách giả định", SWP and Giờ ước lượng (from swp-report/scores.json).
 
 Idempotent and resumable: issue number / id / project item id are written back into the JSON
 right after each call, so a re-run skips finished work and only patches bodies that changed.
@@ -107,18 +107,24 @@ def link_sub_issues(epics):
                    payload={"sub_issue_id": kid["issue_id"]})
 
 
-def swp_by_key(epics):
-    """SWP per issue key from swp-report/scores.json: task = its score; group / story / epic = sum."""
+# Project number fields filled from swp-report/scores.json: field name -> task attribute.
+NUMBER_FIELDS = {"SWP": "swp", "Giờ ước lượng": "hours"}
+
+
+def totals_by_key(epics, attr):
+    """Value per issue key from swp-report/scores.json: task = its own value; group / story / epic = sum."""
     path = bc.ROOT / "swp-report" / "scores.json"
     if not path.exists():
         return {}
-    task_swp = {t["id"]: t["swp"] for t in json.loads(path.read_text(encoding="utf-8"))["tasks"]}
+    task_val = {t["id"]: t[attr] for t in json.loads(path.read_text(encoding="utf-8"))["tasks"] if attr in t}
     out = {}
     for epic in epics:
         for story in epic["stories"]:
             for g in story["groups"]:
-                group_total = sum(task_swp[t["id"]] for t in g["tasks"])  # KeyError = task not scored yet
-                out.update({t["id"]: task_swp[t["id"]] for t in g["tasks"]})
+                if not all(t["id"] in task_val for t in g["tasks"]):
+                    return {}  # step not done for every task yet: write nothing rather than partial sums
+                group_total = sum(task_val[t["id"]] for t in g["tasks"])
+                out.update({t["id"]: task_val[t["id"]] for t in g["tasks"]})
                 out[ib.group_key(story, g["role"])] = group_total
                 out[story["id"]] = out.get(story["id"], 0) + group_total
             out[epic["id"]] = out.get(epic["id"], 0) + out[story["id"]]
@@ -130,7 +136,7 @@ def add_to_project(meta, epics):
     owner, number = gcfg["project_owner"], str(gcfg["project_number"])
     project_id = gh("project", "view", number, "--owner", owner, "--format", "json")["id"]
     fields = {f["name"]: f for f in gh("project", "field-list", number, "--owner", owner, "--format", "json")["fields"]}
-    swp = swp_by_key(epics)
+    numbers_by_field = {name: totals_by_key(epics, attr) for name, attr in NUMBER_FIELDS.items()}
 
     def set_option(item, field, option):
         f = fields[field]
@@ -149,11 +155,13 @@ def add_to_project(meta, epics):
             set_option(node["item"], "Phụ trách giả định", person)
             node["assignee_set"] = person
             bc.save_backlog(meta, epics)
-        if key in swp and node.get("swp_set") != swp[key]:
-            gh("project", "item-edit", "--id", node["item"], "--project-id", project_id,
-               "--field-id", fields["SWP"]["id"], "--number", str(swp[key]))
-            node["swp_set"] = swp[key]
-            bc.save_backlog(meta, epics)
+        for name, attr in NUMBER_FIELDS.items():
+            value = numbers_by_field[name].get(key)
+            if value is not None and node.get(f"{attr}_set") != value:  # e.g. swp_set, hours_set
+                gh("project", "item-edit", "--id", node["item"], "--project-id", project_id,
+                   "--field-id", fields[name]["id"], "--number", str(value))
+                node[f"{attr}_set"] = value
+                bc.save_backlog(meta, epics)
 
 
 def main():

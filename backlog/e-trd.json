@@ -81,7 +81,8 @@
               "body_sha": "3062a4441cb8",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnrM",
               "assignee_set": "BE-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-01-02",
@@ -122,7 +123,8 @@
               "body_sha": "329f282ecc62",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoIM",
               "assignee_set": "BE-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-01-03",
@@ -155,7 +157,8 @@
               "body_sha": "410067866c9a",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoI0",
               "assignee_set": "BE-2",
-              "swp_set": 6
+              "swp_set": 6,
+              "hours_set": 12
             },
             {
               "id": "T-TRD-01-04",
@@ -186,7 +189,8 @@
               "body_sha": "ebb8f86a337f",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoKc",
               "assignee_set": "BE-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-01-05",
@@ -217,7 +221,8 @@
               "body_sha": "55923b74b883",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoLE",
               "assignee_set": "BE-2",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             },
             {
               "id": "T-TRD-01-06",
@@ -250,7 +255,8 @@
               "body_sha": "28675a933bb2",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoL4",
               "assignee_set": "BE-2",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             },
             {
               "id": "T-TRD-01-07",
@@ -279,7 +285,8 @@
               "body_sha": "8384510666fd",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoMw",
               "assignee_set": "BE-2",
-              "swp_set": 6
+              "swp_set": 6,
+              "hours_set": 12
             },
             {
               "id": "T-TRD-01-08",
@@ -310,7 +317,8 @@
               "body_sha": "f2fbca4a73d5",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoNo",
               "assignee_set": "BE-2",
-              "swp_set": 1
+              "swp_set": 1,
+              "hours_set": 2
             }
           ],
           "assignee": "BE-2",
@@ -319,7 +327,8 @@
           "body_sha": "d10987a59ffa",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnhM",
           "assignee_set": "BE-2",
-          "swp_set": 29
+          "swp_set": 29,
+          "hours_set": 58
         },
         {
           "role": "FE",
@@ -366,7 +375,8 @@
               "body_sha": "7aa1611f82f7",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnqo",
               "assignee_set": "FE-1",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-01-10",
@@ -399,7 +409,8 @@
               "body_sha": "7786ec780537",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnrc",
               "assignee_set": "FE-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             },
             {
               "id": "T-TRD-01-11",
@@ -437,7 +448,8 @@
               "body_sha": "6a065b57de6d",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnso",
               "assignee_set": "FE-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             },
             {
               "id": "T-TRD-01-12",
@@ -471,7 +483,8 @@
               "body_sha": "1feed48c7e83",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoKw",
               "assignee_set": "FE-1",
-              "swp_set": 1
+              "swp_set": 1,
+              "hours_set": 2
             },
             {
               "id": "T-TRD-01-13",
@@ -513,7 +526,8 @@
               "body_sha": "99d3340255f9",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoLg",
               "assignee_set": "FE-1",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             }
           ],
           "assignee": "FE-1",
@@ -522,7 +536,8 @@
           "body_sha": "e07a39ddf3fe",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnhs",
           "assignee_set": "FE-1",
-          "swp_set": 13
+          "swp_set": 13,
+          "hours_set": 26
         },
         {
           "role": "QA",
@@ -557,7 +572,8 @@
               "body_sha": "48795db6f6bc",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnkE",
               "assignee_set": "QA-2",
-              "swp_set": 6
+              "swp_set": 6,
+              "hours_set": 12
             },
             {
               "id": "T-TRD-01-15",
@@ -588,7 +604,8 @@
               "body_sha": "4838736122f1",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnuE",
               "assignee_set": "QA-2",
-              "swp_set": 6
+              "swp_set": 6,
+              "hours_set": 12
             }
           ],
           "assignee": "QA-2",
@@ -597,14 +614,16 @@
           "body_sha": "cd1f9f9442d4",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdniQ",
           "assignee_set": "QA-2",
-          "swp_set": 12
+          "swp_set": 12,
+          "hours_set": 24
         }
       ],
       "issue": 15,
       "issue_id": 6723789235,
       "body_sha": "e6b3b09ae35c",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdnfc",
-      "swp_set": 54
+      "swp_set": 54,
+      "hours_set": 108
     },
     {
       "id": "E-TRD-02",
@@ -661,7 +680,8 @@
               "body_sha": "d961db2b2e87",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnnY",
               "assignee_set": "BE-1",
-              "swp_set": 6
+              "swp_set": 6,
+              "hours_set": 12
             }
           ],
           "assignee": "BE-1",
@@ -670,7 +690,8 @@
           "body_sha": "2c30ce48ed1d",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdniw",
           "assignee_set": "BE-1",
-          "swp_set": 6
+          "swp_set": 6,
+          "hours_set": 12
         },
         {
           "role": "FE",
@@ -706,7 +727,8 @@
               "body_sha": "974af327b38b",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnv8",
               "assignee_set": "FE-2",
-              "swp_set": 1
+              "swp_set": 1,
+              "hours_set": 2
             }
           ],
           "assignee": "FE-2",
@@ -715,7 +737,8 @@
           "body_sha": "3470387620a1",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnts",
           "assignee_set": "FE-2",
-          "swp_set": 1
+          "swp_set": 1,
+          "hours_set": 2
         },
         {
           "role": "QA",
@@ -742,7 +765,8 @@
               "body_sha": "ace44cf686da",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnvg",
               "assignee_set": "QA-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "QA-1",
@@ -751,14 +775,16 @@
           "body_sha": "56c6534d70bc",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnuc",
           "assignee_set": "QA-1",
-          "swp_set": 2
+          "swp_set": 2,
+          "hours_set": 4
         }
       ],
       "issue": 16,
       "issue_id": 6723790222,
       "body_sha": "59cc74486167",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdnf0",
-      "swp_set": 9
+      "swp_set": 9,
+      "hours_set": 18
     },
     {
       "id": "E-TRD-03",
@@ -823,7 +849,8 @@
               "body_sha": "8579413394c8",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnmQ",
               "assignee_set": "BE-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "BE-1",
@@ -832,7 +859,8 @@
           "body_sha": "95212fa9153e",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnjY",
           "assignee_set": "BE-1",
-          "swp_set": 2
+          "swp_set": 2,
+          "hours_set": 4
         },
         {
           "role": "FE",
@@ -869,7 +897,8 @@
               "body_sha": "8084bf066e8f",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnoY",
               "assignee_set": "FE-2",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "FE-2",
@@ -878,7 +907,8 @@
           "body_sha": "b675982b055c",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnkc",
           "assignee_set": "FE-2",
-          "swp_set": 2
+          "swp_set": 2,
+          "hours_set": 4
         },
         {
           "role": "QA",
@@ -906,7 +936,8 @@
               "body_sha": "a6065f0e92ab",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnoA",
               "assignee_set": "QA-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "QA-1",
@@ -915,14 +946,16 @@
           "body_sha": "31d195e2610a",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnlg",
           "assignee_set": "QA-1",
-          "swp_set": 2
+          "swp_set": 2,
+          "hours_set": 4
         }
       ],
       "issue": 17,
       "issue_id": 6723791250,
       "body_sha": "b4ed83274f9c",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdngU",
-      "swp_set": 6
+      "swp_set": 6,
+      "hours_set": 12
     },
     {
       "id": "E-TRD-04",
@@ -986,7 +1019,8 @@
               "body_sha": "283649ec8a2d",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdntI",
               "assignee_set": "BE-1",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-04-02",
@@ -1015,7 +1049,8 @@
               "body_sha": "39164d5be820",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnuo",
               "assignee_set": "BE-1",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             }
           ],
           "assignee": "BE-1",
@@ -1024,7 +1059,8 @@
           "body_sha": "d9873caf57fb",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnps",
           "assignee_set": "BE-1",
-          "swp_set": 8
+          "swp_set": 8,
+          "hours_set": 16
         },
         {
           "role": "FE",
@@ -1064,7 +1100,8 @@
               "body_sha": "255f62a9f198",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnxM",
               "assignee_set": "FE-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             },
             {
               "id": "T-TRD-04-04",
@@ -1095,7 +1132,8 @@
               "body_sha": "2248973f6639",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnx8",
               "assignee_set": "FE-2",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "FE-2",
@@ -1104,7 +1142,8 @@
           "body_sha": "330bfdd6756b",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnqY",
           "assignee_set": "FE-2",
-          "swp_set": 6
+          "swp_set": 6,
+          "hours_set": 12
         },
         {
           "role": "QA",
@@ -1136,7 +1175,8 @@
               "body_sha": "314446d88452",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdoJo",
               "assignee_set": "QA-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             }
           ],
           "assignee": "QA-2",
@@ -1145,14 +1185,16 @@
           "body_sha": "8519b3bd8d18",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdoHQ",
           "assignee_set": "QA-2",
-          "swp_set": 4
+          "swp_set": 4,
+          "hours_set": 8
         }
       ],
       "issue": 18,
       "issue_id": 6723792167,
       "body_sha": "0772a0aea1b7",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdngw",
-      "swp_set": 18
+      "swp_set": 18,
+      "hours_set": 36
     },
     {
       "id": "E-COR-01",
@@ -1217,7 +1259,8 @@
               "body_sha": "ad216ae5c6db",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnr8",
               "assignee_set": "BE-1",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             }
           ],
           "assignee": "BE-1",
@@ -1226,7 +1269,8 @@
           "body_sha": "61e517c6fc0c",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnik",
           "assignee_set": "BE-1",
-          "swp_set": 4
+          "swp_set": 4,
+          "hours_set": 8
         },
         {
           "role": "FE",
@@ -1265,7 +1309,8 @@
               "body_sha": "0ea42e097e18",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnk8",
               "assignee_set": "FE-2",
-              "swp_set": 4
+              "swp_set": 4,
+              "hours_set": 8
             }
           ],
           "assignee": "FE-2",
@@ -1274,7 +1319,8 @@
           "body_sha": "55d51fc2d130",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnjA",
           "assignee_set": "FE-2",
-          "swp_set": 4
+          "swp_set": 4,
+          "hours_set": 8
         },
         {
           "role": "QA",
@@ -1302,7 +1348,8 @@
               "body_sha": "683516a1307e",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdnmw",
               "assignee_set": "QA-1",
-              "swp_set": 2
+              "swp_set": 2,
+              "hours_set": 4
             }
           ],
           "assignee": "QA-1",
@@ -1311,19 +1358,22 @@
           "body_sha": "8cca4647990d",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdnjw",
           "assignee_set": "QA-1",
-          "swp_set": 2
+          "swp_set": 2,
+          "hours_set": 4
         }
       ],
       "issue": 19,
       "issue_id": 6723793345,
       "body_sha": "e1d717fce05c",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdnhY",
-      "swp_set": 10
+      "swp_set": 10,
+      "hours_set": 20
     }
   ],
   "issue": 3,
   "issue_id": 6723777136,
   "body_sha": "d794c30f92b1",
   "item": "PVTI_lAHOEcSnY84BuF-VzhNdndM",
-  "swp_set": 97
+  "swp_set": 97,
+  "hours_set": 194
 }
