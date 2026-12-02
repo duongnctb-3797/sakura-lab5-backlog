@@ -15,7 +15,7 @@
 
 **Phạm vi:** Khối sửa vùng A (item 10–18) và hàm lot_update.
 
-**Ngoài phạm vi:** Màn lịch sử sửa lô trên SC-LOT-03 (#11, chưa thành issue; lịch sử nằm trong audit).
+**Ngoài phạm vi:** Màn lịch sử sửa lô trên SC-LOT-03 (NI-03, chưa thành issue; lịch sử nằm trong audit).
 
 ## Tiêu chí chấp nhận (AC)
 

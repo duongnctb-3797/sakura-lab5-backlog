@@ -13,7 +13,13 @@ Sức chứa mỗi người / sprint = 10 ngày × 6 giờ × tỷ lệ tham gia
 
 ## 2. Mốc
 
-Ghi ở bước 5 (giả lập sprint, báo cáo tiến độ).
+Mốc của cả dự án theo lịch estimate LAB-1 (team tự lập, không phải số của RFP). Backlog này là một phần của phase phát triển; rủi ro trễ so với các mốc: [progress-report.md](../../progress-report.md) §4.
+
+| Mốc | Ngày (lịch LAB-1) | Liên quan backlog LAB-5 |
+|---|---|---|
+| Kết thúc phase phát triển | 2027-05-07 | 7 màn Lô + Giao dịch phải xong trước mốc này |
+| M-04 Sẵn sàng chuyển đổi dữ liệu + UAT | 2027-06-04 | Kiểm thử tích hợp / hệ thống đạt |
+| M-06 Go-live (mục tiêu) | 2027-08-09 | — |
 
 ## 3. WBS (Epic / Story)
 

@@ -7,7 +7,7 @@ Product A — hệ thống hỗ trợ nghiệp vụ chợ bán buôn thủy sả
 ## 2. Phạm vi
 
 - Trong backlog: SC-LOT-01 / 02 / 03, SC-TRD-01 / 02 / 03 / 04; đăng nhập và quyền, kiểm hiệu lực bên tham gia, audit, đính kèm file, UI và hàm DB dùng chung, môi trường và CI.
-- Ngoài backlog: xem [task-breakdown §4](../../task-breakdown.md#4-chưa-thành-issue-vì-sao).
+- Ngoài backlog: xem [task-breakdown Phụ lục C](../../task-breakdown.md#phụ-lục-c-chưa-thành-issue-vì-sao).
 
 ## 3. Công cụ quản lý ticket
 

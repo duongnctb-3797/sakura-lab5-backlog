@@ -4,42 +4,70 @@ Only the blocks are rewritten; hand-written text around them is kept.
 """
 import re
 
+SCOPE_CLASS = {1: "một mảnh nhỏ", 2: "một thành phần trọn", 3: "nhiều thành phần"}
+COMPLEXITY_CLASS = {1: "CRUD / hiển thị", 2: "luật nghiệp vụ / trạng thái / quyền",
+                    3: "khóa dòng / đồng thời / sổ số lượng / mất mạng"}
 
-def _review_text(r):
+
+def _decision(task):
+    """(Bạn chốt, Lý do) for a sample task; an agreed task states why the score was kept."""
+    r = task.get("reviewed")
     if not r:
-        return "—"
-    change = f"{r['before']} → {r['after']}" if r.get("before") else r.get("after", "")
-    text = f"{r['verdict']} {change}".strip()
-    return text + (f" ({r['note']})" if r.get("note") else "")
+        return "chưa review", "—"
+    if r["verdict"] == "đồng ý":
+        keep = (f"Giữ: khớp thang (S{task['scope']} {SCOPE_CLASS[task['scope']]} · "
+                f"C{task['complexity']} {COMPLEXITY_CLASS[task['complexity']]}); không lệch task cùng kiểu")
+        return f"{task['scope']} × {task['complexity']} = **{task['swp']}** (giữ)", keep + (f". {r['note']}" if r.get("note") else "")
+    before = f"{r['before']} → " if r.get("before") else ""
+    return f"{before}{r['after']} ({r['verdict']})", r.get("note") or "—"
 
 
 def blocks(scores, stories, epic_tot, repo):
     tasks = scores["tasks"]
-    totals = ["| Epic | Story | Task | SWP |", "| --- | --- | --- | --- |"]
+    has_hours = "hours" in scores
+    totals = ["| Epic / story | Số issue (task) | Tổng SWP | Tổng giờ | Ghi chú |", "| --- | --- | --- | --- | --- |"]
     for epic in epic_tot:
         in_epic = [s for s in stories if s["epic"] == epic]
-        totals.append(f"| **{epic}** | {len(in_epic)} | {sum(s['tasks'] for s in in_epic)} | **{epic_tot[epic]}** |")
-        totals += [f"| | {s['id']} {s['title']} | {s['tasks']} | {s['swp']} |" for s in in_epic]
-    totals.append(f"| **Tổng** | {len(stories)} | {len(tasks)} | **{sum(epic_tot.values())}** |")
+        stars = sum(1 for t in tasks if t["epic"] == epic and t["star"])
+        hours = sum(s["hours"] for s in in_epic) if has_hours else "—"
+        totals.append(f"| **{epic}** | **{sum(s['tasks'] for s in in_epic)}** | **{epic_tot[epic]}** | **{hours}** | "
+                      f"{len(in_epic)} story · {stars} task ràng buộc đặc thù (★) |")
+        totals += [f"| {s['id']} {s['title']} | {s['tasks']} | {s['swp']} | {s['hours'] if has_hours else '—'} | |" for s in in_epic]
+    all_h = sum(t["hours"] for t in tasks) if has_hours else "—"
+    totals.append(f"| **Tổng** | **{len(tasks)}** | **{sum(epic_tot.values())}** | **{all_h}** | {len(stories)} story |")
 
-    samples = ["| Task | Loại | S × C = SWP | Lý do Scope | Lý do Complexity | Leader review |",
+    samples = ["| Issue | Loại | Skill chấm (Scope × Complexity → SWP) | Lý do skill chấm | Bạn chốt | Lý do |",
                "| --- | --- | --- | --- | --- | --- |"]
     for s in (t for t in tasks if t["sample"]):
         link = f"[{s['id']}](https://github.com/{repo}/issues/{s['issue']})" if s.get("issue") else s["id"]
-        samples.append(f"| {link} {'★ ' if s['star'] else ''}{s['title']} | {s['role']} | "
-                       f"{s['scope']} × {s['complexity']} = **{s['swp']}** | {s['scope_reason']} | "
-                       f"{s['complexity_reason']} | {_review_text(s.get('reviewed'))} |")
-    changed = sum(1 for t in tasks if (t.get("reviewed") or {}).get("verdict") == "sửa")
-    samples.append(f"\n{sum(t['sample'] for t in tasks)} task mẫu · {changed} sửa · "
-                   f"còn lại đồng ý. Quy ước rút ra: xem mục 1.")
+        r = s.get("reviewed") or {}
+        skill = r["before"] if r.get("before") else ("— (tách mới)" if r.get("verdict") == "tách mới"
+                                                       else f"S{s['scope']} × C{s['complexity']} = {s['swp']}")
+        decided, why = _decision(s)
+        samples.append(f"| {link} {'★ ' if s['star'] else ''}{s['title']} | {s['role']} | {skill} | "
+                       f"Scope: {s['scope_reason']} · Complexity: {s['complexity_reason']} | {decided} | {why} |")
+    verdicts = [(t.get("reviewed") or {}).get("verdict") for t in tasks]
+    samples.append(f"\n{sum(t['sample'] for t in tasks)} issue mẫu · {verdicts.count('sửa')} sửa + "
+                   f"{verdicts.count('tách mới')} tách mới · còn lại giữ nguyên.")
     out = {"swp-totals": "\n".join(totals), "swp-samples": "\n".join(samples)}
-    if "hours" in scores:
+    if has_hours:
         out.update(_hours_blocks(scores, stories, epic_tot))
     return out
 
 
 def _pct(a, b):
     return f"{(a - b) / b * 100:+.0f} %" if b else "—"
+
+
+def _why(s, milestones, k):
+    """Reason for the LAB-1 gap: scope note when the scope differs, otherwise how the number arises."""
+    if s["caveat"]:
+        return s["caveat"].replace("Vì sao lệch: ", "")
+    if s["id"] in milestones:
+        return f"Story mốc quy giờ: giờ LAB-1 / SWP riêng = {milestones[s['id']]}, k = {k}"
+    if abs(s["hours"] - s["lab1_hours"]) <= 0.1 * s["lab1_hours"]:
+        return "Cùng phạm vi, chênh ≤ 10 %"
+    return "Cùng phạm vi; LAB-1 nhân chồng hệ số bất định (suy luận, xem dưới bảng)"
 
 
 def _hours_blocks(scores, stories, epic_tot):
@@ -56,16 +84,17 @@ def _hours_blocks(scores, stories, epic_tot):
                   + " · ".join(f"{h} giờ × {n}" for h, n in sorted(dist.items()))
                   + f". Sửa giờ tay: {len(cfg.get('overrides', {}))} task.")
 
-    cmp_rows = ["| Epic / story | SWP | Giờ LAB-5 | Task LAB-1 | Giờ LAB-1 | Chênh | Ghi chú |",
+    milestones = {m["story"]: m["ratio"] for m in cfg["milestones"]}
+    cmp_rows = ["| Phần (epic / story) | Task LAB-1 | LAB-1 (giờ) | LAB-5 (giờ) | SWP | Chênh | Vì sao |",
                 "| --- | --- | --- | --- | --- | --- | --- |"]
     for epic in epic_tot:
         in_epic = [s for s in stories if s["epic"] == epic]
         h5, h1 = sum(s["hours"] for s in in_epic), round(sum(s["lab1_hours"] for s in in_epic), 1)
-        cmp_rows.append(f"| **{epic}** | **{epic_tot[epic]}** | **{h5}** | | **{h1}** | **{_pct(h5, h1)}** | |")
-        cmp_rows += [f"| {s['id']} | {s['swp']} | {s['hours']} | {', '.join(s['lab1'])} | {s['lab1_hours']} | "
-                     f"{_pct(s['hours'], s['lab1_hours'])} | {s['caveat']} |" for s in in_epic]
+        cmp_rows.append(f"| **{epic}** | | **{h1}** | **{h5}** | **{epic_tot[epic]}** | **{_pct(h5, h1)}** | Tổng các story bên dưới |")
+        cmp_rows += [f"| {s['id']} | {', '.join(s['lab1'])} | {s['lab1_hours']} | {s['hours']} | {s['swp']} | "
+                     f"{_pct(s['hours'], s['lab1_hours'])} | {_why(s, milestones, cfg['k'])} |" for s in in_epic]
     h1_all = round(sum(s["lab1_hours"] for s in stories), 1)
-    cmp_rows.append(f"| **Tổng** | **{sum(epic_tot.values())}** | **{total_h}** | | **{h1_all}** | **{_pct(total_h, h1_all)}** | |")
+    cmp_rows.append(f"| **Tổng** | | **{h1_all}** | **{total_h}** | **{sum(epic_tot.values())}** | **{_pct(total_h, h1_all)}** | Xem dưới bảng |")
     return {"hours-k": "\n".join(k_rows), "hours-compare": "\n".join(cmp_rows)}
 
 

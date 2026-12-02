@@ -24,9 +24,9 @@
 - AC-3 Người thắng hết hiệu lực, vượt số khả dụng, lô chưa 公開 → từ chối như E-TRD-01
 - AC-4 Không có OCR, không suy kết quả từ ảnh
 - AC-5 Cả luồng làm được bằng bàn phím
-- AC-6 Giờ chốt không ở tương lai quá 5 phút và không trước 00:00 JST của ngày nghiệp vụ (#15)
+- AC-6 Giờ chốt không ở tương lai quá 5 phút và không trước 00:00 JST của ngày nghiệp vụ (SC-TRD-03 §2, thiết kế thêm)
 
-**Ràng buộc kỹ thuật:** Khung giờ đấu giá trong RFP chưa thống nhất; mốc 00:00 JST là giả định (#15).
+**Ràng buộc kỹ thuật:** Khung giờ đấu giá trong RFP chưa thống nhất; mốc 00:00 JST là thiết kế LAB-4 suy luận (SC-TRD-03 §2).
 
 **Điểm chờ KH:** Q11 (1)
 

@@ -1,4 +1,5 @@
 """Render a simulated sprint log: burndown SVG (no plotting library needed) and the gen blocks of progress-report.md."""
+import json
 from html import escape
 
 import backlog_common as bc
@@ -11,6 +12,31 @@ def _status(t):
     if t.get("scope") == "partial":
         return "Làm dở có chủ đích · " + ("viết ca kiểm" if t["role"] == "QA" else "bắt đầu cuối sprint")
     return f"{STATUS_VI[t['status']]} · bị chặn" if t["blocked"] else STATUS_VI[t["status"]]
+
+
+def by_status_rows(log):
+    """Status table required by the brief: Status · issues · SWP · note, for the sprint and the rest of the backlog."""
+    swp = {t["id"]: t["swp"] for t in json.loads((bc.ROOT / "swp-report" / "scores.json").read_text(encoding="utf-8"))["tasks"]}
+    tasks = log["tasks"]
+    commit = [t for t in tasks if t.get("scope", "commit") == "commit"]
+    partial = [t for t in tasks if t.get("scope") == "partial"]
+    done = [t for t in commit if t["status"] == "Done"]
+    carry = [t for t in commit if t["status"] != "Done"]
+    todo_in = [t for t in carry if t["worked"] == 0]
+    outside = [tid for tid in swp if tid not in {t["id"] for t in tasks}]
+    total = lambda ids: sum(swp[i] for i in ids)  # noqa: E731
+    ids = lambda ts: [t["id"] for t in ts]  # noqa: E731
+    doing = [t for t in carry if t["worked"] > 0] + partial
+    rows = ["| Trạng thái (field Status) | Số issue | Tổng SWP | Ghi chú |", "| --- | --- | --- | --- |",
+            f"| Done (xong) | {len(done)} | {total(ids(done))} | {len(done)} / {len(commit)} task cam kết; issue đã đóng |",
+            f"| In Progress (đang làm) | {len(doing)} | {total(ids(doing))} | "
+            + (f"{', '.join(ids([t for t in carry if t['worked'] > 0]))}: cam kết chưa xong, chuyển sang Sprint 2 · " if carry else "")
+            + f"{len(partial)} task làm dở có chủ đích (QA viết ca kiểm trước, FE bắt đầu cuối sprint) |",
+            f"| In Review | 0 | 0 | Giả lập không tách bước review; task xong là đã review chéo và merge |",
+            f"| Todo trong Sprint 1 | {len(todo_in)} | {total(ids(todo_in))} | {'Không có' if not todo_in else ', '.join(ids(todo_in))} |",
+            f"| Todo, chưa vào sprint nào | {len(outside)} | {total(outside)} | Chờ Sprint 2 trở đi |",
+            f"| **Tổng backlog** | **{len(swp)}** | **{sum(swp.values())}** | Issue nhóm / story / epic không đếm ở đây; Status của chúng tính từ task con |"]
+    return rows
 
 
 def burndown_svg(log):
@@ -71,7 +97,7 @@ def report_blocks(log, svg_rel, repo):
     devs = ["| Task | Chuyện gì xảy ra | Giờ ước → thực tế | Trạng thái cuối sprint |", "| --- | --- | --- | --- |"]
     devs += [f"| {t['id']} {escape(t['title'])} | {escape(t['deviation'])} | {t['est']} → {t['actual_total']} "
              f"(đã làm {t['worked']:g}) | {_status(t)} |" for t in tasks if t["deviation"]]
-    return {"sprint-summary": summary, "sprint-status": "\n".join(status),
+    return {"sprint-by-status": "\n".join(by_status_rows(log)), "sprint-summary": summary, "sprint-status": "\n".join(status),
             "sprint-burndown": "\n".join(burn), "sprint-deviations": "\n".join(devs)}
 
 

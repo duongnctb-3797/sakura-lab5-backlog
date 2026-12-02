@@ -1,6 +1,6 @@
 {
   "scale_note": "S: 1 mảnh nhỏ · 2 một thành phần trọn (1 hàm DB lớn, 1 API kèm hàm, 1 màn / form) · 3 nhiều thành phần (hàm + nhiều API, bảng + kho + API + job, nhiều màn). C: 1 CRUD / hiển thị · 2 luật nghiệp vụ, nhiều nhánh, trạng thái, quyền · 3 khóa dòng / đồng thời / sổ số lượng / mất mạng. Transaction ghi nhiều bảng thông thường vẫn C2.",
-  "scored_by": "AI (Claude), 2026-12-02 — chờ Leader review mẫu",
+  "scored_by": "AI (Claude) chấm, 2026-12-02 · Leader (người dùng) đã review 25 mẫu, 2026-12-02",
   "tasks": [
     {
       "id": "T-USR-01-01",
@@ -1172,7 +1172,7 @@
         "lech-cung-kieu",
         "xem-tach"
       ],
-      "flag_note": "Cao hơn T-LOT-01-12 (4): story lớn nhất. SWP 6: giữ 1 task QA / story (#14)",
+      "flag_note": "Cao hơn T-LOT-01-12 (4): story lớn nhất. SWP 6: giữ 1 task QA / story (PREMISE H6)",
       "title": "Kiểm thử E-TRD-01",
       "epic": "E-TRD",
       "story": "E-TRD-01",

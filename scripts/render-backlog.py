@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backlog_common as bc  # noqa: E402
+import spec_issue_table  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("coverage_check", Path(__file__).with_name("check-backlog-coverage.py"))
 check = importlib.util.module_from_spec(_spec)
@@ -148,6 +149,7 @@ def render_blocks(meta, epics):
         refs = [r for k in ("lab5", "features", "lab1", "dg") for r in ni.get(k, [])]
         ni_rows.append(f"| {ni['id']} | {ni['what']} | {ni['why']} | {', '.join(refs) or '—'} |")
     blocks["not-issue"] = ni_rows
+    blocks["spec-issue"] = spec_issue_table.rows(meta, epics, bc.iter_tasks)
     return blocks
 
 

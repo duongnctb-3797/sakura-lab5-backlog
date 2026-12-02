@@ -939,7 +939,7 @@
       "roles": "001 Tiếp nhận, 005 Đối soát",
       "user_story": "Là nhân viên tiếp nhận hoặc đối soát, tôi muốn sửa thông tin lô nhập sai kèm lý do, để dữ liệu đúng mà vẫn truy được ai sửa gì.",
       "scope": "Khối sửa vùng A (item 10–18) và hàm lot_update.",
-      "out_of_scope": "Màn lịch sử sửa lô trên SC-LOT-03 (#11, chưa thành issue; lịch sử nằm trong audit).",
+      "out_of_scope": "Màn lịch sử sửa lô trên SC-LOT-03 (NI-03, chưa thành issue; lịch sử nằm trong audit).",
       "ac": [
         "AC-1 001 / 005 sửa mặt hàng, chủ hàng, đơn vị (その他), số lượng ban đầu kèm lý do → lưu, audit trước / sau",
         "AC-2 Lô có giao dịch 確定 / 更正 → không đổi số lượng (dùng đính chính); lô chỉ có nháp → đổi được số lượng",
@@ -1089,7 +1089,7 @@
       ],
       "issue": 13,
       "issue_id": 6723787106,
-      "body_sha": "fdc880361b7d",
+      "body_sha": "5ca0f32a5491",
       "item": "PVTI_lAHOEcSnY84BuF-VzhNdkAk",
       "swp_set": 12,
       "hours_set": 24
