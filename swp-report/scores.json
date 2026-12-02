@@ -15,7 +15,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 64
     },
     {
       "id": "T-USR-01-02",
@@ -30,7 +31,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 65
     },
     {
       "id": "T-USR-01-03",
@@ -45,7 +47,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 66
     },
     {
       "id": "T-USR-01-04",
@@ -64,7 +67,8 @@
       "star": false,
       "swp": 6,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 67
     },
     {
       "id": "T-PTY-02-01",
@@ -79,7 +83,12 @@
       "star": true,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 68
     },
     {
       "id": "T-PTY-02-02",
@@ -94,7 +103,12 @@
       "star": true,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 69
     },
     {
       "id": "T-AUD-01-01",
@@ -109,7 +123,12 @@
       "star": true,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 70
     },
     {
       "id": "T-AUD-01-02",
@@ -124,7 +143,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 71
     },
     {
       "id": "T-OPS-01-01",
@@ -143,7 +163,8 @@
       "star": false,
       "swp": 6,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 72
     },
     {
       "id": "T-OPS-01-02",
@@ -158,7 +179,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 73
     },
     {
       "id": "T-OPS-01-03",
@@ -173,7 +195,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 74
     },
     {
       "id": "T-OPS-01-04",
@@ -188,7 +211,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 75
     },
     {
       "id": "T-P3.1-01",
@@ -203,7 +227,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 76
     },
     {
       "id": "T-P3.1-02",
@@ -218,7 +243,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 77
     },
     {
       "id": "T-P3.1-03",
@@ -233,7 +259,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 78
     },
     {
       "id": "T-P3.1-04",
@@ -248,7 +275,12 @@
       "star": false,
       "swp": 1,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 79
     },
     {
       "id": "T-P3.1-05",
@@ -263,7 +295,8 @@
       "star": false,
       "swp": 3,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 80
     },
     {
       "id": "T-P6.4-01",
@@ -278,7 +311,8 @@
       "star": false,
       "swp": 3,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 81
     },
     {
       "id": "T-P6.4-02",
@@ -293,7 +327,12 @@
       "star": false,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 82
     },
     {
       "id": "T-LOT-01-01",
@@ -312,7 +351,12 @@
       "star": false,
       "swp": 2,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 83
     },
     {
       "id": "T-LOT-01-02",
@@ -332,7 +376,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 84
     },
     {
       "id": "T-LOT-01-03",
@@ -347,7 +396,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 85
     },
     {
       "id": "T-LOT-01-04",
@@ -362,26 +412,57 @@
       "star": false,
       "swp": 1,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 86
     },
     {
       "id": "T-LOT-01-05",
-      "scope": 3,
+      "scope": 2,
       "complexity": 3,
-      "scope_reason": "Hàm lot_create_offline + API sync + API discard (SC-LOT-02 API-4, API-5)",
+      "scope_reason": "Hàm lot_create_offline + API sync (SC-LOT-02 API-4, §2.2)",
       "complexity_reason": "Idempotent theo clientId, cửa sổ 24 giờ / 5 phút, ngày nghiệp vụ theo giờ ghi (ADR-0006)",
       "flags": [
-        "bat-tach"
+        "xem-tach"
       ],
-      "flag_note": "SWP 9 → tách: (a) lot_create_offline + API sync (S2 C3 = 6); (b) lot_offline_discard + API discard (S1 C2 = 2)",
-      "title": "Hàm lot_create_offline + API POST /api/lots/sync, /api/lots/sync/discard",
+      "flag_note": "SWP 6: giữ chung — hàm và API sync cùng một luật idempotent / cửa sổ giờ ghi",
+      "title": "Hàm lot_create_offline + API POST /api/lots/sync",
       "epic": "E-LOT",
       "story": "E-LOT-01",
       "role": "BE",
       "star": true,
-      "swp": 9,
+      "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "sửa",
+        "before": "S3×C3=9",
+        "after": "S2×C3=6",
+        "note": "Tách: phần discard sang T-LOT-01-13"
+      },
+      "issue": 87
+    },
+    {
+      "id": "T-LOT-01-13",
+      "scope": 1,
+      "complexity": 2,
+      "scope_reason": "1 hàm DB + 1 API (SC-LOT-02 API-5)",
+      "complexity_reason": "Kiểm lý do, chỉ bản ghi chưa thành lô, ghi audit kèm payload",
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "tách mới",
+        "after": "S1×C2=2",
+        "note": "phần discard của T-LOT-01-05"
+      },
+      "title": "Hàm lot_offline_discard + API POST /api/lots/sync/discard",
+      "epic": "E-LOT",
+      "story": "E-LOT-01",
+      "role": "BE",
+      "star": true,
+      "swp": 2,
+      "sample": true,
+      "issue": 137
     },
     {
       "id": "T-LOT-01-06",
@@ -396,7 +477,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 88
     },
     {
       "id": "T-LOT-01-07",
@@ -411,7 +493,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 89
     },
     {
       "id": "T-LOT-01-08",
@@ -430,7 +513,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 90
     },
     {
       "id": "T-LOT-01-09",
@@ -449,7 +537,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 91
     },
     {
       "id": "T-LOT-01-10",
@@ -464,7 +557,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 92
     },
     {
       "id": "T-LOT-01-11",
@@ -483,7 +577,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 93
     },
     {
       "id": "T-LOT-01-12",
@@ -502,7 +601,12 @@
       "star": false,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 94
     },
     {
       "id": "T-LOT-02-01",
@@ -517,7 +621,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 95
     },
     {
       "id": "T-LOT-02-02",
@@ -532,7 +637,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 96
     },
     {
       "id": "T-LOT-02-03",
@@ -547,7 +653,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 97
     },
     {
       "id": "T-LOT-03-01",
@@ -566,7 +673,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 98
     },
     {
       "id": "T-LOT-03-02",
@@ -581,7 +693,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 99
     },
     {
       "id": "T-LOT-03-03",
@@ -596,7 +709,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 100
     },
     {
       "id": "T-LOT-03-04",
@@ -611,7 +725,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 101
     },
     {
       "id": "T-LOT-04-01",
@@ -630,7 +745,12 @@
       "star": false,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 102
     },
     {
       "id": "T-LOT-04-02",
@@ -645,7 +765,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 103
     },
     {
       "id": "T-LOT-04-03",
@@ -660,22 +781,31 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 104
     },
     {
       "id": "T-LOT-05-01",
       "scope": 2,
-      "complexity": 1,
+      "complexity": 2,
       "scope_reason": "Hàm + API (SC-LOT-03 API-5)",
-      "complexity_reason": "6 bước kiểm tuần tự, một chuyển trạng thái",
+      "complexity_reason": "6 bước kiểm tuần tự + chuyển trạng thái (thang: trạng thái = C2)",
       "title": "Hàm lot_publish + API POST /api/lots/{id}/publish",
       "epic": "E-LOT",
       "story": "E-LOT-05",
       "role": "BE",
       "star": false,
-      "swp": 2,
+      "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "sửa",
+        "before": "S2×C1=2",
+        "after": "S2×C2=4",
+        "note": "Chuyển trạng thái là C2 theo thang; không task C1 nào khác cùng kiểu"
+      },
+      "issue": 105
     },
     {
       "id": "T-LOT-05-02",
@@ -690,7 +820,8 @@
       "star": false,
       "swp": 1,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 106
     },
     {
       "id": "T-LOT-05-03",
@@ -705,7 +836,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 107
     },
     {
       "id": "T-TRD-01-01",
@@ -724,7 +856,12 @@
       "star": false,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 108
     },
     {
       "id": "T-TRD-01-02",
@@ -743,7 +880,12 @@
       "star": true,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 109
     },
     {
       "id": "T-TRD-01-03",
@@ -762,7 +904,8 @@
       "star": false,
       "swp": 6,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 110
     },
     {
       "id": "T-TRD-01-04",
@@ -777,7 +920,12 @@
       "star": true,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 111
     },
     {
       "id": "T-TRD-01-05",
@@ -792,7 +940,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 112
     },
     {
       "id": "T-TRD-01-06",
@@ -807,7 +956,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 113
     },
     {
       "id": "T-TRD-01-07",
@@ -826,7 +976,8 @@
       "star": false,
       "swp": 6,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 114
     },
     {
       "id": "T-TRD-01-08",
@@ -841,7 +992,8 @@
       "star": false,
       "swp": 1,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 115
     },
     {
       "id": "T-TRD-01-09",
@@ -856,7 +1008,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 116
     },
     {
       "id": "T-TRD-01-10",
@@ -871,7 +1024,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 117
     },
     {
       "id": "T-TRD-01-11",
@@ -886,7 +1040,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 118
     },
     {
       "id": "T-TRD-01-12",
@@ -901,7 +1056,12 @@
       "star": true,
       "swp": 1,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 119
     },
     {
       "id": "T-TRD-01-13",
@@ -916,7 +1076,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 120
     },
     {
       "id": "T-TRD-01-14",
@@ -935,7 +1096,12 @@
       "star": true,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 121
     },
     {
       "id": "T-TRD-01-15",
@@ -955,7 +1121,12 @@
       "star": false,
       "swp": 6,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 122
     },
     {
       "id": "T-TRD-02-01",
@@ -973,8 +1144,14 @@
       "role": "BE",
       "star": false,
       "swp": 6,
-      "sample": false,
-      "reviewed": null
+      "sample": true,
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý",
+        "note": "Vào mẫu sau khi tách T-LOT-01-05 (SWP cao nhất đổi)"
+      },
+      "issue": 123
     },
     {
       "id": "T-TRD-02-02",
@@ -989,7 +1166,8 @@
       "star": false,
       "swp": 1,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 124
     },
     {
       "id": "T-TRD-02-03",
@@ -1004,7 +1182,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 125
     },
     {
       "id": "T-TRD-03-01",
@@ -1019,7 +1198,12 @@
       "star": true,
       "swp": 2,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 126
     },
     {
       "id": "T-TRD-03-02",
@@ -1034,7 +1218,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 127
     },
     {
       "id": "T-TRD-03-03",
@@ -1049,7 +1234,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 128
     },
     {
       "id": "T-TRD-04-01",
@@ -1064,7 +1250,12 @@
       "star": false,
       "swp": 4,
       "sample": true,
-      "reviewed": null
+      "reviewed": {
+        "by": "Leader",
+        "date": "2026-12-02",
+        "verdict": "đồng ý"
+      },
+      "issue": 129
     },
     {
       "id": "T-TRD-04-02",
@@ -1079,7 +1270,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 130
     },
     {
       "id": "T-TRD-04-03",
@@ -1094,7 +1286,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 131
     },
     {
       "id": "T-TRD-04-04",
@@ -1109,7 +1302,8 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 132
     },
     {
       "id": "T-TRD-04-05",
@@ -1124,7 +1318,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 133
     },
     {
       "id": "T-COR-01-01",
@@ -1139,7 +1334,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 134
     },
     {
       "id": "T-COR-01-02",
@@ -1154,7 +1350,8 @@
       "star": false,
       "swp": 4,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 135
     },
     {
       "id": "T-COR-01-03",
@@ -1169,7 +1366,11 @@
       "star": false,
       "swp": 2,
       "sample": false,
-      "reviewed": null
+      "reviewed": null,
+      "issue": 136
     }
+  ],
+  "review_rules": [
+    "2026-12-02 Leader: giữ quy ước C3 chỉ cho khóa dòng / đồng thời / sổ số lượng / mất mạng; transaction ghi nhiều bảng thông thường vẫn C2. Hàm có chuyển trạng thái tối thiểu C2."
   ]
 }

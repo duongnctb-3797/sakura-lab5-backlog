@@ -26,7 +26,7 @@ Epic là nhóm chức năng, không phải phase. Story giữ mã LAB-1. Sinh t�
 | E-BASE Nền tảng | [E-OPS-01](stories/story-E-OPS-01.md) | Đính kèm file dùng chung | F-OPS-01 | SC-LOT-02, SC-LOT-03, SC-TRD-04 | BE / FE / QA | 4 |
 | E-BASE Nền tảng | [P3.1](stories/story-P3.1.md) | UI và hàm DB dùng chung | — | SC-LOT-01, SC-LOT-02, SC-LOT-03, SC-TRD-01, SC-TRD-02, SC-TRD-03, SC-TRD-04 | BE / FE / QA | 5 |
 | E-BASE Nền tảng | [P6.4](stories/story-P6.4.md) | Môi trường và CI | — | — | Infra | 2 |
-| E-LOT Lô hàng | [E-LOT-01](stories/story-E-LOT-01.md) | Tiếp nhận lô | F-LOT-01 | SC-LOT-01, SC-LOT-02 | BE / FE / QA | 12 |
+| E-LOT Lô hàng | [E-LOT-01](stories/story-E-LOT-01.md) | Tiếp nhận lô | F-LOT-01 | SC-LOT-01, SC-LOT-02 | BE / FE / QA | 13 |
 | E-LOT Lô hàng | [E-LOT-02](stories/story-E-LOT-02.md) | Ghi kết quả thẩm định | F-LOT-02 | SC-LOT-03 | BE / FE / QA | 3 |
 | E-LOT Lô hàng | [E-LOT-03](stories/story-E-LOT-03.md) | Số lượng khả dụng và trang chi tiết lô | F-LOT-03 | SC-LOT-03 | BE / FE / QA | 4 |
 | E-LOT Lô hàng | [E-LOT-04](stories/story-E-LOT-04.md) | Sửa lô có lý do | F-LOT-04 | SC-LOT-03 | BE / FE / QA | 3 |

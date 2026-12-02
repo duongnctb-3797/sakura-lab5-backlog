@@ -25,7 +25,7 @@ Epic        3   E-LOT Lô hàng · E-TRD Giao dịch · E-BASE Nền tảng
 |---|---|
 | ACT-02 / 03 / 04 không gộp (ADR-0003) | T-PTY-02-01, T-PTY-02-02 |
 | Hạn mức ACT-03 chỉ cảnh báo (Q10) | T-TRD-01-04 |
-| Mất mạng: đồng bộ idempotent, bản ghi ≤ 24 giờ (ADR-0006, D2) | T-LOT-01-05, -08, -09, -11 |
+| Mất mạng: đồng bộ idempotent, bản ghi ≤ 24 giờ (ADR-0006, D2) | T-LOT-01-05, -08, -09, -11, -13 |
 | Sổ số lượng, hai người xác nhận cùng lúc (ADR-0004) | T-LOT-03-01, T-TRD-01-14 |
 | Chống tạo trùng bằng UUID của form (D9, G13) | T-LOT-01-02, T-TRD-01-02 |
 | Nhãn trạng thái theo FIG-012 (G12) | T-TRD-01-12 |
@@ -33,7 +33,7 @@ Epic        3   E-LOT Lô hàng · E-TRD Giao dịch · E-BASE Nền tảng
 | Giờ đấu giá trong ngày nghiệp vụ (ADR-0005) | T-TRD-03-01 |
 
 - **68 dòng "Việc LAB-5"** ở §4 detail design (và 5 dòng _common §6.6) **không thành issue riêng**: mỗi dòng nằm trong AC của một task (cột `lab5` trong JSON, hiện ở issue). Kiểm ở §3.
-- **Chênh với ước lượng ban đầu của plan:** plan ước 35–50 task; tách BE / FE / QA theo luật 1–3 ngày ra 73 task (người dùng chọn giữ độ mịn, 2026-12-01).
+- **Chênh với ước lượng ban đầu của plan:** plan ước 35–50 task; tách BE / FE / QA theo luật 1–3 ngày ra 73 task (người dùng chọn giữ độ mịn, 2026-12-01); sau review SWP tách T-LOT-01-05 (SWP 9) thành 2, còn 74 task (2026-12-02; mã mới T-LOT-01-13 đặt cuối story để giữ mã cũ).
 - **Thứ tự làm gợi ý:** Nền tảng (P6.4 → P3.1, E-USR-01, E-AUD-01, E-PTY-02) → Lô (E-LOT-01, E-LOT-03) → Giao dịch E-TRD-01 → phần còn lại. Phụ thuộc chi tiết ở cột "Phụ thuộc" của từng story.
 
 ## 2. Danh sách epic, story, task
@@ -42,9 +42,9 @@ Epic        3   E-LOT Lô hàng · E-TRD Giao dịch · E-BASE Nền tảng
 | Epic | Story | Nhóm | Task | ★ |
 | --- | --- | --- | --- | --- |
 | E-BASE Nền tảng | 6 | 14 | 19 | 3 |
-| E-LOT Lô hàng | 5 | 15 | 25 | 6 |
+| E-LOT Lô hàng | 5 | 15 | 26 | 7 |
 | E-TRD Giao dịch | 5 | 15 | 29 | 5 |
-| **Tổng** | **16** | **44** | **73** | **14** |
+| **Tổng** | **16** | **44** | **74** | **15** |
 <!-- /gen:summary -->
 
 <!-- gen:tasks -->
@@ -73,7 +73,8 @@ Epic        3   E-LOT Lô hàng · E-TRD Giao dịch · E-BASE Nền tảng
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-02 | ★ Hàm lot_create: chống tạo trùng, kiểm ACT-01, câu lỗi riêng, file theo path | SC-LOT-02 |
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-03 | API GET /api/lots/options + POST /api/lots | SC-LOT-02, SC-LOT-01, SC-LOT-03 |
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-04 | API GET /api/lots (phân trang, hạng mới nhất) | SC-LOT-01 |
-| E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-05 | ★ Hàm lot_create_offline + API POST /api/lots/sync, /api/lots/sync/discard | SC-LOT-01, SC-LOT-02 |
+| E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-05 | ★ Hàm lot_create_offline + API POST /api/lots/sync | SC-LOT-01, SC-LOT-02 |
+| E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | BE | T-LOT-01-13 | ★ Hàm lot_offline_discard + API POST /api/lots/sync/discard | SC-LOT-01 |
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | FE | T-LOT-01-06 | Form nhập lô SC-LOT-02 | SC-LOT-02 |
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | FE | T-LOT-01-07 | Màn SC-LOT-01 danh sách lô | SC-LOT-01 |
 | E-LOT | [E-LOT-01](project/01_management/stories/story-E-LOT-01.md) | FE | T-LOT-01-08 | ★ Lưu lô trên máy khi mất mạng (IndexedDB, số tạm, cache lựa chọn) | SC-LOT-02 |
@@ -241,7 +242,7 @@ Mỗi mục của 4 tập dưới đây phải có task / story, hoặc nằm �
 | SC-LOT-01 L1 | T-LOT-01-04, T-LOT-01-07 |
 | SC-LOT-01 L2 | T-LOT-01-07 |
 | SC-LOT-01 L3 | T-LOT-01-07 |
-| SC-LOT-01 L4 | T-LOT-01-05, T-LOT-01-10 |
+| SC-LOT-01 L4 | T-LOT-01-05, T-LOT-01-13, T-LOT-01-10 |
 | SC-LOT-01 L5 | T-LOT-01-07 |
 | SC-LOT-01 L6 | T-LOT-01-07 |
 | SC-LOT-01 L7 | T-USR-01-02 |
@@ -252,7 +253,7 @@ Mỗi mục của 4 tập dưới đây phải có task / story, hoặc nằm �
 | SC-LOT-02 P4 | T-LOT-01-06 |
 | SC-LOT-02 P5 | T-LOT-01-02 |
 | SC-LOT-02 P6 | T-LOT-01-02 |
-| SC-LOT-02 P7 | T-LOT-01-05, T-LOT-01-08, T-LOT-01-09, T-LOT-01-11 |
+| SC-LOT-02 P7 | T-LOT-01-05, T-LOT-01-13, T-LOT-01-08, T-LOT-01-09, T-LOT-01-11 |
 | SC-LOT-02 P8 | T-LOT-01-08 |
 | SC-LOT-02 P9 | T-LOT-01-06 |
 | SC-LOT-02 P10 | T-LOT-01-02, T-LOT-01-03, T-LOT-01-06 |

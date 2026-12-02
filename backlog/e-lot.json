@@ -76,7 +76,8 @@
               "issue_id": 6723853748,
               "body_sha": "d6c617c3370f",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkEI",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 2
             },
             {
               "id": "T-LOT-01-02",
@@ -122,7 +123,8 @@
               "issue_id": 6723854649,
               "body_sha": "8c58e6e113ac",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkGU",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 6
             },
             {
               "id": "T-LOT-01-03",
@@ -151,7 +153,8 @@
               "issue_id": 6723855643,
               "body_sha": "84c5140895a7",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkHM",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 2
             },
             {
               "id": "T-LOT-01-04",
@@ -179,25 +182,25 @@
               "issue_id": 6723856551,
               "body_sha": "40392a761955",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkHw",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 1
             },
             {
               "id": "T-LOT-01-05",
-              "title": "Hàm lot_create_offline + API POST /api/lots/sync, /api/lots/sync/discard",
+              "title": "Hàm lot_create_offline + API POST /api/lots/sync",
               "star": true,
               "screens": [
                 "SC-LOT-01",
                 "SC-LOT-02"
               ],
               "spec": [
-                "SC-LOT-02 detail-design §1 API-4, API-5, §2.2",
+                "SC-LOT-02 detail-design §1 API-4, §2.2",
                 "ADR-0006"
               ],
               "ac": [
                 "Idempotent: lots.id = clientId; cùng người → already (kể cả lô API-2 đã tạo), khác người → MSG-LOT02-30",
                 "recordedAt ≤ now + 5 phút (MSG-LOT02-28), ≥ now − 24 giờ (RECORD_TOO_OLD MSG-LOT02-31); ngày nghiệp vụ = ngày JST của recordedAt",
                 "Ghi temp_code, client_recorded_at; mã lô theo ngày nghiệp vụ của lô",
-                "discard: lý do 1–500, chỉ bản ghi chưa thành lô, audit lot.offline_discard kèm payload",
                 "Kiểm path chứng từ như lot_create (MSG-LOT02-27); ngày nghiệp vụ của lô đã khóa → DAY_LOCKED MSG-LOT02-29"
               ],
               "lab5": [
@@ -215,17 +218,52 @@
               ],
               "issue": 87,
               "issue_id": 6723857782,
-              "body_sha": "e3531b1aa3ed",
+              "body_sha": "fc30c3db8b48",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkIs",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 6
+            },
+            {
+              "id": "T-LOT-01-13",
+              "title": "Hàm lot_offline_discard + API POST /api/lots/sync/discard",
+              "star": true,
+              "screens": [
+                "SC-LOT-01"
+              ],
+              "spec": [
+                "SC-LOT-02 detail-design §1 API-5, §3.2",
+                "ADR-0006"
+              ],
+              "ac": [
+                "Chỉ 001, chỉ bản ghi của chính người đó",
+                "reason 1–500 ký tự, thiếu / quá dài → 422 REASON_REQUIRED MSG-LOT01-06",
+                "clientId đã thành lô → 409 INVALID_STATUS MSG-LOT01-07",
+                "Ghi audit lot.offline_discard kèm reason, recordedAt và payload; không ghi bảng nghiệp vụ"
+              ],
+              "lab5": [
+                "SC-LOT-02 P7",
+                "SC-LOT-01 L4"
+              ],
+              "dep": [
+                "T-LOT-01-01",
+                "T-P3.1-01",
+                "T-AUD-01-01"
+              ],
+              "issue": 137,
+              "issue_id": 6744600724,
+              "body_sha": "8ee30b83e019",
+              "item": "PVTI_lAHOEcSnY84BuF-VzhNweCE",
+              "assignee_set": "BE-2",
+              "swp_set": 2
             }
           ],
           "assignee": "BE-2",
           "issue": 34,
           "issue_id": 6723807875,
-          "body_sha": "dea840c95907",
+          "body_sha": "6befe17055eb",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkB8",
-          "assignee_set": "BE-2"
+          "assignee_set": "BE-2",
+          "swp_set": 19
         },
         {
           "role": "FE",
@@ -266,7 +304,8 @@
               "issue_id": 6723858796,
               "body_sha": "23d7ba50b1fe",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkNU",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 4
             },
             {
               "id": "T-LOT-01-07",
@@ -303,7 +342,8 @@
               "issue_id": 6723859912,
               "body_sha": "8b7815cf6a9d",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkOE",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 2
             },
             {
               "id": "T-LOT-01-08",
@@ -337,7 +377,8 @@
               "issue_id": 6723860781,
               "body_sha": "549c05db44b7",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkO8",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 6
             },
             {
               "id": "T-LOT-01-09",
@@ -367,7 +408,8 @@
               "issue_id": 6723861958,
               "body_sha": "6323f9e7b1fb",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkP0",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 6
             },
             {
               "id": "T-LOT-01-10",
@@ -392,13 +434,15 @@
               ],
               "dep": [
                 "T-LOT-01-09",
-                "T-LOT-01-07"
+                "T-LOT-01-07",
+                "T-LOT-01-13"
               ],
               "issue": 92,
               "issue_id": 6723862887,
-              "body_sha": "7cd47687db7b",
+              "body_sha": "ab10b9590c1d",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkQQ",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 4
             }
           ],
           "assignee": "FE-2",
@@ -406,7 +450,8 @@
           "issue_id": 6723808822,
           "body_sha": "d075bd5d6ea0",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkCU",
-          "assignee_set": "FE-2"
+          "assignee_set": "FE-2",
+          "swp_set": 22
         },
         {
           "role": "QA",
@@ -439,7 +484,8 @@
               "issue_id": 6723863818,
               "body_sha": "b69f5202c9a3",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkJI",
-              "assignee_set": "QA-2"
+              "assignee_set": "QA-2",
+              "swp_set": 6
             },
             {
               "id": "T-LOT-01-12",
@@ -464,7 +510,8 @@
               "issue_id": 6723864902,
               "body_sha": "9cf7d41295b7",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkKI",
-              "assignee_set": "QA-2"
+              "assignee_set": "QA-2",
+              "swp_set": 4
             }
           ],
           "assignee": "QA-2",
@@ -472,13 +519,15 @@
           "issue_id": 6723809629,
           "body_sha": "f4804529efb2",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkC4",
-          "assignee_set": "QA-2"
+          "assignee_set": "QA-2",
+          "swp_set": 10
         }
       ],
       "issue": 10,
       "issue_id": 6723784365,
       "body_sha": "26e2b3d39238",
-      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj-8"
+      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj-8",
+      "swp_set": 51
     },
     {
       "id": "E-LOT-02",
@@ -545,7 +594,8 @@
               "issue_id": 6723865748,
               "body_sha": "f545273db0b5",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkFs",
-              "assignee_set": "BE-1"
+              "assignee_set": "BE-1",
+              "swp_set": 4
             }
           ],
           "assignee": "BE-1",
@@ -553,7 +603,8 @@
           "issue_id": 6723810601,
           "body_sha": "6a1cbf9e38cf",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkBg",
-          "assignee_set": "BE-1"
+          "assignee_set": "BE-1",
+          "swp_set": 4
         },
         {
           "role": "FE",
@@ -587,7 +638,8 @@
               "issue_id": 6723866635,
               "body_sha": "c82177f5c452",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkOg",
-              "assignee_set": "FE-1"
+              "assignee_set": "FE-1",
+              "swp_set": 2
             }
           ],
           "assignee": "FE-1",
@@ -595,7 +647,8 @@
           "issue_id": 6723811467,
           "body_sha": "70347904d225",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkCI",
-          "assignee_set": "FE-1"
+          "assignee_set": "FE-1",
+          "swp_set": 2
         },
         {
           "role": "QA",
@@ -621,7 +674,8 @@
               "issue_id": 6723867723,
               "body_sha": "afaa5b4bcb8a",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdks0",
-              "assignee_set": "QA-1"
+              "assignee_set": "QA-1",
+              "swp_set": 2
             }
           ],
           "assignee": "QA-1",
@@ -629,13 +683,15 @@
           "issue_id": 6723812375,
           "body_sha": "168f164f5d29",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkrk",
-          "assignee_set": "QA-1"
+          "assignee_set": "QA-1",
+          "swp_set": 2
         }
       ],
       "issue": 11,
       "issue_id": 6723785278,
       "body_sha": "721c838ff417",
-      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj_Y"
+      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj_Y",
+      "swp_set": 8
     },
     {
       "id": "E-LOT-03",
@@ -698,7 +754,8 @@
               "issue_id": 6723868590,
               "body_sha": "a659fc25e1e2",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkGs",
-              "assignee_set": "BE-1"
+              "assignee_set": "BE-1",
+              "swp_set": 6
             },
             {
               "id": "T-LOT-03-02",
@@ -728,7 +785,8 @@
               "issue_id": 6723869488,
               "body_sha": "05ce95d4ed7d",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdktY",
-              "assignee_set": "BE-1"
+              "assignee_set": "BE-1",
+              "swp_set": 4
             }
           ],
           "assignee": "BE-1",
@@ -736,7 +794,8 @@
           "issue_id": 6723813504,
           "body_sha": "b392b8f4652d",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkCk",
-          "assignee_set": "BE-1"
+          "assignee_set": "BE-1",
+          "swp_set": 10
         },
         {
           "role": "FE",
@@ -775,7 +834,8 @@
               "issue_id": 6723870475,
               "body_sha": "e864b9730e9a",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkHc",
-              "assignee_set": "FE-1"
+              "assignee_set": "FE-1",
+              "swp_set": 4
             }
           ],
           "assignee": "FE-1",
@@ -783,7 +843,8 @@
           "issue_id": 6723814404,
           "body_sha": "2f69f4afca9a",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkDg",
-          "assignee_set": "FE-1"
+          "assignee_set": "FE-1",
+          "swp_set": 4
         },
         {
           "role": "QA",
@@ -811,7 +872,8 @@
               "issue_id": 6723871353,
               "body_sha": "55bc9c7d00d8",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkIQ",
-              "assignee_set": "QA-1"
+              "assignee_set": "QA-1",
+              "swp_set": 4
             }
           ],
           "assignee": "QA-1",
@@ -819,13 +881,15 @@
           "issue_id": 6723815317,
           "body_sha": "59b3a70f9bd3",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkEo",
-          "assignee_set": "QA-1"
+          "assignee_set": "QA-1",
+          "swp_set": 4
         }
       ],
       "issue": 12,
       "issue_id": 6723786181,
       "body_sha": "a8945ad9c5a5",
-      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj_4"
+      "item": "PVTI_lAHOEcSnY84BuF-VzhNdj_4",
+      "swp_set": 18
     },
     {
       "id": "E-LOT-04",
@@ -887,7 +951,8 @@
               "issue_id": 6723872240,
               "body_sha": "7582d879fbcd",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkW4",
-              "assignee_set": "BE-2"
+              "assignee_set": "BE-2",
+              "swp_set": 6
             }
           ],
           "assignee": "BE-2",
@@ -895,7 +960,8 @@
           "issue_id": 6723816167,
           "body_sha": "3a9a3e6db313",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkL8",
-          "assignee_set": "BE-2"
+          "assignee_set": "BE-2",
+          "swp_set": 6
         },
         {
           "role": "FE",
@@ -932,7 +998,8 @@
               "issue_id": 6723873255,
               "body_sha": "bfa2a8f816d3",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkQI",
-              "assignee_set": "FE-1"
+              "assignee_set": "FE-1",
+              "swp_set": 4
             }
           ],
           "assignee": "FE-1",
@@ -940,7 +1007,8 @@
           "issue_id": 6723817178,
           "body_sha": "707c9e6fb9c0",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkMw",
-          "assignee_set": "FE-1"
+          "assignee_set": "FE-1",
+          "swp_set": 4
         },
         {
           "role": "QA",
@@ -968,7 +1036,8 @@
               "issue_id": 6723874314,
               "body_sha": "956a9dad4233",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkPg",
-              "assignee_set": "QA-2"
+              "assignee_set": "QA-2",
+              "swp_set": 2
             }
           ],
           "assignee": "QA-2",
@@ -976,13 +1045,15 @@
           "issue_id": 6723818182,
           "body_sha": "0be1935d34de",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkNs",
-          "assignee_set": "QA-2"
+          "assignee_set": "QA-2",
+          "swp_set": 2
         }
       ],
       "issue": 13,
       "issue_id": 6723787106,
       "body_sha": "fdc880361b7d",
-      "item": "PVTI_lAHOEcSnY84BuF-VzhNdkAk"
+      "item": "PVTI_lAHOEcSnY84BuF-VzhNdkAk",
+      "swp_set": 12
     },
     {
       "id": "E-LOT-05",
@@ -1039,7 +1110,8 @@
               "issue_id": 6723875198,
               "body_sha": "6feb43e762a2",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkMM",
-              "assignee_set": "BE-1"
+              "assignee_set": "BE-1",
+              "swp_set": 4
             }
           ],
           "assignee": "BE-1",
@@ -1047,7 +1119,8 @@
           "issue_id": 6723819164,
           "body_sha": "7b64257b64a4",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkJg",
-          "assignee_set": "BE-1"
+          "assignee_set": "BE-1",
+          "swp_set": 4
         },
         {
           "role": "FE",
@@ -1077,7 +1150,8 @@
               "issue_id": 6723876175,
               "body_sha": "447362318799",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkSU",
-              "assignee_set": "FE-2"
+              "assignee_set": "FE-2",
+              "swp_set": 1
             }
           ],
           "assignee": "FE-2",
@@ -1085,7 +1159,8 @@
           "issue_id": 6723820039,
           "body_sha": "a63dbde0e45c",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkKk",
-          "assignee_set": "FE-2"
+          "assignee_set": "FE-2",
+          "swp_set": 1
         },
         {
           "role": "QA",
@@ -1113,7 +1188,8 @@
               "issue_id": 6723877119,
               "body_sha": "30b9efca03d3",
               "item": "PVTI_lAHOEcSnY84BuF-VzhNdkRY",
-              "assignee_set": "QA-1"
+              "assignee_set": "QA-1",
+              "swp_set": 2
             }
           ],
           "assignee": "QA-1",
@@ -1121,17 +1197,20 @@
           "issue_id": 6723820952,
           "body_sha": "dc1e6b4ecd65",
           "item": "PVTI_lAHOEcSnY84BuF-VzhNdkLU",
-          "assignee_set": "QA-1"
+          "assignee_set": "QA-1",
+          "swp_set": 2
         }
       ],
       "issue": 14,
       "issue_id": 6723788135,
       "body_sha": "660353678186",
-      "item": "PVTI_lAHOEcSnY84BuF-VzhNdkA8"
+      "item": "PVTI_lAHOEcSnY84BuF-VzhNdkA8",
+      "swp_set": 7
     }
   ],
   "issue": 2,
   "issue_id": 6723776124,
   "body_sha": "148548d3d69f",
-  "item": "PVTI_lAHOEcSnY84BuF-VzhNdj7w"
+  "item": "PVTI_lAHOEcSnY84BuF-VzhNdj7w",
+  "swp_set": 96
 }

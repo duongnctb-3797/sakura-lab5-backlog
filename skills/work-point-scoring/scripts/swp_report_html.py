@@ -85,6 +85,7 @@ def render(scores, stories, epic_tot, median, factor, repo):
 <h2>1. Thang chấm và giả định</h2>
 <p><b>SWP = Scope × Complexity</b> ∈ {{1, 2, 3, 4, 6, 9}}. 9 → bắt tách; 6 → xem tách, giữ thì ghi vì sao. Thang do team đặt (Giả định), Leader calibrate qua review mẫu.</p>
 <p>{escape(scores['scale_note'])}</p>
+{''.join(f'<p><b>Quy ước sau review:</b> {escape(r)}</p>' for r in scores.get('review_rules', []))}
 
 <h2>2. Tổng</h2>
 <div class=wrap><table><tr><th>Epic</th><th>SWP</th></tr>{''.join(f'<tr><td>{e}</td><td class=n><b>{epic_tot[e]}</b></td></tr>' for e in epics)}

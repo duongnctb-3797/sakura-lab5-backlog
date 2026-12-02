@@ -17,19 +17,21 @@ import backlog_common as bc  # noqa: E402
 def check_structure(epics):
     problems, task_ids = [], set()
     for _, story in bc.iter_stories(epics):
-        prefix, expected_no = bc.story_task_prefix(story["id"]), 1
+        prefix = bc.story_task_prefix(story["id"])
         roles = [g["role"] for g in story["groups"]]
         if roles != sorted(roles, key=bc.ROLE_ORDER.index):
             problems.append(f"{story['id']}: thứ tự nhóm phải BE → FE → QA → Infra, đang là {roles}")
-        for group in story["groups"]:
-            for task in group["tasks"]:
-                tid = task["id"]
-                if tid in task_ids:
-                    problems.append(f"Trùng mã task {tid}")
-                task_ids.add(tid)
-                if tid != f"{prefix}{expected_no:02d}":
-                    problems.append(f"{tid}: mong đợi {prefix}{expected_no:02d} (đánh số liền trong story)")
-                expected_no += 1
+        story_ids = [t["id"] for g in story["groups"] for t in g["tasks"]]
+        for tid in story_ids:
+            if tid in task_ids:
+                problems.append(f"Trùng mã task {tid}")
+            task_ids.add(tid)
+        # Numbers must be 01..N with no gap; order may differ: a task split off after issues were
+        # created gets the next free number at the end of the story so existing IDs never change.
+        expected = {f"{prefix}{n:02d}" for n in range(1, len(story_ids) + 1)}
+        if set(story_ids) != expected:
+            problems.append(f"{story['id']}: mã task phải đủ {prefix}01..{len(story_ids):02d}, "
+                            f"thừa {sorted(set(story_ids) - expected)}, thiếu {sorted(expected - set(story_ids))}")
     deps = {t["id"]: t.get("dep", []) for *_, t in bc.iter_tasks(epics)}
     for tid, task_deps in deps.items():
         for dep in task_deps:

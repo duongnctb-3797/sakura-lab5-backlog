@@ -1,8 +1,8 @@
 """Build the SWP report from swp-report/scores.json (AI / Leader scores) + backlog/*.json.
 
 Computes SWP = scope × complexity, story / epic totals, flags (split rules, LAB-1 comparison),
-picks the Leader review sample, writes computed fields back into scores.json and renders
-swp-report/index.html (self-contained, works offline).
+picks the Leader review sample, writes computed fields back into scores.json, renders
+swp-report/index.html (self-contained, works offline) and fills the gen blocks of estimate.md.
 Usage (repo root): python -I skills/work-point-scoring/scripts/build-swp-report.py
 """
 import json
@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts")]
 import backlog_common as bc  # noqa: E402
+import swp_estimate_md  # noqa: E402
 import swp_report_html  # noqa: E402
 
 REPORT = ROOT / "swp-report"
@@ -38,7 +39,7 @@ def score_tasks(scores, epics):
         if s["scope"] not in (1, 2, 3) or s["complexity"] not in (1, 2, 3):
             problems.append(f"{task['id']}: S / C phải trong 1–3")
         s.update(title=task["title"], epic=epic["id"], story=story["id"], role=role, star=bool(task.get("star")),
-                 swp=s["scope"] * s["complexity"])
+                 issue=task.get("issue"), swp=s["scope"] * s["complexity"])
         flags = set(s.get("flags", []))
         if s["swp"] == 9 and "bat-tach" not in flags:
             problems.append(f"{task['id']}: SWP 9 phải gắn cờ bat-tach")
@@ -81,7 +82,7 @@ def pick_sample(scored, stories):
     """Plan 3.4: every ★ task, every cross-check / split flag, top and bottom SWP, ≥ 2 per epic."""
     flagged_stories = {s["id"] for s in stories if s["lab1_flag"]}
     picked = {tid for tid, s in scored.items()
-              if s["star"] or {"lech-cung-kieu", "bat-tach"} & set(s.get("flags", []))}
+              if s["star"] or s.get("reviewed") or {"lech-cung-kieu", "bat-tach"} & set(s.get("flags", []))}
     ranked = sorted(scored.values(), key=lambda s: s["swp"])
     picked |= {ranked[0]["id"], ranked[-1]["id"]}
     for story_id in flagged_stories:  # one task (highest SWP) from each LAB-1-flagged story
@@ -110,6 +111,7 @@ def main():
     (REPORT / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     html = swp_report_html.render(scores, stories, epic_tot, median, LAB1_FLAG_FACTOR, meta["github"]["repo"])
     (REPORT / "index.html").write_text(html, encoding="utf-8")
+    swp_estimate_md.fill(ROOT / "estimate.md", swp_estimate_md.blocks(scores, stories, epic_tot, meta["github"]["repo"]))
     dist = {v: sum(1 for s in scored.values() if s["swp"] == v) for v in (1, 2, 3, 4, 6, 9)}
     print(f"OK: {len(scored)} task · tổng SWP {sum(epic_tot.values())} · {epic_tot} · phân bố {dist} · "
           f"mẫu {sum(s['sample'] for s in scored.values())} · story lệch LAB-1 "

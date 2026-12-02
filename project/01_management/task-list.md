@@ -29,7 +29,8 @@
 | T-LOT-01-02 | [#84](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/84) | ★ Hàm lot_create: chống tạo trùng, kiểm ACT-01, câu lỗi riêng, file theo path | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
 | T-LOT-01-03 | [#85](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/85) | API GET /api/lots/options + POST /api/lots | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
 | T-LOT-01-04 | [#86](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/86) | API GET /api/lots (phân trang, hạng mới nhất) | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
-| T-LOT-01-05 | [#87](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/87) | ★ Hàm lot_create_offline + API POST /api/lots/sync, /api/lots/sync/discard | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
+| T-LOT-01-05 | [#87](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/87) | ★ Hàm lot_create_offline + API POST /api/lots/sync | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
+| T-LOT-01-13 |  | ★ Hàm lot_offline_discard + API POST /api/lots/sync/discard | E-LOT-01 | BE | BE-2 | Chưa bắt đầu |  |  | 2026-12-02 |  |
 | T-LOT-01-06 | [#88](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/88) | Form nhập lô SC-LOT-02 | E-LOT-01 | FE | FE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
 | T-LOT-01-07 | [#89](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/89) | Màn SC-LOT-01 danh sách lô | E-LOT-01 | FE | FE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
 | T-LOT-01-08 | [#90](https://github.com/duongnctb-3797/sakura-lab5-backlog/issues/90) | ★ Lưu lô trên máy khi mất mạng (IndexedDB, số tạm, cache lựa chọn) | E-LOT-01 | FE | FE-2 | Chưa bắt đầu |  |  | 2026-12-01 |  |
